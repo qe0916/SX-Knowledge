@@ -1084,6 +1084,8 @@ println("Duration of first event of the day: $durationOfEvent")
         }
 ```
 
+---
+
 #### 构建可滚动列表
 ##### 向应用添加列表
 - 在Compose中Card可组合项是一种在单个容器中显示内容和操作的 Surface。
@@ -1372,7 +1374,42 @@ animate*AsState
 制造（实例化）一个具体对象时：val obj = MyClass(...)
 必须用 (...)，代表把具体的数据塞进模具里，制造出实体。
 
+5. 顶部应用栏
 
+①在Material 3规范中，官方提供了四种不同视觉样式的顶部应用栏：
+
+|组件名称 | 视觉特点 | 常见应用场景 |
+| :--- | :--- | :--- |
+|TopAppBar	|标题靠左，小尺寸。	|最普通的二级子页面。|
+|CenterAlignedTopAppBar	|标题在正中间，小尺寸。	|应用的主入口页面。|
+|MediumTopAppBar	|标题较大偏左，向下滚动时可折叠变小。	|个人中心页、中等信息密度的列表页。|
+|LargeTopAppBar	|标题极大偏左，向下滚动时可折叠变小。	|视觉冲击力强的大图/详情页（类似微博、网易云音乐歌手页）。|
+
+②核心结构与关键参数解析
+所有的 Material 3 顶部应用栏都遵循同一个标准的结构设计：
+[ 1. navigationIcon (左插槽) ][ 2. title (中/偏左插槽) ][ 3. actions (右插槽组) ]
+
+title：接收一个 Composable 函数（通常是一个 Text），用于显示页面的标题。
+navigationIcon：左侧的导航插槽。通常放入一个 IconButton，包含返回箭头（Icons.Default.ArrowBack）或菜单图标。
+actions：右侧的操作按钮插槽（接收 RowScope）。可以并排放入多个 IconButton（如搜索、分享、设置按钮）。
+colors：用于配置标题栏的颜色背景和文字颜色。
+scrollBehavior（进阶）：用于控制列表向上滚动时，标题栏如何收缩或隐藏。
+
+③注意事项：
+- 必须在 Scaffold 中使用，并应用 innerPadding [5]
+不要直接将 TopAppBar 和您的列表放在一个普通的 Column 里。必须使用 Scaffold 容器：
+原因：Scaffold 会精确测量 TopAppBar 的高度 [5]，并通过大括号内的 innerPadding 传出来 [5]。
+后果：如果在子组件里漏掉了 .padding(innerPadding) [5]，列表的最顶部内容就会直接钻到标题栏下方，发生惨烈的遮挡重叠。
+- 实验性 API 注解处理
+androidx.compose.material3 的四大应用栏及其配套方法，目前都是实验性的。
+做法：必须在使用了它们的函数上方，显式添加 @OptIn(ExperimentalMaterial3Api::class) 注解。
+- 无障碍设计（contentDescription）
+在顶部栏的 IconButton 内部：
+不要为了省事把 contentDescription 填为 null（除了纯装饰性的无意义图标）。
+应该填入 "返回"、"搜索"、"分享" 等无障碍描述。因为视障人士依赖屏幕阅读器，当他们摸到这些按钮时，系统需要朗读这些描述告诉他们按钮的作用。
+
+**待学习的进阶内容**
+将顶部栏与列表滚动绑定
 
 ## 第四部分：导航与应用架构
 ### 架构组件
