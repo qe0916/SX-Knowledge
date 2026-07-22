@@ -82,3 +82,18 @@ git init                         #初始化本地版本库
  git push <remote\> :<branch/tag-name\>  #删除远程分支或标签
  git push --tags                       #上传所有标签
 ```
+
+
+最常用命令流程
+初始化本地仓库：
+git init
+追踪所有文件
+git add .
+本地提交
+git commit -m "提交信息"
+命名本地分支
+git branch -M 分支名
+关联远程仓库
+git remote add origin 仓库地址（为.git结尾的链接）
+本地代码推送至远程仓库的对应分支
+git push -u -origin 分支名字
