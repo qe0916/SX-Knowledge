@@ -757,6 +757,12 @@ TextField(
 插桩测试：
 插桩测试会测试应用的实际实例及其界面，所以必须设置界面内容，类似于主程序中的onCreate（）方法中设置的内容
 
+
+断言方法都是JUnit API下的方法.使用时需要导入对应的包和依赖
+使用断言方法assertTrue/False（）来判断某个条件是否为真/假，不符合的话会抛出错误。从而实现自动化测试的反馈。
+assertEquals()方法用来判断对应的条件是否满足（内部参数为预期的值和检验的变量），反馈方式同上。
+assertNotEquals()方法类似
+
 #### 练习题相关的问题：
 暂无
 
@@ -1590,10 +1596,13 @@ StateFlow 是一个数据容器式可观察数据流，可发出当前状态更�
 
 适用于必须维护可观察的不可变状态的类。
 
+
 2. 后备属性
 使用后备属性，可以从 getter 返回确切对象之外的某些其他内容。
 
 ![alt text](CpImages/image-46.png)
+
+_uistate和uistate变量命名是随意的，不一定要是这个，且前加下划线来区分私有还是共有只是一种命名约定，可以用其他形式。
 
 ##### 构建Compose界面
 在 Compose 中，更新界面的唯一方式是更改应用的状态。您可以控制的是界面状态。每当界面的状态发生变化时，Compose 都会重新创建界面树中已更改的部分。可组合函数可以接受状态并公开事件。
@@ -1646,3 +1655,114 @@ val olderJack = jack.copy(age = 2)
 使用 Compose 物料清单 (BoM) 管理 Compose 库版本。借助 BoM，您只需指定 BoM 的版本，即可管理所有 Compose 库版本。
 
 ![alt text](CpImages/image-48.png)
+
+
+##### 测试策略
+在最基本的层面上，您可以将测试分类为三种场景：成功路径、错误路径和边界情况。
+
+1. 成功路径：成功路径测试（也称为理想路径测试）侧重于测试正向流的功能。正向流是指不存在任何异常或错误情况的流。与错误路径和边界情况场景相比，创建成功路径场景的详尽列表是很容易的，因为它们关注的是应用的预期行为。
+2. 错误路径测试侧重于测试负向流的功能，即检查应用如何响应错误情况或无效用户输入。确定所有可能的错误流是一项极具挑战性的任务，因为如果未实现预期行为，则会有许多可能的结果。
+3. 边界情况侧重于测试应用中的边界条件。在 Unscramble 应用中，边界会检查应用加载时的界面状态，以及用户达到单词数量上限后的界面状态。
+
+**创建测试时要具有以下四个属性**：
+1. 有针对性：测试应侧重于某个单元，例如一段代码，通常是某个类或方法。测试应有针对性并侧重于验证单段代码的正确性，而不是同时验证多段代码。
+2. 易于理解：当您阅读代码时，代码应当简单且易于理解。开发者应当能够立即一目了然地了解测试背后的意图。
+3. 确定性：应保持一致的通过或失败结果。如果您运行测试多次且没有更改任何代码，测试应得到相同的结果。测试应避免不可靠性，也就是在未修改代码的情况下，不得在一个实例中测试失败，而在另一个实例中测试通过。
+4. 独立性：测试不需要任何人为互动或设置，即可独立运行。
+
+##### 代码覆盖率
+右击测试文件（kt文件）的 Run '测试文件名称' with Coverage，然后可以在右侧点开查看对应的组成应用的类、方法和代码的测试覆盖率。
+同时可以点开对应的软件包来查看对应的文件中类，方法和代码的覆盖率。
+且打开被测试的kt文件，在对应代码的左侧会使用淡绿色标记已覆盖，粉红色标记为未覆盖。
+可用于查看哪些类和方法未被测试，而不要用于衡量相关代码的质量。
+
+
+#### 疑问和解答：使用rememberSaveable即可实现在配置变更期间实现数据的保存和状态，UI的更新，那为什么还要使用StateFlow和ViewModel来保存数据。
+
+解答：
+1. 后者适用于复杂的业务数据，跨组件共享，需要与网络请求，数据库等逻辑层交互的数据，遵循单一数据流，否则将状态写在UI层中不方便维护和测试。
+2. 前者只能保存简单的可序列化数据（Int，String，Boolean等），如果状态是包含几十个字段的复杂业务对象，包含几千条数据的列表，或者是一个网络请求返回的复杂对象图，强行写进UI层会导致性能开销剧增。后者可以安全持有任何类型的复杂数据。
+3. 前者只是存储数据，没有处理业务逻辑的能力，后者的VieModel拥有完整的生命周期，可以配合StateFlow处理复杂的异步数据流。
+4. 前者容易被意外修改而后者保证了完善的封装，外部只能观察而无法篡改状态。
+
+
+### Compose中的Navigation
+#### 使用Compose实现多屏幕导航
+##### 定义路线并创建NavHostController
+**导航组件的组成部分：**
+Navigation 组件有三个主要部分：
+1. NavController：负责在目标页面（即应用中的屏幕）之间导航。
+2. NavGraph：用于映射要导航到的可组合项目标页面。
+3. NavHost：此可组合项充当容器，用于显示 NavGraph 的当前目标页面。
+
+
+**在应用中为目标页面定义路线**
+在 Compose 应用中，导航的一个基本概念就是路线。路线是与目标页面对应的字符串。就像不同网址映射到网站上的不同页面一样，路线是可映射至目标页面并作为其唯一标识符的字符串。目标页面通常是与用户看到的内容相对应的单个可组合项或一组可组合项。
+
+可以使用枚举类来定义应用的路线。Kotlin 中的枚举类具有一个名称属性，该属性会返回具有属性名称的字符串。
+
+
+**为应用添加NavHost**
+NavHost 是一个可组合项，用于根据给定路线来显示其他可组合项目标页面。
+NavHost 的语法与任何其他可组合项的语法一样。
+![alt text](CpImages/image-49.png)
+
+navController：NavHostController 类的实例。您可以使用此对象在屏幕之间导航，例如，通过调用 navigate() 方法导航到另一个目标页面。您可以通过从可组合函数调用 rememberNavController() 来获取 NavHostController。
+
+startDestination：此字符串路线用于定义应用首次显示 NavHost 时默认显示的目标页面。对于 Cupcake 应用，这应该是 Start 路线。
+
+##### NavHostController 是 NavController 类的子类，可提供与 NavHost 可组合项搭配使用的额外功能。
+<br><br>
+
+**在NavHost中处理路线**
+与其他可组合项一样，NavHost 接受函数类型作为其内容。
+![alt text](CpImages/image-50.png)
+
+在 NavHost 的内容函数中，调用 composable() 函数。composable() 函数有两个必需参数。
+1. route：与路线名称对应的字符串。这可以是任何唯一的字符串。您将使用 CupcakeScreen 枚举的常量的名称属性。
+2. content：您可以在此处调用要为特定路线显示的可组合项。
+
+**composable() 函数是 NavGraphBuilder 的扩展函数。**
+语法示例如下：
+![alt text](CpImages/image-51.png)
+<br><br>
+
+
+##### Context 是一个抽象类，其实现由 Android 系统提供。它允许访问应用专用资源和类，以及向上调用应用级别的操作（例如启动 activity 等）。
+使用代码示例：
+```
+import androidx.compose.foundation.layout.fillMaxHeight
+import com.example.cupcake.data.DataSource.flavors
+
+composable(route = CupcakeScreen.Flavor.name) {
+    val context = LocalContext.current
+    SelectOptionScreen(
+        subtotal = uiState.price,
+        options = DataSource.flavors.map { id -> context.resources.getString(id) },
+        onSelectionChanged = { viewModel.setFlavor(it) },
+        modifier = Modifier.fillMaxHeight()
+    )
+}
+```
+
+**这一部分的“val context = LocalContext.current” 的作用是？：**
+核心作用是：获取当前 Android 系统的“上下文对象（Context）”，以便用它去读取存放在 strings.xml 里的文本资源。
+
+##### 其在上述示例代码中服务的对象是“options = DataSource.flavors.map { id -> context.resources.getString(id) }”这一行代码，具体内容如下：
+
+这里发生了一次数据类型的强制转换，context 在其中扮演了“翻译官”的角色：
+- 数据源的类型 (DataSource.flavors)：
+里面存储的是 List<Int>（资源 ID 列表），例如：listOf(R.string.vanilla, R.string.chocolate, ...)。
+
+- 目标组件要求的类型 (options)：
+SelectOptionScreen 的 options 参数需要接收的是 List<String>（真实的文本字符串列表），例如：["香草", "巧克力", ...]。
+
+- 转换逻辑：
+必须使用 .map { ... } 遍历每一个资源 ID，并调用系统的 context.resources.getString(id)，拿着身份证号（Int）去资源库里兑换出真正的文字（String）。
+
+##### 再补充疑问：为什么不用stringResource()来转文字
+答：
+涉及到一个compose的语法规则
+1. stringResource() 是一个被 @Composable 标记的特殊函数。它只能在标准的 Compose 界面环境最外层使用。
+2. 而 .map { id -> ... } 的花括号内部，属于 Kotlin 集合操作的普通代码块（非 Compose 环境）。
+3. 在普通的 Kotlin 闭包内部，绝对不允许直接调用带 @Composable 注解的函数。如果写 stringResource(id)，编译器会直接报错。
