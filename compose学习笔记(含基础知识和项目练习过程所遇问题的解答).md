@@ -763,6 +763,9 @@ TextField(
 assertEquals()方法用来判断对应的条件是否满足（内部参数为预期的值和检验的变量），反馈方式同上。
 assertNotEquals()方法类似
 
+UI自动化测试的三段式命名法：
+目标对象\前置条件_触发的动作_\预期的结果
+
 #### 练习题相关的问题：
 暂无
 
@@ -1766,3 +1769,185 @@ SelectOptionScreen 的 options 参数需要接收的是 List<String>（真实的
 1. stringResource() 是一个被 @Composable 标记的特殊函数。它只能在标准的 Compose 界面环境最外层使用。
 2. 而 .map { id -> ... } 的花括号内部，属于 Kotlin 集合操作的普通代码块（非 Compose 环境）。
 3. 在普通的 Kotlin 闭包内部，绝对不允许直接调用带 @Composable 注解的函数。如果写 stringResource(id)，编译器会直接报错。
+
+
+<br><br>
+
+##### 在多个路线之间导航
+NavHostController（rememberNavController() 调用中的 navController 属性）负责在多个路线之间导航。但应用的不同屏幕需要访问该属性，如下方法可在不采用将 navController 作为参数传递给每个可组合项，
+
+使用 NavHost 处理应用导航的一项优势就是，导航逻辑将各个界面相隔离。此方法可避免将 navController 作为参数传递时的一些主要缺点。
+- 导航逻辑会保存在一个集中位置，这样可以避免意外允许各个屏幕在应用中随意导航，从而让您的代码更易于维护并预防 bug。
+- 在需要处理不同外形规格（例如竖屏模式手机、可折叠手机或大屏平板电脑）的应用中，按钮可能会触发导航，也可能不会触发导航，具体取决于应用的布局。各个屏幕应保持独立，无需了解应用中其他屏幕的信息。
+
+我们的方法是为每个可组合项传入一个函数类型，以便确定在用户点击该按钮时应当发生什么。这样，可组合项及其任何子可组合项就可以确定何时调用函数。不过，导航逻辑不会向应用中的各个屏幕公开。所有导航行为都在 NavHost 中处理。
+
+<br><br>
+**Pair类型**
+存储一对值，接受两个通用类型参数
+Pair<参数类型1,参数类型2>
+调用第一个参数时使用first属性，第二个使用second属性。
+
+<br><br>
+**导航到其他路线**
+在 NavHostController 实例上调用 navigate() 方法即可导航到其他路线。
+
+```
+navController.navigate(route)
+```
+
+navigation 方法仅接受一个参数：与 NavHost 中定义的路线相对应的 String。如果路线与 NavHost 中的 composable() 任一调用匹配，应用便会转到该屏幕。
+
+通过调用 navigate()，屏幕不仅会发生变化，而且会实际放置在返回堆栈之上。此外，当您点按系统返回按钮时，即可返回到上一个界面。
+应用会将每个界面堆叠在上一个界面上，而返回按钮可以移除这些界面。从底部 startDestination 到刚才显示的最顶部的屏幕的历史记录称为返回堆栈。
+
+<br><br>
+
+**跳转至起始屏幕**
+
+使用popBackStack方法来实现
+```
+navController.popBackStack(route,inclusive)
+```
+
+该方法有两个必需参数。
+- route：此字符串表示您希望返回到的目标页面的路线。
+- inclusive：这是一个布尔值，如果为 true，还会弹出（移除）指定路线。如果为 false，popBackStack() 将移除起始目标页面之上的所有目标页面，但不包含该起始目标页面，并仅留下该起始目标页面作为最顶层的屏幕显示给用户。
+
+##### popBackSatck方法的知识补充
+1. 无参数时在FragmentManager中会直接弹出返回栈的最上层Fragment
+2. 有参数时在FragmentManager中，语法示例如下
+   
+```
+getSupportFragmentManager().popBackStack("tagName", 0);
+```
+
+第一个参数是事务的 name（在 addToBackStack(name) 时设置）。
+第二个参数是标志位：
+- 0：弹出到指定事务之后的状态（保留该事务之前的 Fragment）。
+- FragmentManager.POP_BACK_STACK_INCLUSIVE：连同指定事务一起弹出。
+
+3. 无参数时在NavController中，返回到上一个目的地，相当于一次返回键
+4. 有参数时在NavController中
+```
+findNavController().popBackStack(R.id.homeFragment, false)
+```
+
+第一个参数是目标目的地的 ID。
+第二个参数 inclusive：
+- false：保留目标目的地。
+- true：连同目标目的地一起弹出。
+
+5. 返回栈为空不会崩溃，会返回false，但不会有导航效果。
+6. 在 Navigation 中，如果栈清空了，需要手动 navigate() 到一个新目的地，或者调用 finish() 结束 Activity。
+
+
+##### 导航到其他应用
+ShareSheet（覆盖屏幕底部部分的界面组件），该界面组件是由Android 操作系统提供的。
+
+而navController 不会调用系统界面（例如分享屏幕）。作为替代方案，可以使用 intent。
+intent 将请求系统执行某项操作，通常用于呈现新的 activity。、
+
+
+**设置 intent 的基本过程如下：**
+
+1. 创建一个 intent 对象并指定 intent，例如 ACTION_SEND。
+2. 指定随 intent 一同发送的其他数据类型。对于简单的一段文本，您可以使用 "text/plain"，但也可以使用其他类型，例如 "image/*" 或 "video/*"。
+3. 通过调用 putExtra() 方法，向 intent 传递任何其他数据，例如要分享的文本或图片。此 intent 将接受两个 extra：EXTRA_SUBJECT 和 EXTRA_TEXT。
+4. 调用上下文的 startActivity() 方法，并传入从 intent 创建的 activity。
+
+**所有类型的intent创建流程是相同的。**
+使用示例：
+```
+import android.content.Context
+import android.content.Intent
+import com.example.cupcake.R
+
+/**
+ * 完整原生拆解版：分享订单信息
+ */
+private fun shareOrder(
+    context: Context,       // 1. 系统上下文（用于启动外置 App 和读取资源）
+    subject: String,        // 2. 邮件/消息的主题
+    summary: String         // 3. 订单的详细摘要正文
+) {
+    // 步骤 1：创建隐式 Intent 对象，并指定系统动作 ACTION_SEND（代表发送/分享数据）
+    val intent = Intent(Intent.ACTION_SEND)
+
+    // 步骤 2：设置数据 MIME 类型（声明分享的是纯文本 text/plain）
+    intent.type = "text/plain"
+
+    // 步骤 3：向 Intent 中装载数据 Payload（键值对）
+    intent.putExtra(Intent.EXTRA_SUBJECT, subject) // 存入主题
+    intent.putExtra(Intent.EXTRA_TEXT, summary)     // 塞入正文
+
+    // 步骤 4：创建系统“应用选择器（Chooser）”弹窗
+    val chooserTitle = context.getString(R.string.new_cupcake_order)
+    val chooserIntent = Intent.createChooser(intent, chooserTitle)
+
+    // 步骤 5：借助 Context 调用系统方法，启动选择器弹窗并发送 Intent
+    context.startActivity(chooserIntent)
+}
+```
+
+
+##### 让应用栏响应导航
+```
+val backStackEntry by navController.currentBackStackEntryAsState()
+```
+currentBackStackEntryAsState()方法的作用：
+- 这是一个专门给 Compose 使用的监听函数。
+- 它会将导航栈顶部的变化，转化为 Compose 能够感知并触发重组的 State（状态）。
+
+valueOf()会拿着圆括号内的参数去对应的的类中找到对应的常量
+
+
+#### 导航测试编写
+测试 Compose Navigation 时，您无权访问在应用代码中能够访问的相同 NavHostController。不过，您可以使用 TestNavHostController 并为此导航控制器配置测试规则。
+
+**在 Kotlin 中，lateinit 关键字用于声明可在声明对象后初始化的属性。**
+
+编写导航测试文件（如 CupcakeNavigationTest.kt）时，每次测试开始前，都必须完成以下 3 步固定装配：
+[1. 创建 TestNavHostController] ──> [2. 安装 ComposeNavigator] ──> [3. 注入 主程序]
+
+**@Before 注解：代表在执行下方【每一个】@Test 函数之前，都要先运行一遍这个初始化环境**
+
+```
+// 1. 声明 Compose 测试规则（使用 ComponentActivity 以获取纯净的测试上下文）
+    @get:Rule
+    val composeTestRule = createAndroidComposeRule<ComponentActivity>()
+
+    // 2. 声明测试导航控制器变量
+    private lateinit var navController: TestNavHostController
+
+    // 3. @Before 注解：代表在执行下方【每一个】@Test 函数之前，都要先运行一遍这个初始化环境
+    @Before
+    fun setupCupcakeNavHost() {
+        composeTestRule.setContent {
+            // 初始化测试导航控制器，并绑定 Compose 导航器
+            navController = TestNavHostController(LocalContext.current).apply {
+                navigatorProvider.addNavigator(ComposeNavigator())
+            }
+            // 启动 CupcakeApp，并将我们的测试控制器注入进去
+            CupcakeApp(navController = navController)
+        }
+    }
+```
+
+##### 创建辅助方法
+界面测试通常需要重复执行某些步骤，确保界面处于可以测试界面特定部分的状态。自定义界面可能还需要一些复杂断言，这些复杂断言需要多行代码。在测试中编写辅助方法可以避免编写重复代码
+
+
+**测试方法命名惯例**
+测试方法名称与您在应用代码中使用的函数名称不同。下面提供了一种良好的测试方法命名惯例：thingUnderTest_TriggerOfTest_ResultOfTest。
+
+<br><br>
+
+##### 在compose的自动化测试中：
+1. onNodeWithText()是一个查找器方法，用于定位UI元素
+
+2. perform系列方法被称为操作器，用于模拟真实用户交互行为
+
+
+### 适应不同屏幕的尺寸
+#### 构建具有动态导航栏的自适应应用
