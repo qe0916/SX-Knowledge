@@ -186,6 +186,9 @@ Modifier.padding(
 )
 ```
 
+##### 修饰符属性补充
+aspectRatio（）（宽高比修饰符），作用是约束组件强行保持指定的“宽度与高度的比例，其中参数设置方法同weight属性，1.0f时保持正方形。
+
 #####  总结
 Android Studio 中的 Resource Manager 标签页可帮助您添加和整理图片及其他资源。
 Image 可组合项是用于在应用中显示图片的界面元素。
@@ -1123,6 +1126,47 @@ println("Duration of first event of the day: $durationOfEvent")
 
 - items() 方法用于向 LazyColumn 添加项。此方法对该可组合项有些许独特，对于大多数可组合项来说并不常见。（因为为了支持懒加载所以不能直接在其中编写普通的COmposeable函数，必须通过特定的作用域方法来添加内容）
 - items是LazyColumn扩展出来的一个高阶函数，也能接受一个列表，并使用lambda表达式对列表里的每一个元素进行循环遍历。
+使用示例：
+```
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+@Composable
+fun SimpleNameList(names: List<String>) {
+    LazyColumn {
+        // items 遍历 names 列表，并将当前项命名为 name
+        items(names) { name ->
+            Text(text = "你好，$name！")
+        }
+    }
+}
+```
+
+
+items核心作用是：遍历给定的数据集合（List 或 Array），并将每个数据项自动映射到到其后的lambda语句（多是用于滚动列表）中的可组合项。
+
+新补充：items方法有多个属性，现补充一种
+使用key参数（使用原因：当列表发生删除，插入，重新排序，不指定key是，compose会默认按位置进行重组，会导致不必要的重绘，浪费性能，且存在丢失单个卡片内部的状态，如输入框内容，勾选状态）
+使用示例：
+```
+data class Task(val id: String, val title: String)
+
+@Composable
+fun TaskList(tasks: List<Task>) {
+    LazyColumn {
+        items(
+            items = tasks,
+            // 指定使用 Task 的唯一 id 作为 key（类似 Vue/React 中的 key）
+            key = { task -> task.id } 
+        ) { task ->
+            TaskItemCard(task = task)
+        }
+    }
+}
+```
+
 
 ##### 摘要总结
 使用 Card 可组合项创建列表项。
@@ -2485,3 +2529,468 @@ JSON 解析
 - 有助于进行测试。可以在测试期间传入测试对象。
 
 容器是一个包含应用所需的依赖项的对象。这些依赖项在整个应用中使用，因此它们必须位于所有 activity 都可以使用的通用位置。您可以创建 Application 类的子类并存储对容器的引用。
+
+<br><br>
+
+
+##### 编写测试调度程序
+默认协程调度程序（称为Main调度程序），会封装Android界面线程，而Android界面线程在单元测试中不可用。因为单元测试是在工作站上（而非 Android 设备或模拟器）执行的。所以在编写单元测试时，测试的类等对象使用了默认协程调度需要将其替换为支持单元测试的调度程序。
+
+- Kotlin 协程库为此提供了一个名为 TestDispatcher 的协程调度程序。在任何创建新协程的单元测试中，都需要使用 TestDispatcher（而非 Main 调度程序）
+
+<br>
+
+##### 如需在任何情况下将 Main 调度程序替换为 TestDispatcher，请使用 Dispatchers.setMain() 函数。您可以使用 Dispatchers.resetMain() 函数将线程调度程序重置为 Main 调度程序。为避免在每项测试中重复使用替换 Main 调度程序的代码，您可以将其提取到 JUnit 测试规则中。TestRule 提供了一种控制运行测试的环境的方法。TestRule 可能会添加其他检查，对测试执行必要的设置或清理，或者观察测试作业以向其他位置报告。可以在测试类之间轻松共享这些测试规则。
+
+![alt text](CpImages/image-52.png)
+
+
+#### 从互联网加载和显示图片
+使用Coil库来下载，缓冲，解码以及缓存图片
+
+##### 添加AsyncImage可组合项
+它是一个用于异步执行图片请求并呈现结果的可组合项
+
+```
+AsyncImage(
+    model = "https://android.com/sample_image.jpg",
+    contentDescription = null
+)
+```
+
+- AsyncImage 支持与标准 Image 可组合项相同的实参。此外，它还支持设置 placeholder/error/fallback 绘制程序和 onLoading/onSuccess/onError 回调。
+
+AsyncImage的placeholder与error属性 同Image的painter属性一样，可以使用同样的方法访问资源以用来显示加载中的图片和加载错误图片。
+
+<br><br>
+
+##### 延迟网格
+LazyVerticalGrid 和 LazyHorizontalGrid 可组合项支持在网格中显示列表项。延迟垂直网格会在可垂直滚动容器中跨多个列显示其列表项，而延迟水平网格则会在水平轴上实现相同的行为。
+![alt text](CpImages/image-53.png)
+
+
+**项键**
+当用户滚动网格（LazyColumn 中的 LazyRow）时，列表项的位置会发生变化。不过，由于屏幕方向发生变化或者添加或移除了项，用户可能会丢失该行中的滚动位置。项键可以帮助人根据键来保持滚动位置。
+
+通过提供键，您可以帮助 Compose 正确处理重新排序。例如，如果您的项包含记忆状态，设置键将允许 Compose 在项的位置发生变化时将此状态随该项一起移动。
+
+<br><br>
+
+#### 练习：构建两栖动物应用
+Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
+
+本指南梳理了基于 Jetpack Compose + Retrofit + Coil + MVVM + 手动依赖注入
+构建现代网络通信应用的通用思路、架构分层、规范编写流程及范式代码，用于指导此类应用从零开始的规范化搭建。
+
+一、 整体架构思路与数据流向
+
+应用遵循 单向数据流（UDF） 与 分层解耦架构。整个应用划分为三大核心层级：
+
+ ┌────────────────────────────────────────────────────────────────────────┐
+ │ 1. UI 视图层 (Compose UI)                                             │
+ │    • 纯粹的视图渲染（Card, LazyColumn, Scaffold）                       │
+ │    • 根据 UI State 切换展示：LoadingScreen / SuccessList / ErrorScreen  │
+ └──────────────────────────────────▲─────────────────────────────────────┘
+                                    │ 订阅 UI State (StateFlow / MutableState)
+                                    │ 抛出 用户事件 (事件回调)
+ ┌──────────────────────────────────┴─────────────────────────────────────┐
+ │ 2. 表现层 (ViewModel Layer)                                           │
+ │    • 持有并管理 UI State（通过 Sealed Interface 定义 Loading/Success/Error）│
+ │    • 在 viewModelScope 协程内发起异步网络调用                           │
+ │    • 使用 try-catch 拦截 IOException 与 HttpException 异常               │
+ └──────────────────────────────────▲─────────────────────────────────────┘
+                                    │ 调用 仓库接口
+                                    │ 返回 数据实体列表 List<Model>
+ ┌──────────────────────────────────┴─────────────────────────────────────┐
+ │ 3. 数据层 (Data Layer: Repository + Network)                           │
+ │    • Repository：统一数据对外接口，隔离底层实现                         │
+ │    • Retrofit ApiService：将 HTTP 接口映射为 Kotlin 挂起函数            │
+ │    • kotlinx.serialization：将 JSON 文本反序列化为 Kotlin Data Class      │
+ └────────────────────────────────────────────────────────────────────────┘
+
+二、 核心技术栈选型
+
+| 功能模块        | 选用技术 / 库                             | 说明                                  |
+| :---------- | :----------------------------------- | :---------------------------------- |
+| **UI 框架**   | Jetpack Compose (Material 3)         | 声明式 UI 框架，使用 `LazyColumn` 实现高效列表渲染  |
+| **网络通信**    | Retrofit 2                           | 官方推荐 HTTP 客户端，基于接口与注解声明请求           |
+| **JSON 解析** | `kotlinx.serialization`              | 官方轻量级 Kotlin 原生 JSON 序列化/反序列化库      |
+| **图片加载**    | Coil Compose (`AsyncImage`)          | 基于 Kotlin 协程的高效图片异步加载与缓存库           |
+| **异步并发**    | Kotlin Coroutines (`viewModelScope`) | 保证网络调用在后台线程执行，避免阻塞主线程               |
+| **依赖管理**    | AppContainer (Manual DI)             | 应用级容器，管理单例 Retrofit 与 Repository 实例 |
+
+三、 标准标准化编写流程（8 步构建法）
+
+步骤 1：清单文件配置网络权限与 Application 类 (AndroidManifest.xml)
+
+声明网络权限，并将 <application> 的 android:name 指向自定义的全局 Application。
+
+```
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. 声明网络权限 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".MyApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.MyApplication">
+        
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
+```
+
+步骤 2：数据模型层 (model/DataItem.kt)
+
+分析远端返回的 JSON 字段，使用 @Serializable 标记数据类。若 JSON 字段名包含下划线，使用 @SerialName 映射为 Kotlin
+驼峰命名。
+
+```
+package com.example.myapp.model
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+@Serializable
+data class DataItem(
+    val id: String,
+    val title: String,
+    val description: String,
+    @SerialName("img_src") val imageUrl: String // 映射下划线字段
+)
+```
+
+步骤 3：网络通信层 (network/ApiService.kt)
+
+声明 Retrofit 接口，使用 @GET 注解绑定请求路径，并将方法声明为 suspend 挂起函数。
+
+```
+package com.example.myapp.network
+
+import com.example.myapp.model.DataItem
+import retrofit2.http.GET
+
+interface ApiService {
+    @GET("items") // 拼接在 BASE_URL 后面的 Endpoint 路径
+    suspend fun getItems(): List<DataItem>
+}
+```
+
+步骤 4：数据仓库层 (data/AppRepository.kt)
+
+定义仓库接口以遵循“依赖倒置原则”，再编写具体的网络实现类。
+
+```
+package com.example.myapp.data
+
+import com.example.myapp.model.DataItem
+import com.example.myapp.network.ApiService
+
+// 1. 仓库接口
+interface AppRepository {
+    suspend fun getDataItems(): List<DataItem>
+}
+
+// 2. 网络实现类（构造函数注入 ApiService）
+class NetworkAppRepository(
+    private val apiService: ApiService
+) : AppRepository {
+    override suspend fun getDataItems(): List<DataItem> = apiService.getItems()
+}
+```
+
+步骤 5：依赖注入容器 (data/AppContainer.kt 与 MyApplication.kt)
+
+集中初始化 Retrofit，并将组装好的 Repository 挂载到全局 Application 容器中。
+
+```
+// File: data/AppContainer.kt
+package com.example.myapp.data
+
+import com.example.myapp.network.ApiService
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Retrofit
+
+interface AppContainer {
+    val appRepository: AppRepository
+}
+
+class DefaultAppContainer : AppContainer {
+    private val baseUrl = "https://your-api-server.com/" // 必须以斜杠 / 结尾
+
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+        .baseUrl(baseUrl)
+        .build()
+
+    private val retrofitService: ApiService by lazy {
+        retrofit.create(ApiService::class.java)
+    }
+
+    override val appRepository: AppRepository by lazy {
+        NetworkAppRepository(retrofitService)
+    }
+}
+
+// File: MyApplication.kt
+package com.example.myapp
+
+import android.app.Application
+import com.example.myapp.data.AppContainer
+import com.example.myapp.data.DefaultAppContainer
+
+class MyApplication : Application() {
+    lateinit var container: AppContainer
+
+    override fun onCreate() {
+        super.onCreate()
+        container = DefaultAppContainer()
+    }
+}
+```
+
+步骤 6：表现层 ViewModel 与 UI 状态 (ui/screens/MainViewModel.kt)
+
+使用密封接口（Sealed Interface）精确建模 UI 三态（Loading/Success/Error），在 try-catch
+中捕获网络与解析异常。
+
+```
+package com.example.myapp.ui.screens
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.myapp.MyApplication
+import com.example.myapp.data.AppRepository
+import com.example.myapp.model.DataItem
+import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
+
+sealed interface MainUiState {
+    data class Success(val items: List<DataItem>) : MainUiState
+    object Error : MainUiState
+    object Loading : MainUiState
+}
+
+class MainViewModel(
+    private val appRepository: AppRepository
+) : ViewModel() {
+
+    var uiState: MainUiState by mutableStateOf(MainUiState.Loading)
+        private set
+
+    init {
+        loadData()
+    }
+
+    fun loadData() {
+        viewModelScope.launch {
+            uiState = MainUiState.Loading
+            uiState = try {
+                MainUiState.Success(appRepository.getDataItems())
+            } catch (e: IOException) {
+                MainUiState.Error // 断网或超时异常
+            } catch (e: HttpException) {
+                MainUiState.Error // 404 / 500 等 HTTP 状态码异常
+            }
+        }
+    }
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer {
+                val application = (this[APPLICATION_KEY] as MyApplication)
+                val repository = application.container.appRepository
+                MainViewModel(appRepository = repository)
+            }
+        }
+    }
+}
+```
+
+步骤 7：界面层构建 (ui/screens/HomeScreen.kt)
+
+根据 UI 状态进行分支渲染，实现卡片展示、Coil 图片加载以及错误重试逻辑。
+
+```
+package com.example.myapp.ui.screens
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import com.example.myapp.model.DataItem
+
+@Composable
+fun HomeScreen(
+    uiState: MainUiState,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when (uiState) {
+        is MainUiState.Loading -> LoadingScreen(modifier = modifier.fillMaxSize())
+        is MainUiState.Success -> DataList(items = uiState.items, modifier = modifier.fillMaxSize())
+        is MainUiState.Error -> ErrorScreen(onRetry = onRetry, modifier = modifier.fillMaxSize())
+    }
+}
+
+@Composable
+fun DataItemCard(item: DataItem, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    ) {
+        Column {
+            Text(
+                text = item.title,
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(16.dp)
+            )
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(item.imageUrl)
+                    .crossfade(true)
+                    .build(),
+                contentDescription = item.title,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxWidth().height(200.dp)
+            )
+            Text(
+                text = item.description,
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun DataList(items: List<DataItem>, modifier: Modifier = Modifier) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        items(items = items, key = { it.id }) { item ->
+            DataItemCard(item = item, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+fun LoadingScreen(modifier: Modifier = Modifier) {
+    Box(contentAlignment = Alignment.Center, modifier = modifier) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun ErrorScreen(onRetry: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+    ) {
+        Text("数据加载失败，请检查网络设置。")
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = onRetry) {
+            Text("重新加载")
+        }
+    }
+}
+```
+
+步骤 8：主入口集成 (MainActivity.kt)
+
+在 MainActivity 中绑定 Scaffold 并接入 ViewModel.Factory。
+
+```
+package com.example.myapp
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.*
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myapp.ui.screens.HomeScreen
+import com.example.myapp.ui.screens.MainViewModel
+
+class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3Api::class)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            MaterialTheme {
+                Scaffold(
+                    topBar = { TopAppBar(title = { Text("数据展示中心") }) },
+                    modifier = Modifier.fillMaxSize()
+                ) { innerPadding ->
+                    val viewModel: MainViewModel = viewModel(factory = MainViewModel.Factory)
+                    HomeScreen(
+                        uiState = viewModel.uiState,
+                        onRetry = viewModel::loadData,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
+        }
+    }
+}
+```
+
+四、 核心技术点与常见避坑指南
+
+1. 异常处理：IOException 与 HttpException 的区分
+
+  - IOException：捕获设备无网络、WiFi 断开、DNS 无法解析或连接超时。
+  - HttpException：捕获服务器返回的 HTTP 错误状态码（如 404 Not Found、500 Internal Server
+    Error）。
+  - 避坑：如果不捕获 HttpException，遇到 404 错误时应用会在主线程直接闪退。
+
+2. Retrofit 拼接规则
+
+  - BASE_URL 必须以斜杠 / 结尾（如 "https://api.example.com/"）。
+  - @GET("path") 注解中的路径不能以斜杠 / 开头（若写成 @GET("/path") 会导致根域名路径被覆盖错误）。
+
+3. 全面屏内边距适配
+
+  - 在使用 Scaffold 与 enableEdgeToEdge() 时，必须将 Scaffold 提供的 innerPadding 传给子组件的
+    Modifier.padding(innerPadding)，防止列表卡片滑动到系统状态栏或导航栏下方被遮挡。
+
+4. 依赖项与 API 编译版本稳定性 (Gradle)
+
+  - 若遇到 AAR Metadata 错误（要求 API 37 编译），需将 libs.versions.toml 中的 coreKtx 强制锁定为与
+    API 36 兼容的稳定版本（如 1.15.0）。
