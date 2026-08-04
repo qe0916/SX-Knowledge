@@ -1733,6 +1733,7 @@ val olderJack = jack.copy(age = 2)
 3. 前者只是存储数据，没有处理业务逻辑的能力，后者的VieModel拥有完整的生命周期，可以配合StateFlow处理复杂的异步数据流。
 4. 前者容易被意外修改而后者保证了完善的封装，外部只能观察而无法篡改状态。
 
+<br><br>
 
 ### Compose中的Navigation
 #### 使用Compose实现多屏幕导航
@@ -2322,9 +2323,9 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 
 
 **kotlin内置的一些调度程序**
-- Dispatchers.Main:：使用此调度程序可在 Android 主线程上运行协程。此调度程序主要用于处理界面更新和互动以及执行快速工作。
-- Dispatchers.IO:：此调度程序经过了专门优化，适合在主线程之外执行磁盘或网络 I/O。例如，读取或写入文件以及执行任何网络操作。
-- Dispatchers.Default:：在调用 launch() 和 async() 时，如果其上下文中未指定调度程序，就会使用此默认调度程序。您可以使用此调度程序在主线程之外执行计算密集型工作。例如，处理位图图片文件。
+- Dispatchers.Main:使用此调度程序可在 Android 主线程上运行协程。此调度程序主要用于处理界面更新和互动以及执行快速工作。
+- Dispatchers.IO:此调度程序经过了专门优化，适合在主线程之外执行磁盘或网络 I/O。例如，读取或写入文件以及执行任何网络操作。
+- Dispatchers.Default:在调用 launch() 和 async() 时，如果其上下文中未指定调度程序，就会使用此默认调度程序。您可以使用此调度程序在主线程之外执行计算密集型工作。例如，处理位图图片文件。
 ###### 补充：还有 Executor.asCoroutineDispatcher() 和 Handler.asCoroutineDispatcher() 扩展
 
 <br><br>
@@ -2439,6 +2440,9 @@ viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域
 
 **网络请求的基础地址不要写错，对应的请求资源端点也是，否则会出现404等错误**
 
+#### 内容补充：网络请求地址拼接规范：基础地址要以 / 结尾，否则会报错，接口注解的路径不以 / 开头，否则会被识别为绝对地址，会完全替换掉 baseUrl 中的整个路径部分。()
+![alt text](CpImages/image-54.png)
+
 
 ##### 使用kotlinx.serialization解析JSON响应
 **JSON**
@@ -2512,7 +2516,7 @@ JSON 解析
 某个类需要另一个类，则所需的类被称为依赖项。
 
 类获取这些所需对象的方法有两种：
-1. 让类实例化所需的对象本省
+1. 让类实例化所需的对象本身
 2. 将所需对象作为实参传入
 
 第一种方法会导致代码不够灵活且更加难以测试，因为类与所需对象是紧密耦合的。
@@ -2538,7 +2542,7 @@ JSON 解析
 
 - Kotlin 协程库为此提供了一个名为 TestDispatcher 的协程调度程序。在任何创建新协程的单元测试中，都需要使用 TestDispatcher（而非 Main 调度程序）
 
-<br>
+<br><br>
 
 ##### 如需在任何情况下将 Main 调度程序替换为 TestDispatcher，请使用 Dispatchers.setMain() 函数。您可以使用 Dispatchers.resetMain() 函数将线程调度程序重置为 Main 调度程序。为避免在每项测试中重复使用替换 Main 调度程序的代码，您可以将其提取到 JUnit 测试规则中。TestRule 提供了一种控制运行测试的环境的方法。TestRule 可能会添加其他检查，对测试执行必要的设置或清理，或者观察测试作业以向其他位置报告。可以在测试类之间轻松共享这些测试规则。
 
@@ -2994,3 +2998,481 @@ class MainActivity : ComponentActivity() {
 
   - 若遇到 AAR Metadata 错误（要求 API 37 编译），需将 libs.versions.toml 中的 coreKtx 强制锁定为与
     API 36 兼容的稳定版本（如 1.15.0）。
+
+
+#### 第五章的知识补全与加深
+1. **协程调度器（Coroutines Dispatchers）**
+在 Kotlin 协程中，Dispatchers.Main、Dispatchers.IO 和 Dispatchers.Default 分别适用于什么场景？在没有 Retrofit 自动处理线程切换的情况下，耗时的网络请求或数据库读写应该强制运行在哪个调度器上？
+
+答：
+Main 用于界面更新与互动；IO 优化用于磁盘/网络 I/O；Default 用于计算密集型工作。强制运行在 Dispatchers.IO 上。
+
+Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatchers.IO。如果在没有 Retrofit 的情况下手写网络或数据库操作，必须使用 withContext(Dispatchers.IO) 显式切换。
+
+<br><br>
+
+2. **Retrofit 拼接规则与坑点**
+在 Retrofit 中，如果 baseUrl 声明为 "https://api.example.com/v1"（末尾无斜杠 /），而接口注解声明为 @GET("/users")（开头有斜杠 /），最终拼接出的完整请求地址是什么？为避免此类问题，Retrofit 对 baseUrl 和 @GET 路径的斜杠规范是什么？
+
+答：
+拼接地址为 https://api.example.com/users。规则是 baseUrl 必须以 / 结尾，@GET 路径开头不能有 /。
+@GET("/users") 开头的 / 会强行抹去 baseUrl 中的 /v1 路径，导致拼接为根域名路径，这是引发 404 错误的高频原因。
+
+
+<br><br>
+
+3. **网络异常处理（IOException vs HttpException）**
+当用户手机处于“完全无网/断网”状态时发起网络请求，与当网络正常但服务器返回“404 Not Found”时，Retrofit 分别会抛出什么异常？为什么仅写 catch (e: IOException) 无法阻止 404 错误引发的 App 闪退？
+
+答：
+断网/超时：抛出的是 java.io.IOException（如 UnknownHostException）。
+服务器 404/500：抛出的是 retrofit2.HttpException。
+为什么仅写 IOException 会闪退？
+因为在 Java/Kotlin 异常继承体系中，HttpException 继承自 RuntimeException（运行时异常），它不是 IOException 的子类。因此，catch (e: IOException) 无法拦截 HttpException，导致该异常漏网并直达主线程触发闪退。
+
+<br><br>
+
+4. **仓库模式的价值**
+在项目架构中，为什么不推荐让 ViewModel 直接调用 MarsApi.retrofitService.getPhotos()，而是必须在中间隔一层 MarsPhotosRepository 接口？这种设计对自动化单元测试（Unit Test）有什么决定性作用？ 
+
+答：
+直接调用会导致 ViewModel 与数据源锁死，不方便测试。对测试的决定性作用是可以传入假的数据仓库进行测试而不用连接真实网络。
+直接调用不会导致重绘问题，主要问题在于违背了“单一职责”与“依赖倒置原则”。
+
+<br><br>
+
+5. **手动依赖注入与ViewModel工厂**
+在手动依赖注入中，AppContainer（配货箱）与 Application（全局应用类）各自扮演什么角色？为什么当 ViewModel 的构造函数中包含了参数（如 private val repository: MarsPhotosRepository）时，系统要求我们必须编写 ViewModelProvider.Factory？
+
+答：
+AppContainer 创建并组装工具，Application 负责暴露它。工厂是因为系统默认只懂构建无参 ViewModel，需要说明书指导系统如何构建带参 ViewModel。
+
+<br><br>
+
+6. **结构化并发**
+什么是协程的“结构化并发”？如果一个挂起函数内部启动了 3 个子协程，其中 1 个子协程抛出了未捕获的异常，另外 2 个子协程会发生什么？
+
+答：
+“用协程写代码”不等于结构化并发。结构化并发特指：协程必须在明确的作用域（CoroutineScope）内声明，建立树状的父子关系。
+父协程捕获子协程的异常后，会自动链式取消所有的兄弟协程，等待它们清理完毕后再抛出异常，保证绝不泄漏后台任务。
+
+<br><br>
+
+7. **代码找错示例**
+以下是一段有缺陷的 ViewModel 网络请求代码，其中包含 3 处严重错误/隐患（会导致编译失败、主线程卡死或 App 闪退）。请指出这 3 处错误并说明原因：
+```
+class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() {
+
+    // ❌ 错误 1：普通 String 变量无法触发 Compose 重组！
+    // 应该写成：var uiState: String by mutableStateOf("") 或使用 StateFlow
+    var uiState: String = ""
+
+    fun loadData() {
+        // ❌ 错误 2：没有使用 viewModelScope.launch 开启协程！
+        // 如果接口没有 suspend，在主线程同步发请求会报 NetworkOnMainThreadException 崩溃！
+        try {
+            val list = repository.getMarsPhotos()
+            uiState = "成功获取 ${list.size} 条数据"
+        } catch (e: IOException) {
+            // ❌ 错误 3：只捕获了 IOException！
+            // 一旦服务器返回 404/500（HttpException），异常逃逸导致闪退！
+            uiState = "网络错误"
+        }
+    }
+}
+```
+
+<br><br>
+
+8. **依赖注入容器编写示例：**
+
+基础地址保持不变
+```
+interface AppContainer{
+···
+val usersReposity: UserReposity
+}
+```
+
+DefaultAppContainer如下：
+```
+class DefaultAppContainer: AppContainer{
+···
+//基础地址保持一致，拼接的后续地址改变
+private val retrofitUserService: UsersApiService by lazy{
+retrofit.create(UserApiService::class.java)
+}
+override val usersReposity: UserReposity by lazy{
+NetworkUsersReposity(retrofitUserService)
+}
+···
+}
+```
+
+<br><br>
+
+9. **状态机与 Compose UI 分支绘制**
+请编写一个 Kotlin sealed interface MainUiState，定义 Loading（加载中）、Success（成功，携带 List String 数据）和 Error（失败，携带 message: String 错误信息）三种状态。
+然后写一个 Compose 函数 MainScreen(uiState: MainUiState)，展示如何使用 when 表达式对这三种状态进行安全的分支渲染。
+
+答：
+```
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+
+// 1. 使用 sealed interface 建模 UI 的封闭三态
+sealed interface MainUiState {
+    object Loading : MainUiState
+    data class Success(val list: List<String>) : MainUiState
+    data class Error(val message: String) : MainUiState
+}
+
+// 2. 在 Compose 中使用 when 表达式进行类型安全的分支渲染
+@Composable
+fun MainScreen(uiState: MainUiState) {
+    when (uiState) {
+        // 状态 1：加载中 ──► 显示转圈组件
+        is MainUiState.Loading -> CircularProgressIndicator()
+        
+        // 状态 2：成功 ──► 渲染列表
+        is MainUiState.Success -> LazyColumn {
+            items(uiState.list) { item ->
+                Text(text = item)
+            }
+        }
+        
+        // 状态 3：失败 ──► 显示错误信息
+        is MainUiState.Error -> Text(text = "加载失败: ${uiState.message}")
+    }
+}
+```
+
+<br><br>
+
+## 第六部分：数据持久性
+### SQL简介
+#### 使用SQL对数据库执行读写操作
+Android 应用能够以多种方式存储数据，包括使用内部和外部存储空间。
+##### 关系型数据库的主要概念
+- 如果数据库可对表之间的关系进行建模，则称为关系型数据库。
+- 关系型数据库中的每个表均包含用于行的唯一标识符（例如，每行中的值都是自动递增整数的一个列）。此标识符称为主键。
+- 如果某个表引用了另一个表的主键，则该主键称为外键。出现外键表示表之间存在关系。
+
+**什么是SQLite？**
+SQLite 是一种常用的关系型数据库。具体而言，SQLite 指的是使用结构化查询语言（称为 SQL，有时简短发音为“sequel”）进行关系型数据库管理的一种轻量级 C 库。
+
+<br><br>
+
+##### 注意事项：
+并非所有数据库都会整理成表、列和行。其他类型的数据库称为 NoSQL，其结构与 JSON 对象类似，均包含嵌套的键值对。NoSQL 数据库的示例包括 Redis 或 Cloud Firestore。
+
+<br><br>
+
+**使用SQLite表示数据**
+![alt text](CpImages/image-55.png)
+数据库中的表和每个表中的列统称为架构。
+
+##### 使用SELECT语句读取数据
+**SQL SELECT 语句**
+
+SQL 语句（有时称为查询）可用于读取或操纵数据库。
+
+1. 可使用 SELECT 语句从 SQLite 数据库读取数据。简单的 SELECT 语句包含 SELECT 关键字，后跟列名称，接着是 FROM 关键字，然后是表名称。每个 SQL 语句都以英文分号 ; 结尾。
+
+```
+SELECT Column name FROM Table name;
+```
+
+2. SELECT 语句也可以返回多个列的数据。您必须使用英文逗号分隔列名。
+```
+SELECT Column1,Column2 FROM Table name;
+```
+
+3. 要选择表中的每个列，则使用通配符（*）代替列名称
+```
+SELECT * FROM Table name; 
+```
+
+无论是哪种情况，这样的简单 SELECT 语句都会返回表中的每一行。您只需指定希望其返回的列名称。
+
+<br><br>
+
+##### 注意事项
+虽然按照惯例，每个 SQL 语句都以英文分号 (;) 结尾，但 Android Studio 中的 Database Inspector 等某些编辑器可能会允许您省略英文分号。
+
+<br><br>
+
+##### 将SELECT语句同聚合函数和不同的值搭配使用
+**使用聚合函数减少列数：**
+
+SQL 语句不限于返回行。SQL 提供多种函数，可对特定列执行操作或计算，例如查找最大值或计算特定列可能的唯一值数量。这些函数称为聚合函数。您可以返回特定列的单个值，而不是返回特定列的所有数据。
+
+SQL聚合函数示例；
+- COUNT()：返回与查询匹配的行总数。
+- SUM()：返回所选列中所有行的值的总和。
+- AVG()：返回所选列中所有值的平均值。
+- MIN()：返回所选列中的最小值。
+- MAX()：返回所选列中的最大值。
+
+可以不直接使用列名称，而是调用聚合函数，并在圆括号里传入列名称作为参数。
+```
+SELECT Aggregate function(Column name)
+```
+
+<br><br>
+
+**使用DISTINCT过滤重复结果**
+选择一列时，您可以在前面添加 DISTINCT 关键字，可以从查询结果中移除重复项。
+```
+SELECT DISTINCT Column name FROM Table name;
+```
+
+**也可以在聚合函数中的列名称前面添加DISTINCT关键字**
+```
+SELECT Aggregate function(DISTINCT Column name) FROM Table name
+```
+
+<br><br>
+
+##### 使用WHERE子句过滤查询结果
+在表格名称后另起一行添加WHERE关键字，后跟表达式，提高可读性。
+```
+SELECT Column or aggregate functions FROM Table name WHERE Conditions.
+```
+
+与 Kotlin 不同，SQL 中的比较运算符是单个等号 (=)，而不是双等号 (==)。
+不等式运算符 (!=) 与 Kotlin 中的相同。SQL 还提供比较运算符 <、<=、> 和 >=。
+
+<br><br>
+
+**包含WHERE子句的逻辑运算符**
+1. SQL WHERE 子句不限于单个表达式。您可以使用 AND 关键字来仅包含同时满足这两个条件的结果，等同于 Kotlin and 运算符 (&&)
+2. 也可以使用 OR 关键字在结果中包含满足任一条件的行，等同于 Kotlin or 运算符 (|| )。
+3. 为确保可读性，您还可以使用 NOT 关键字来否定表达式。
+
+```
+WHERE First condition AND Second condition
+WHERE First condition OR Second condition
+WHERE NOT Condition
+```
+
+<br><br>
+
+**使用LIKE搜索文字**
+使用 WHERE 子句可以执行的一项超级实用操作是搜索特定列中的文本。如需实现此结果，您需要指定列名称，后跟 LIKE 关键字，然后是搜索字符串。
+
+```
+WHERE Column name LIKE Search string
+```
+
+1. 搜索字符串以百分号 (%) 开头，接着是要搜索的文本（搜索字词），再后跟百分号 (%)。
+2. 如果要搜索前缀（以特定文本开头的结果），请省略第一个百分号 (%)。
+3. 或者，如果您要搜索后缀，请省略最后一个百分号 (%)。
+
+```
+LIKE '%Search term%'
+LIKE 'Search term%'
+LIKE '%Search term'
+```
+
+<br><br>
+
+##### 对结果进行分组，排序和限制结果数量
+SQL 提供了一些其他子句，可以帮助您设置查询结果的格式。这些子句包括对结果进行分组、排序和限制结果数量。
+
+**使用GROUP BY对结果进行分组**
+如需向 SELECT 语句添加 GROUP BY 子句，请添加 GROUP BY 关键字，后跟要作为结果分组依据的列名称。
+```
+GROUP BY Column name 
+``` 
+
+一种常见用例是将 GROUP BY 子句与聚合函数搭配使用，以便按照不同的分区（例如列的值）划分聚合函数的结果。
+
+<br><br>
+
+**使用ORDER BY对结果进行排序**
+可以使用 ORDER BY 子句对查询结果进行排序，更改查询结果的顺序。添加 ORDER BY 关键字，后跟列名称，然后是排序方向。
+
+```
+ORDER BY Column name Sort direction
+```
+
+默认情况下，排序方向是a升序，您可以在 ORDER BY 子句中将其省略关键字ASC。如果您希望结果按降序排序，请在列名称后面添加 DESC。
+
+**如果在同一查询中同时使用排序与分组功能，则GROUP BY子句放在ORDER BY子句之前。**
+
+<br><br>
+
+**使用LIMIT限制结果数量**
+可以在查询中添加 LIMIT 子句，以仅返回特定数量的结果。添加 LIMIT 关键字，后跟要返回的行数上限。如果同时使用排序和限制数量功能，则 LIMIT 子句在 ORDER BY 子句之后。
+```
+LIMIT Max rows to return
+```
+
+也可以选择添加OFFSET关键字，后跟另一个数字，表示要跳过的行数。
+```
+LIMIT Max rows to return OFFSET Rows to skip
+```
+
+
+##### 在数据库中插入，更新和删除数据。
+**将数据插入数据库**
+可以使用 INSERT 语句向数据库添加新行。INSERT 语句以 INSERT INTO 开头，后跟要插入新行的表名称。VALUES 关键字另起一行，后跟一对圆括号，其中包含以英文逗号分隔的值列表。需要按照数据库列的相同顺序列出值。
+
+```
+INSERT INTO Table Name VALUES(Value of column 1,Value of Column,...);
+```
+
+##### CURRENT_TIMESTAMP 是一个特殊变量，在查询运行时，它会替换成当前时间 (UTC)
+
+
+<br><br>
+
+##### 更新数据库中的现有数据
+可以使用 UPDATE 语句更新一个或多个列的值。UPDATE 语句以 UPDATE 关键字开头，后跟表名称，然后是 SET 子句。
+
+```
+UPDATE Table name SET Set of columns and values;
+```
+
+SET 子句包含 SET 关键字，后跟要更新的列的名称。
+```
+SET First column = First Value,Second Column = Second Value,···
+```
+
+UPDATE 语句通常包含一个 WHERE 子句，用于指定要更新的单行或多行，这行/这些行会在各列更新为指定的“列-值”对。
+
+```
+UPDATE Table name SET Sets of Column and values Where Condition（s）; 
+```
+
+<br><br>
+
+##### 从数据库中删除行
+可以使用 SQL DELETE 语句从表中删除一行或多行。DELETE 语句以 DELETE 关键字开头，后跟 FROM 关键字，然后是表名称，接着是 WHERE 子句（用于指定要删除哪一行或哪些行）。
+```
+DELETE FROM Table name WHERE Condition;
+```
+
+<br><br>
+
+##### SELECT语句语法
+```
+SELECT Columns or aggregate functions FROM Table name 
+WHERE Conditions
+GROUP BY Columns
+ORDER BY Column name Sort folder 
+LIMIT Number of rows;
+```
+
+
+### 使用Room持久保留数据
+#### 使用Room持久保留数据
+Room 是一个持久性库，属于 Android Jetpack 的一部分。Room 是在 SQLite 数据库基础上构建的一个抽象层。SQLite 使用一种专门的语言 (SQL) 来执行数据库操作。Room 并不直接使用 SQLite，而是负责简化数据库设置和配置以及数据库与应用交互方面的琐碎工作。Room 还提供 SQLite 语句的编译时检查。
+(抽象层是一组隐藏了底层实现/复杂性的函数。抽象层可为现有功能集提供一个接口)
+
+
+##### Room的主要组件    
+Room 的以下三个组件可以使这些工作流变得顺畅。：
+- Room 实体 表示应用数据库中的表。您可以使用它们更新表中的行所存储的数据，以及创建要插入的新行。
+- Room DAOs 提供了供应用在数据库中检索、更新、插入和删除数据的方法。
+- Room Database 类是一个数据库类，可为您的应用提供与该数据库关联的 DAO 实例。
+
+**添加ROOM依赖项**
+在build.gradle.kts中的dependencies代码块中，为ROOM库添加依赖项。
+
+```
+implementation("androidx.room:room-runtime:${rootProject.extra["room_version"]}")
+ksp("androidx.room:room-compiler:${rootProject.extra["room_version"]}")
+implementation("androidx.room:room-ktx:${rootProject.extra["room_version"]}")
+```
+
+**KSP 是一个功能强大且简单易用的 API，用于解析 Kotlin 注解。**
+
+
+<br><br>
+
+##### 创建item实体
+1. @Entity 注解用于将某个类标记为数据库 Entity 类。对于每个 Entity 类，该应用都会创建一个数据库表来保存这些项。除非另行说明，否则 Entity 的每个字段在数据库中都表示为一列。存储在数据库中的每个实体实例都必须有一个主键。主键用于唯一标识数据库表中的每个记录/条目。应用分配主键后，便无法再修改主键；只要主键存在于数据库中，它就会表示实体对象。
+
+2. @Entity 注解有多个可能的参数。默认情况下（@Entity 没有参数），表名称与类名称相同。使用 tableName 参数可自定义表名称。
+
+<br>
+
+添加主键：为对应的属性添加@PrimaryKey 注解即可，可添加autoGenerate参数设置为true来实现自动生成主键列
+
+<br>
+
+
+
+##### 创建item DAO
+1. 数据访问对象 (DAO) 是一种模式，其作用是通过提供抽象接口将持久性层与应用的其余部分分离。这种分离遵循单一责任原则。
+
+2. DAO 的功能在于，让在底层持久性层执行数据库操作所涉及的所有复杂性与应用的其余部分分离。
+
+3. Room 库提供了便捷注解（例如 @Insert、@Delete 和 @Update），用于定义执行简单插入、删除和更新的方法，而无需编写 SQL 语句。
+
+4. 如果需要定义更复杂的插入、删除或更新操作，或者需要查询数据库中的数据，请改用 @Query 注解。
+
+5. 添加DAO接口需要给对应的接口添加对应的Dao注解，其他的方法也需要添加对应的注解（@Insert之类的）。
+
+**注：数据库操作比较耗时，需要在单独的线程上运行，Room不允许在主线程上访问数据库**
+
+<br>
+
+**冲突处理**
+代码中可能存在多个位置尝试使用存在冲突的不同值（比如同一主键）更新实体。实体是数据库中的行。我们需要设置冲突策略。
+设置方式为在对应的方法的注解部分后传入参数onConflict（参数 onConflict 用于告知 Room 在发生冲突时应该执行的操作。），并为其赋值（即选择对应的冲突策略）。
+@Insert(onConflict = OnConflictStrategy.IGNORE) 会在发生冲突时忽视新添加的内容。
+
+>[!WARNING]
+**其他冲突策略待学习补充**
+
+
+<br><br>
+
+**Room数据库中的Flow**
+1. 建议在持久性层中使用 Flow。将返回值类型设为 Flow 后，只要数据库中的数据发生更改，就会收到通知。Room 会保持更新此 Flow，也就是说，只需要显式获取一次数据。
+2. 由于返回值类型为 Flow，Room 还会在后台线程上运行该查询。您无需将其明确设为 suspend 函数并在协程作用域内调用它。
+Room 数据库中的 Flow 可以在数据库中的数据更改时发送通知，从而使数据处于最新状态。
+
+
+<br><br>
+
+##### 创建Database实例
+Database 类可为您的应用提供您定义的 DAO 实例。反过来，应用可以使用 DAO 从数据库中检索数据，作为关联的数据实体对象的实例。此外，应用还可以使用定义的数据实体更新相应表中的行，或者创建新行供插入。
+
+需要创建一个抽象 RoomDatabase 类，并为其添加 @Database 注解。此类有一个方法，如果数据库不存在，该方法会返回 RoomDatabase 的现有实例。
+
+<br><br>
+
+**以下是获取 RoomDatabase 实例的一般过程：**
+1. 创建一个扩展 RoomDatabase 的 public abstract 类。您定义的新抽象类将用作数据库持有者。您定义的类是抽象类，因为 Room 会为您创建实现。
+2. 为该类添加 @Database 注解。在参数中，为数据库列出实体并设置版本号。
+3. 定义一个返回 ItemDao 实例的抽象方法或属性，Room 会为您生成实现。
+4. 整个应用只需要一个 RoomDatabase 实例，因此请将 RoomDatabase 设为单例。
+5. 使用 Room 的 Room.databaseBuilder 创建 (item_database) 数据库。不过，仅当该数据库不存在时才应创建。否则，请返回现有数据库。
+
+<br><br>
+
+**如上内容的解释如下（直接理解比较抽象，让AI解释了一下）：**
+如果把 Room 比作一个图书馆：
+Entity（实体类） ＝ 书籍的物理分类与排版（数据表）。
+DAO（数据访问接口） ＝ 图书管理员（负责借书、还书、查找的动作）。
+RoomDatabase（数据库类） ＝ 这座图书馆本身（持有所有的表，并向外提供管理员）。
+以下为您逐句解析图中的话，并拆解其标准代码结构与底层原理。
+一、 逐句白话解析：图中的话到底是什么意思？
+1. “Database 类可为您的应用提供您定义的 DAO 实例...”
+意思：您在代码里不需要去 new 一个 DAO。您只需要找到 Database，调用它的抽象方法（如 db.itemDao()），Room 就会自动把一个现成的 DAO 递给您。
+2. “创建一个扩展 RoomDatabase 的 public abstract（抽象）类...”
+为什么必须是 abstract（抽象类）？
+因为您不需要也不可能自己去写打开 SQLite 数据库文件、读写二进制流的代码。您只需要声明一个抽象类，在项目编译时，Room 框架会自动帮您生成一个名为 InventoryDatabase_Impl 的隐藏实现类，去完成所有底层重活。
+3. “在 @Database 参数中，为数据库列出实体并设置版本号”
+为什么需要版本号（version）？
+数据库保存在用户的手机硬盘里。如果您今天发布的 App 数据库表有 3 列，下个月更新版本加了 1 列，版本号就必须从 1 改成 2。Room 看到版本号变大，就会自动去触发数据库迁移（Migration）。
+4. “整个应用只需要一个 RoomDatabase 实例，设为单例”
+为什么必须是单例（Singleton）？
+在手机磁盘上打开/关闭一个 SQLite 数据库文件是极其消耗 CPU 和内存的重度操作。如果每次要读数据都创建一个新的数据库对象，手机会瞬间卡顿甚至内存泄漏。必须保证整个应用全局共享这一个连接。
