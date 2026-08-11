@@ -4264,3 +4264,74 @@ WorkRequest 是否已完成，并且工作有任何输出数据。
 
 这些方法会返回 LiveData。LiveData 是生命周期感知型可观察数据容器。我们通过调用 .asFlow() 将其转换为 WorkInfo 对象的 Flow。
 
+<br><br>
+
+##### 取消工作
+可以使用 ID、标记和唯一链名称取消工作。
+
+取消工作API对照表
+
+|类型	|WorkManager 方法	|说明
+|:--|:--|:--
+|使用 id 取消工作	|cancelWorkById()	|此函数按 ID 取消特定的单个 WorkRequest（参数为 UUID）。
+|使用唯一链名称取消工作	|cancelUniqueWork()	|此函数按唯一链名称取消该链中的所有未完成工作（参数为 String）。
+|使用标记取消工作	|cancelAllWorkByTag()	|此函数按标记取消包含该指定标记的所有未完成工作（参数为 String）。
+|取消所有工作	|cancelAllWork()	|此函数取消该应用入队的所有未完成工作。
+
+
+<br><br>
+
+#### 可调用引用/方法引用(一种语法糖)
+1. 只要一个已有方法的参数类型和返回值，与形参所要求的**函数类型（Function Type）**完全匹配，Kotlin 就允许你直接使用 对象::方法名 来代表这个函数，而无需再用 { ... } 嵌套一层闭包
+![alt text](CpImages/image-56.png)
+
+2. 绑定的方法引用 (Bound Callable Reference)
+:: 的使用分为绑定和未绑定两种形式：
+   1. 绑定对象引用（截图中的形式）：对象实例::方法名
+例子：blurViewModel::applyBlur
+解释：它不仅引用了 applyBlur 这个函数，而且将这个函数绑定到了 blurViewModel 这个具体的内存对象上。当回调触发时，相当于直接在 blurViewModel 实例上执行该方法。
+   2. 未绑定类引用：类名::方法名
+例子：String::isNotEmpty
+解释：只引用了类的方法，并没有绑定具体的实例。调用时需要把类实例作为第一个参数传进去。
+   3. 双冒号的其他用法
+
+|用法|语法示例|说明
+|:--|:--|:--
+|方法引用	|viewModel::applyBlur	|引用一个成员函数。
+|属性引用	|viewModel::blurAmount	|引用一个变量/属性，可用于获取属性反射信息或 Getter/Setter。
+|构造函数引用	|::User 或 ::BlurWorker	|引用类的构造函数，等价于 { User() }。
+|类引用 (KClass)	|MainActivity::class.java	|获取 Kotlin 或 Java 的类反射对象（常用于 Intent 跳转）。
+
+
+<br><br>
+
+
+##### 工作约束
+WorkManager 支持 Constraints。约束条件是运行 WorkRequest 之前必须满足的要求。
+
+对于 requiresDeviceIdle() 约束条件，如果向其传递值 true，则仅当设备空闲时，工作才会运行。
+对于 requiresStorageNotLow() 约束条件，如果向其传递值 true，则仅当存储空间不足时，工作才会运行。
+
+
+
+##### 为WorkManager实现编写测试
+worker中完成的工作无法直接访问界面，属于业务逻辑，且WorkManager需要Android Context才能运行，默认情况下，本地单元测试没有Context，所以即使没有要测试的直接界面元素，也必须使用界面测试。
+
+<br>
+
+测试 worker 需要不同的工作构建器。WorkManager API 提供两种不同的构建器：
+TestWorkerBuilder
+TestListenableWorkerBuilder
+
+
+借助这两个构建器都可以测试 worker 的业务逻辑。对于 CoroutineWorkers（例如 CleanupWorker、BlurWorker 和 SaveImageToFileWorker），请使用 TestListenableWorkerBuilder 进行测试，因为它会处理协程的线程复杂性。
+
+
+<br><br>
+
+
+## 第八部分View和Compose
+### Android View 和 View中的Compose
+#### 使用View构建Android应用
+在compose模板创建项目时，会默认全部使用compose，从而默认删除了布局layout文件夹，所以需要创建安卓资源目录然后再在其中创建布局文件（xml格式）（同时需要导入对应的依赖）
+
