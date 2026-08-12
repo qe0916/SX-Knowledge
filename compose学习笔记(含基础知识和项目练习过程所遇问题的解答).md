@@ -1,26 +1,33 @@
 # Compose入门基础
+
 ## 第一部分：首个Android应用
+
 ### Kotlin编程简介
+
 #### 1. kotlin入门
+
 - Kotlin 程序需要有一个 main 函数作为程序的入口点。
 - 若要在 Kotlin 中定义函数，请使用 fun 关键字，后跟函数名称，用圆括号括起全部输入，后跟用花括号括起来的函数主体。
 - 函数名称应遵循驼峰命名法，并以小写字母开头。
 - 使用 println() 函数调用输出一些文本。
 
 #### 2. 在kotlin中创建和使用变量
+
 - 变量是存储单项数据的容器。
-必须先声明变量，然后才能使用它。
-val 关键字用于定义只读变量；其中的变量一旦赋值，就不能再更改。
-var 关键字用于定义可变变量。
-在 Kotlin 中，建议您尽可能使用 val，而不是 var。
-如需声明变量，请以 val 或 var 关键字开头，然后指定变量名称、数据类型和初始值。例如：val count: Int = 2。
-使用类型推断时，如果提供了初始值，则可以在变量声明中省略数据类型。
-一些常见的基本 Kotlin 数据类型包括：Int、String、Boolean、Float 和 Double。
-在声明或更新变量时，请使用赋值运算符 (=) 为变量赋值。
-只能更新通过 var 声明为可变变量的变量。
-增量运算符 (++) 用于为整数变量的值加 1，减量运算符 (--) 用于为整数变量的值减 1。
-“+” 符号用于串联各个字符串，也可用于将其他数据类型的变量（如 Int 和 Boolean）串联到 Strings。
+  必须先声明变量，然后才能使用它。
+  val 关键字用于定义只读变量；其中的变量一旦赋值，就不能再更改。
+  var 关键字用于定义可变变量。
+  在 Kotlin 中，建议您尽可能使用 val，而不是 var。
+  如需声明变量，请以 val 或 var 关键字开头，然后指定变量名称、数据类型和初始值。例如：val count: Int = 2。
+  使用类型推断时，如果提供了初始值，则可以在变量声明中省略数据类型。
+  一些常见的基本 Kotlin 数据类型包括：Int、String、Boolean、Float 和 Double。
+  在声明或更新变量时，请使用赋值运算符 (=) 为变量赋值。
+  只能更新通过 var 声明为可变变量的变量。
+  增量运算符 (++) 用于为整数变量的值加 1，减量运算符 (--) 用于为整数变量的值减 1。
+  “+” 符号用于串联各个字符串，也可用于将其他数据类型的变量（如 Int 和 Boolean）串联到 Strings。
+
 ---
+
 - 注释：
 
 单行和多行注释方法同C++和Java一样
@@ -30,35 +37,49 @@ var 关键字用于定义可变变量。
 /*
  *
  */
+
 ###### 待补充：转义序列
 
 #### 3.在kotlin中创建和使用函数
+
 - Kotlin 中的形参是不可变的。不能在函数主体中重新分配形参的值。 
 
 - 函数是用 fun 关键字定义的，包含可重复使用的代码段。
+
 - 函数有助于使大型程序更易于维护，并避免无谓地重复编写代码。
+
 - 函数可以返回值，您可以将其存储在变量中以备后用。
+
 - 函数可以接受形参，即函数主体内可用的变量。
+
 - 实参是您在调用函数时传入的值。
+
 - 您可以在调用函数时为实参命名。使用具名实参时，您可以对实参重新排序，而不会影响输出。
+
 - 您可以指定默认实参，以便在调用函数时省略该实参。
 
 ### 设置Android
+
 #### 如何连接Android设备
+
 您可以通过有线方式或 Wi-Fi 在实体设备上运行 Android 应用。
 Windows 用户需要安装 USB 调试驱动程序，才能在实体设备上运行应用。
 如果您是通过 Wi-Fi 运行应用，则可以使用二维码或 6 位数配对码进行配对。
 
-
 ### 构建基本布局
+
 #### 使用文本可组合项构建简单的应用
 
 ##### 注解
+
 是用于在代码中附加额外信息的方式，应用方法为在要注解的声明开头添加@字符
+
 ##### 如下是可组合函数的命名要求和规范
+
 可组合函数命名：
 不返回任何内容且带有 @Composable 注解的 Compose 函数必须使用 Pascal 命名法命名。Pascal 命名法是指一种命名惯例，采用这种命名法时，复合词中每个单词的首字母大写。Pascal 命名法与驼峰命名法之间的区别在于：在 Pascal 命名法中，所有单词的首字母都大写；而在驼峰命名法中，首字母可以是大写或小写。
 Compose 函数：
+
 - 必须是名词：DoneButton()
 - 不能是动词或动词短语：DrawTextField()
 - 不能是名词性介词：TextFieldWithLink()
@@ -66,52 +87,51 @@ Compose 函数：
 - 不能是副词：Outside()
 - 名词可以添加描述性形容词作为前缀：RoundIcon()
 
-
 ###### 注：可组合函数必须为所有形参提供默认值时才可预览。所以不要直接预览，而是在另一个函数中使用适当的形参调用可组合函数来预览。
 
 1. **添加新的文本元素：在可组合函数中加入可组合项**
-使用示例如下
-```
-@Composable
-fun GreetingText(message: String, modifier: Modifier = Modifier) {
+   使用示例如下
+   
+   ```
+   @Composable
+   fun GreetingText(message: String, modifier: Modifier = Modifier) {
     Text(
         text = message
     )
-}
-```
-
+   }
+   ```
 - 预览函数中调用该组合函数并传入实参即可预览
 
 ###### 注：全面屏时代的到来（Edge-to-Edge）：在 onCreate 里多了一行代码：enableEdgeToEdge()。它的作用是让 App 的界面彻底铺满屏幕，甚至延伸到手机最顶部的“电池、时间状态栏”和底部的“虚拟导航栏”下方（即沉浸式体验）。
+
 ###### 注：在最新的Android中新加入了Scaffold（脚手架）安全设计，会将页面结构固定好，现在默认创建的新项目会自动存在，使用了 Scaffold，就必须在它内部的第一个组件上应用 innerPadding。作用是防止内容被屏幕设计，图标，摄像头等遮盖，它会自动测量这些的高度，使内容在安全区域内显示。
 
 2. **更改文字大小**
-属性是：fontSize。fontSize = <数值>.sp 
-其单位有两种：SP(可缩放像素)和DP(密度无关像素).
-默认情况下两者单位大小相同，但前者会根据手机设置的首选文本大小进行调整
-使用时顶部需要导入对应的库
+   属性是：fontSize。fontSize = <数值>.sp 
+   其单位有两种：SP(可缩放像素)和DP(密度无关像素).
+   默认情况下两者单位大小相同，但前者会根据手机设置的首选文本大小进行调整
+   使用时顶部需要导入对应的库
 
 且同时需要指定行高，否则极易出现文字重叠效果
 lineHeight，行高，其单位和文字大小相同
 
 3. **再添加文本元素**
-在原来的组合项下直接重复之前的操作即可，不要忘记对应的形参，实参等。
+   在原来的组合项下直接重复之前的操作即可，不要忘记对应的形参，实参等。
 
 4. **将文本元素排列成一行或一列**
-界面层次结构基于包含机制，可用作父界面元素的可组合项有Column，Row，Box
+   界面层次结构基于包含机制，可用作父界面元素的可组合项有Column，Row，Box
 - Column、Row 和 Box 都是接受可组合内容作为参数的可组合函数，因此您可以在这些布局元素内放置项目。例如，Row 可组合项中的各个子元素彼此相邻地水平放置成一行。
 
 - 最后一个形参是函数时，可使用尾随lambda语法将函数作为形参传递给函数。可以将函数放在圆括号外部的大括号中，而不是放在圆括号内。
 
 ###### 文本元素排列成行或列的快捷操作
+
 - 在android studio中框选对应的内容，alt+enter（回车）选择surround with widget 然后进一步选择对应的排列方式即可。
 - 使用该方法会自动导入相关的包，手动编写时要手动在顶部导入。
-
 5. **对齐方式初见**
 - 在排列方式的参数列表中添加一个名为 verticalArrangement 的形参，并将其设置为 Arrangement.Center
 - 边距：modifier.padding,单位为dp
 - 文本对齐方式，添加textAlign属性：textAlign = TextAlign.Center
-
 
 ** Jetpack Compose 是用于构建 Android 界面的新款工具包。它使用更少的代码、强大的工具和直观的 Kotlin API，可以帮助您简化并加快 Android 界面开发。
 应用的界面 (UI) 就是您在屏幕上所看到的内容，包括文本、图片、按钮和许多其他类型的元素。
@@ -119,13 +139,14 @@ lineHeight，行高，其单位和文字大小相同
 可组合函数带有 @Composable 注解；此注解可告知 Compose 编译器：此函数用于将数据转换为界面。
 Compose 中的三个基本标准布局元素是 Column、Row, 和 Box。它们是接受可组合内容的可组合函数，因此您可以在其中放置项目。例如，Row 中的各个子项将彼此相邻地水平放置。
 
-
 #### 向安卓应用添加图片
+
 - 访问资源 ：R 类是 Android 自动生成的类，其中包含了项目中所有资源的 ID。在大多数情况下，资源 ID 与文件名相同。例如，可以使用以下代码访问上面的文件层次结构中的图片：
-R.drawable.graphic
-传入对应的资源ID（如上）作为参数调用painterResource() 函数，并将返回值分配给对应的变量
+  R.drawable.graphic
+  传入对应的资源ID（如上）作为参数调用painterResource() 函数，并将返回值分配给对应的变量
 
 相关使用示例如下
+
 ```
 @Composable
 fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
@@ -136,85 +157,100 @@ fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
     )
 }
 ```
+
 ---
 
 ##### 添加盒子布局：
+
 - 添加盒子布局：方法同前面的添加行列布局相同。
 - 导入的相关语句为：androidx.compose.foundation.layout.Box
 - 参数，属性设置同行列布局
 
-
 ##### 更改不透明度并缩放图片
+
 1. 缩放内容
 - 缩放内容：使用ContentScale属性，有多种类型
 - 使用ContentScale.Crop来缩放式，会均匀缩放，保持宽高比
 - 相关的导入语句为：androidx.compose.ui.layout.ContentScal
-
 2. 更改不透明度
 - 向 Image 可组合项添加 alpha 形参
 - 其单位为F
 
 ---
+
 #### 布局修饰符modifier
+
 - 用于装饰界面元素或为其添加行为，使用时需要将其作为可组合项或布局的形参,内边距，背景，行为等都是它负责的一部分   （描述不太正确）
-使用示例如下：
-```
-// Example
-Text(
+  使用示例如下：
+  
+  ```
+  // Example
+  Text(
     text = "Hello, World!",
     // Solid element background color
     modifier = Modifier.background(color = Color.Green)
-)
-```
+  )
+  ```
 
 - 与上述示例类似，您可以使用排列方式和对齐方式属性将修饰符添加到布局中，以控制子元素的位置。
+
 - 如需在 Row 中设置子元素的位置，请设置 horizontalArrangement 和 verticalAlignment 实参。对于 Column，请设置 verticalArrangement 和 horizontalAlignment 实参。
+
 - 排列方式属性用于在布局大小大于其子元素大小的总和时排列子元素。
 
 ##### 对齐和排列文本
+
 **内边距**
+
 - 界面元素会用自身包裹住其内容。为避免包裹地过紧，您可以在每一侧指定内边距大小。
 - 内边距将作为修饰符使用，这意味着您可以将其应用于任何可组合项。对于可组合项的每一侧（top,bottom, start,end），padding 修饰符都接受一个可选实参，该实参定义了内边距的大小。
-使用示例：
-```
-// This is an example.
-Modifier.padding(
+  使用示例：
+  
+  ```
+  // This is an example.
+  Modifier.padding(
     start = 16.dp,
     top = 16.dp,
     end = 16.dp,
     bottom = 16.dp
-)
-```
+  )
+  ```
 
 ##### 修饰符属性补充
+
 aspectRatio（）（宽高比修饰符），作用是约束组件强行保持指定的“宽度与高度的比例，其中参数设置方法同weight属性，1.0f时保持正方形。
 
-#####  总结
+##### 总结
+
 Android Studio 中的 Resource Manager 标签页可帮助您添加和整理图片及其他资源。
 Image 可组合项是用于在应用中显示图片的界面元素。
 Image 可组合项应包含内容说明，以便提高应用的无障碍性。
 应将向用户显示的文本（例如生日祝福语）提取到字符串资源中，以便让应用更容易翻译成其他语言。
 
 ### 练习题所遇问题相关知识
+
 1. 对齐和排列 
-Compose 的布局中，两者的分工是非常明确的：
-Arrangement（排列方式）：用于控制主轴（对于 Column 来说是垂直方向）上的子组件分布。
-Alignment（对齐方式）：用于控制交叉轴（对于 Column 来说是水平方向）上的子组件对齐
-使用示例：
-```
-Column(
+   Compose 的布局中，两者的分工是非常明确的：
+   Arrangement（排列方式）：用于控制主轴（对于 Column 来说是垂直方向）上的子组件分布。
+   Alignment（对齐方式）：用于控制交叉轴（对于 Column 来说是水平方向）上的子组件对齐
+   使用示例：
+   
+   ```
+   Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = modifier.fillMaxSize()
         )
-```
+   ```
 
 2. 多层嵌套Column中间某些Column缺少对齐方式会导致最终想要的对齐方式失效，同时多层嵌套会导致性能开销增大，代码出错可能性增强。
 
 3. 不给子组件包裹任何定位容器会导致使用默认的布局行为（堆叠布局），全部堆在左上角
+
 4. 使用Modifier的weight属性可以分配其内部子组件各自所占比重，单位为f，表明占剩余空间的几份
 
 #### weight属性的具体使用
+
 一、 使用前提：必须在 Row 或 Column 内部
 weight 修饰符并不是全局通用的，它被定义在 RowScope 和 ColumnScope 内部。
 这意味着：只有作为 Row 或 Column 的直接子组件，才能使用 weight。
@@ -240,21 +276,25 @@ fill = false：非强行撑满。子组件在分配到的最大空间内，可�
 ---
 
 ## 第二部分：构建应用界面
+
 ### kotlin基础知识
+
 #### 在kotlin中编写条件
+
 1. 比较运算符：
-等于：==
-小于：<
-大于：>
-小于或等于：<=
-大于或等于：>=
-不等于：!=
+   等于：==
+   小于：<
+   大于：>
+   小于或等于：<=
+   大于或等于：>=
+   不等于：!=
 2. else语句会在前面所有条件控制语句都不符合时自动执行。
 3. when语句处理多个条件时，使用逗号隔开条件，且只要满足一个条件就会执行对应的正文部分。
 4. 使用is 关键字可以用来检查数据的类型
 5. 正文仅包含一个返回值或表达式，您可以移除大括号
 
 ##### 摘要总结：
+
 在 Kotlin 中，可以使用 if/else 或 when 条件来实现分支。
 仅当 if 分支条件中的布尔表达式返回 true 值时，系统才会执行 if/else 条件中的 if 分支的正文。
 仅当前面的 if 或 else if 分支返回 false 值时，系统才会执行 if/else 条件中的后续 else if 分支。
@@ -264,29 +304,35 @@ fill = false：非强行撑满。子组件在分配到的最大空间内，可�
 if/else 和 when 条件可以用作语句或表达式。
 
 ---
+
 #### 在kotlin中使用可为null性
+
 - Kotlin 中声明可为 null 的变量，需要在相应类型的末尾添加 ? 运算符。
 - 存在不可为null的变量，所以要与可为null的变量分开定义，不要混淆
 - 在访问变量的成员时（即使用"."来访问时），该变量不能为null，否则编译报错（运行时崩溃），kotlin会强制对可为null类型强制执行null检查
 - 安全调用运算符"?." 可以访问可为null变量的方法和属性，不会导致崩溃
 - 也可以使"!!"非null断言运算符加上"."来访问可为null的变量的方法和属性。但是变量确实为null时，使用该运算符可能会抛出NullPointerException 错误，在异常未被处理时，运行报错。（异常处理后能正常运行）
 
-
 ##### 使用if-else语句来执行null检查
+
 - 可以在if/else语句中用if分支来执行null检查，if语句后的正文内容会假定变量不是 null。因此，在这个主体中，您可以随意访问变量的方法或属性
 - 在else语句的正文部分会假定变量为 null。因此，在这个主体中，您可以添加应在变量为 null 时运行的语句。else 分支是可选的。当 null 检查失败时，您只能使用 if 条件来运行 null 检查，而不执行默认操作。
 - 可以将 null 检查与 if/else 表达式结合使用，以将可为 null 的变量转换为不可为 null 的变量。
 - 在if/else语句的主体的最后一行要使用会生成不可为 null 类型的表达式或值，以便在 null 检查通过或失败时，将该表达式或值赋给不可为 null 的变量。
+
 ---
 
 ##### 使用Elvis运算符（?:）
+
 - 可以与 ?: 安全调用运算符搭配使用。这样可以在 ?. 安全调用运算符返回 null 时添加默认值。
-示例如下：
-```
-val lengthOfName = favoriteActor?.length ?: 0
-```
+  示例如下：
+  
+  ```
+  val lengthOfName = favoriteActor?.length ?: 0
+  ```
 
 #### 摘要内容
+
 可以将变量设置为 null，以表示该变量不存储任何值。
 不可将 null 赋给不可为 null 的变量。
 可将 null 赋给可为 null 的变量。
@@ -297,131 +343,157 @@ val lengthOfName = favoriteActor?.length ?: 0
 
 ---
 
-
 #### 在kotlin中使用类和对象
+
 ##### 定义类
+
 - 不要使用kotlin关键字，其他均可作为类的名称
 - 使用PascalCase大小写形式编写，每个字母以大写字母开头，且各个单词之间无空格
 - 类的组成部分：属性，方法，构造函数
 - 属性：用于指定类对象属性的变量。
-方法：包含类的行为和操作的函数。
-构造函数：一种特殊的成员函数，用于在定义类的整个程序中创建类的实例。
-##### 创建类的实例
+  方法：包含类的行为和操作的函数。
+  构造函数：一种特殊的成员函数，用于在定义类的整个程序中创建类的实例。
+  
+  ##### 创建类的实例
 - 方法与定义变量的方式类似。您可以使用 val 关键字来创建不可变变量，使用 var 关键字来创建可变变量。
 - 使用 val 关键字定义变量来引用对象时，变量本身为只读，但类对象仍然是可变的。（指不能改变其指向的存储的数据位置，但是能在更新其对象属性时更改对象的状态）
-```
-val smartTvDevice = SmartDevice()
-```
-##### 定义类方法
+  
+  ```
+  val smartTvDevice = SmartDevice()
+  ```
+  
+  ##### 定义类方法
 - 类中定义方法（函数）的语法与此前定义函数的语法相同，区别仅在于其被称为成员函数或方法，用于表示类的行为
 - 要在类的外部调用类方法，请以类对象开头，后面依次跟 . 运算符、函数名称和一对圆括号。
 
 ##### 定义类属性
+
 - 用于定义属性和变量的语法相同
 - 没有为属性定义 getter 和 setter 函数，Kotlin 编译器会在内部创建这些函数。
 - 想读取 get() 函数中的属性值或更新 set() 函数中的值，您需要使用对应属性的后备字段。该字段是由 Kotlin 编译器自动生成，并通过 field 标识符来引用。
 - 如果要更新 set() 函数中的属性值，可使用 set() 函数的形参（称为 value 形参），并将其赋给 field 变量
 
 ##### 定义构造函数
+
 - 构造函数的主要用途是指定类对象的创建方式。
 - 默认构造函数不含形参，构造函数中没有任何注解或可见性修饰符时，可以移除constructor关键字。
 - 默认构造函数会自动生成
-其示例
-```
-class SmartDevice constructor() {
+  其示例
+  
+  ```
+  class SmartDevice constructor() {
     ...
-}
-```
+  }
+  ```
 
 **定义形参化构造函数**
+
 - 若要保持不变性，同时避免使用硬编码值，请使用形参化构造函数进行初始化
+
 - 类没有默认构造函数，而尝试在不使用实参的情况下实例化对象，编译器就会报告错误。
+
 - Kotlin 中的构造函数主要有两类：
-主要构造函数：一个类只能有一个主要构造函数（在类标头中定义）。主要构造函数可以是默认构造函数，也可以是形参化构造函数。主要构造函数没有主体，表示其中不能包含任何代码。
-辅助构造函数：一个类可以有多个辅助构造函数。您可以定义包含形参或不含形参的辅助构造函数。辅助构造函数可以初始化类，具有包含初始化逻辑的主体。如果类有主要构造函数，则每个辅助构造函数都需要初始化该主要构造函数。
+  主要构造函数：一个类只能有一个主要构造函数（在类标头中定义）。主要构造函数可以是默认构造函数，也可以是形参化构造函数。主要构造函数没有主体，表示其中不能包含任何代码。
+  辅助构造函数：一个类可以有多个辅助构造函数。您可以定义包含形参或不含形参的辅助构造函数。辅助构造函数可以初始化类，具有包含初始化逻辑的主体。如果类有主要构造函数，则每个辅助构造函数都需要初始化该主要构造函数。
 
 - 辅助构造函数包含在类的主体中，其语法包括以下三个部分：
-辅助构造函数声明：辅助构造函数定义以 constructor 关键字开头，后跟圆括号。可视情况在圆括号中包含辅助构造函数所需的形参。
-主要构造函数初始化：初始化以冒号开头，后面依次跟 this 关键字和一对圆括号。可视情况在圆括号中包含主要构造函数所需的形参。
-辅助构造函数主体：在主要构造函数的初始化后跟一对大括号，其中包含辅助构造函数的主体。
+  辅助构造函数声明：辅助构造函数定义以 constructor 关键字开头，后跟圆括号。可视情况在圆括号中包含辅助构造函数所需的形参。
+  主要构造函数初始化：初始化以冒号开头，后面依次跟 this 关键字和一对圆括号。可视情况在圆括号中包含主要构造函数所需的形参。
+  辅助构造函数主体：在主要构造函数的初始化后跟一对大括号，其中包含辅助构造函数的主体。
 
 ##### 实现类的关系
-- 在类的关键字（class）前添加open关键字，使其具有扩展性（可被继承）
-- 创建子类的语法是从创建类标头开始。在构造函数的右圆括号后面，依次跟空格、冒号、另一个空格、父类名称以及一对圆括号。
-- 继承的关键字是冒号":"
-```
-class SmartTvDevice(deviceName: String, deviceCategory: String) :
-    SmartDevice(name = deviceName, category = deviceCategory) {
-}
-```
-- SmartTvDevice 的 constructor 定义没有指定属性是可变的还是不可变的，这意味着，deviceName 和 deviceCategory 形参只是 constructor 形参，而不是类属性。您无法在类中使用这些形参，只能将其传递给父类构造函数。
 
+- 在类的关键字（class）前添加open关键字，使其具有扩展性（可被继承）
+
+- 创建子类的语法是从创建类标头开始。在构造函数的右圆括号后面，依次跟空格、冒号、另一个空格、父类名称以及一对圆括号。
+
+- 继承的关键字是冒号":"
+  
+  ```
+  class SmartTvDevice(deviceName: String, deviceCategory: String) :
+    SmartDevice(name = deviceName, category = deviceCategory) {
+  }
+  ```
+
+- SmartTvDevice 的 constructor 定义没有指定属性是可变的还是不可变的，这意味着，deviceName 和 deviceCategory 形参只是 constructor 形参，而不是类属性。您无法在类中使用这些形参，只能将其传递给父类构造函数。
 1. 使用继承，需要在类之间建立关系，对象继承自某个类，也会是该类的实例
 - IS——A关系，父类可执行的操作，子类也可执行
-- IS-A 关系指的是继承。
-HAS-A 关系指的是组合。
-Kotlin中任何一个非抽象类默认都是不可以被继承的
 
+- IS-A 关系指的是继承。
+  HAS-A 关系指的是组合。
+  Kotlin中任何一个非抽象类默认都是不可以被继承的
 2. 替换子类中的父类方法
-使用override关键字，override 关键字会告知 Kotlin 运行时去执行子类所定义方法中包含的代码。
+   使用override关键字，override 关键字会告知 Kotlin 运行时去执行子类所定义方法中包含的代码。
 
 3. 使用 super 关键字在子类中重复使用父类代码
-从子类调用父类中被替换的方法，需要使用super关键字，从父类调用方法与从类外部调用该方法类似。语法是以 super 关键字开头，后面依次跟 . 运算符、函数名称和一对圆括号。
+   从子类调用父类中被替换的方法，需要使用super关键字，从父类调用方法与从类外部调用该方法类似。语法是以 super 关键字开头，后面依次跟 . 运算符、函数名称和一对圆括号。
 
 4. 替换子类中的父类属性
-与方法类似，使用同样的步骤来替换属性
-
+   与方法类似，使用同样的步骤来替换属性
 
 ##### 可见性修饰符
+
 - 可在类中隐藏自己的属性和方法，防止在类外未经授权的访问。
-可在软件包中隐藏类和接口，防止在软件包外未经授权的访问。
+  可在软件包中隐藏类和接口，防止在软件包外未经授权的访问。
 
 **Kotlin 提供了以下四种可见性修饰符：**
+
 - public：默认的可见性修饰符。可让系统在任何位置访问声明。对于您想在类外部使用的属性和方法，请标记为 public。
+
 - private：可让系统在相同类或源文件中访问声明。  
-某些属性和方法可能仅在类的内部使用，而且您不一定想让其他类使用。您可以使用 private 可见性修饰符标记这些属性和方法，以确保其他类不会意外访问它们。
+  某些属性和方法可能仅在类的内部使用，而且您不一定想让其他类使用。您可以使用 private 可见性修饰符标记这些属性和方法，以确保其他类不会意外访问它们。
 
 - protected：可让系统在子类中访问声明。对于您想在定义它们的类及其子类中使用的属性和方法，请使用 protected 可见性修饰符进行标记。
+
 - internal：可让系统在相同模块中访问声明。internal 修饰符与 private 类似，但您可以从类的外部访问内部属性和方法，只要是在相同模块中进行访问即可。
 
-
 ---
+
 - 模块module是源文件和构建设置的集合，可让您将项目划分为独立的功能单元。您的项目可以包含一个或多个模块。您可以独立构建、测试和调试每个模块。
-软件包就像是用来对相关类进行分组的目录或文件夹，模块则是用来为应用的源代码、资源文件和应用级设置提供容器。一个模块可以包含多个软件包。
+  软件包就像是用来对相关类进行分组的目录或文件夹，模块则是用来为应用的源代码、资源文件和应用级设置提供容器。一个模块可以包含多个软件包。
+
 ---
 
 - 不指定可见性修饰符时，类默认处于公开状态。类中的属性和方法也一样。
+
 - 声明类、方法或属性时，应将可见性修饰符放在声明语法之前
+
 - 为属性指定可见性修饰符的语法是以 private、protected 或 internal 修饰符开头，后跟定义属性的语法。
 
 - 为方法指定可见性修饰符的语法是以 private、protected 或 internal 修饰符开头，后跟定义方法的语法。
 
 - 为构造函数指定可见性修饰符的语法与定义主要构造函数的语法类似，但存在以下两点差异：
+  
   - 修饰符是在类名称之后、constructor 关键字之前的位置指定。
   - 为主要构造函数指定修饰符时，即使函数内没有任何形参，也必须保留 constructor 关键字和圆括号。
+
 ---
 
 ##### 类或构造函数的属性或方法可供访问的位置
-| 修饰符 | 可在相同类中访问 | 可在子类中访问 | 可在相同模块中访问 | 可在模块之外访问 |
-| :--- | :---: | :---: | :---: | :---: |
-| `private` | ✓ | X | X | X |
-| `protected` | ✓ | ✓ | X | X |
-| `internal` | ✓ | ✓ | ✓ | X |
-| `public` | ✓ | ✓ | ✓ | ✓ |
+
+| 修饰符         | 可在相同类中访问 | 可在子类中访问 | 可在相同模块中访问 | 可在模块之外访问 |
+|:----------- |:--------:|:-------:|:---------:|:--------:|
+| `private`   | ✓        | X       | X         | X        |
+| `protected` | ✓        | ✓       | X         | X        |
+| `internal`  | ✓        | ✓       | ✓         | X        |
+| `public`    | ✓        | ✓       | ✓         | ✓        |
 
 ---
 
 ##### 定义属性委托
+
 每一个属性的set函数内都要写一遍范围检查代码太过重复，写一个通用的“范围管理器”，然后将所有的都委托给它进行管理
+
 - Kotlin 中的属性使用后备字段在内存中存储值。可以使用 field 标识符来引用该字段。
+
 - 创建属性委托的语法是以变量声明开头，后面依次跟 by 关键字以及用于为属性处理 getter 和 setter 函数的委托对象。
 
 - 好处：
-代码零重复（DRY 原则）：原本要在音量、频道、亮度里写三遍的范围验证逻辑，现在只在 RangeRegulator 里写了一次。
-极度清晰的属性声明：在声明属性时，通过 by RangeRegulator(...) 一眼就能看出这个属性的初始值和范围限制。
-
+  代码零重复（DRY 原则）：原本要在音量、频道、亮度里写三遍的范围验证逻辑，现在只在 RangeRegulator 里写了一次。
+  极度清晰的属性声明：在声明属性时，通过 by RangeRegulator(...) 一眼就能看出这个属性的初始值和范围限制。
 
 #### 摘要总结：
+
 OOP 有四大原则：封装、抽象、继承和多态性。
 类是使用 class 关键字定义的，并包含属性和方法。
 属性与变量类似，不同之处在于属性可包含自定义 getter 和 setter。
@@ -434,10 +506,12 @@ HAS-A 关系指的是组合。
 Kotlin 提供了四种可见性修饰符：public、private、protected 和 internal 修饰符。
 属性委托可让您在多个类中重复使用 getter 和 setter 代码。
 
-
 #### 在kotlin中使用函数类型和lambda表达式
+
 ##### 将函数存储在变量中
+
 将函数作为值来引用，需要使用函数引用运算符(::)
+
 ```
 fun main() {
     val trickFunction = ::trick
@@ -449,23 +523,26 @@ fun trick() {
 ```
 
 ##### 将函数用作数据类型
-1. 要指定函数参数的类型或返回值类型时，需要用到如下例所示的表达函数类型的语法。
-```
-val treat: () -> Unit = {
-    println("Have a treat!")
-}
-```
-- trick 变量的数据类型为 () -> Unit。圆括号为空，因为函数没有任何参数。返回值类型为 Unit，因为函数不返回任何内容。如果您的参数接受两个 Int 参数并返回 Int，则其数据类型为 (Int, Int) -> Int。
 
+1. 要指定函数参数的类型或返回值类型时，需要用到如下例所示的表达函数类型的语法。
+   
+   ```
+   val treat: () -> Unit = {
+    println("Have a treat!")
+   }
+   ```
+- trick 变量的数据类型为 () -> Unit。圆括号为空，因为函数没有任何参数。返回值类型为 Unit，因为函数不返回任何内容。如果您的参数接受两个 Int 参数并返回 Int，则其数据类型为 (Int, Int) -> Int。
 2. 将函数用作返回值类型
 - 函数是一种数据类型，因此您可以像使用任何其他数据类型一样使用函数。您甚至可以从其他函数返回函数。
-```
-fun main() {
+  
+  ```
+  fun main() {
     val treatFunction = trickOrTreat(false)
     val trickFunction = trickOrTreat(true)
     treatFunction()
     trickFunction()
-}
+  }
+  ```
 
 fun trickOrTreat(isTrick: Boolean): () -> Unit {
     if (isTrick) {
@@ -482,12 +559,13 @@ val trick = {
 val treat = {
     println("Have a treat!")
 }
-```
 
+```
 3. 将一个函数作为参数传递给另一个函数
 lambda表达式中无法使用return关键字，函数中的最后一个表达式的结果将成为返回值。
 ![alt text](CpImages/image-0.png)
 ```
+
 fun trickOrTreat(isTrick: Boolean, extraTreat: (Int) -> String): () -> Unit {
     if (isTrick) {
         return trick
@@ -496,8 +574,8 @@ fun trickOrTreat(isTrick: Boolean, extraTreat: (Int) -> String): () -> Unit {
         return treat
     }
 }
-```
 
+```
 1. 可视为null的函数类型
 
 与其他数据类型一样，函数类型可声明为可为 null。在这些情况下，变量可以包含函数，也可以为 null。
@@ -522,9 +600,10 @@ fun trickOrTreat(isTrick: Boolean, extraTreat: (Int) -> String): () -> Unit {
 如果一个函数会返回或接受另一个函数作为实参，该函数就称为高阶函数。
 repeat（）函数函数就是一种高阶函数，是使用函数表达for循环的简介模式
 ```
-repeat(times: Int, action: (Int) -> Unit)
-```
 
+repeat(times: Int, action: (Int) -> Unit)
+
+```
 - times参数是操作应发生的次数，action参数是一个函数，它接受单个 Int 参数并返回 Unit 类型的函数。action 函数的 Int 参数是到目前为止已执行的操作次数，第一次迭代是零，第二次是1
 repeat函数类似for循环如下：
 ![alt text](CpImages/image-5.png)
@@ -548,15 +627,19 @@ repeat函数类似for循环如下：
 2. 添加Button可组合函数
 相关示例
 ```
+
 Button(onClick = { result = (1..6).random() }) {
             Text(stringResource(R.string.roll))
         }
+
 ```
 3. Spacer可组合函数
 - Spacer 接受 Modifier 作为形参。   
 4. 生成随机数字使用random()方法
 ```
+
 result = (1..6).random()
+
 ```
 5. 默认情况下，可组合函数是无状态的，这意味着它们不存储值，并且可随时被系统重组，从而导致值被重置。可使用Remember可组合函数1将对象存储在内存中。
 语法示例如图：
@@ -590,6 +673,7 @@ result = (1..6).random()
 文本框的使用
 示例：
 ```
+
 @Composable
 fun EditNumberField(modifier: Modifier = Modifier) {
    TextField(
@@ -598,6 +682,7 @@ fun EditNumberField(modifier: Modifier = Modifier) {
       modifier = modifier
    )
 }
+
 ```
 传递的形参：
 - value 形参是一个文本框，用于显示您在此处传递的字符串值。
@@ -616,36 +701,40 @@ fun EditNumberField(modifier: Modifier = Modifier) {
 不保存可组合项会导致其在重组期间重置状态
 使用示例如下：
 ```
-var amountInput by remember { mutableStateOf("") }
-```
 
+var amountInput by remember { mutableStateOf("") }
+
+```
 ##### 修改外观
 1. 向文本框添加标签
 ```
+
 TextField(
 //...
    label = { }
 )
-```
 
+```
 2. 将文本框从多行压缩成可水平滚动的单行
 ```
+
 TextField(
   // ...
    singleLine = true,
 )
-```
 
+```
 3. 配置屏幕上显示的键盘
 ```
+
 import androidx.compose.foundation.text.KeyboardOptions
 
 TextField(
   // ...
    keyboardOptions = KeyboardOptions(/*传入参数 keyboardType*/),
 )
-```
 
+```
 ##### 状态提升
 从可组合函数中提取状态后，生成的可组合函数称为无状态函数
 
@@ -668,8 +757,8 @@ TextField(
 
 使用语法示例如下：
 ```
-import androidx.compose.ui.text.input.ImeAction
 
+import androidx.compose.ui.text.input.ImeAction
 
 @Composable
 fun EditNumberField(
@@ -683,18 +772,20 @@ fun EditNumberField(
         )
     )
 }
-```
 
+```
 - 使用的是数字键盘，操作按钮是Next
 
 ##### 添加开关
 1. 切换开关具有两种状态，可让用户在两个选项之间进行选择。切换开关由滑道、滑块和可选图标组成
 2. Switch可组合项
 ```
+
 Switch(
     checked = roundUp,
     onCheckedChange = onRoundUpChanged,
 )
+
 ```
 ![alt text](CpImages/image-8.png)
 
@@ -705,6 +796,7 @@ Switch(
 ##### 添加对横屏显示的支持
 - 向修饰符添加 .verticalScroll(rememberScrollState())，使列能够垂直滚动。rememberScrollState() 会创建并自动记住滚动状态。
 ```
+
 @Composable
 fun TipTimeLayout() {
     // ...
@@ -718,11 +810,12 @@ fun TipTimeLayout() {
         //...
     }
 }
-```
 
+```
 ##### 向文本字段添加前置图标
 - 添加一个名为 leadingIcon 的参数，类型为 Int，并使用 @DrawableRes 为其添加注解。
 ```
+
 @Composable
 fun EditNumberField(
     @StringRes label: Int,
@@ -732,16 +825,18 @@ fun EditNumberField(
     onValueChanged: (String) -> Unit,
     modifier: Modifier = Modifier
 ) 
+
 ```
 在文本字段中添加
 ```
+
 TextField(
     value = value,
     leadingIcon = { Icon(painter = painterResource(id = leadingIcon), null) },
     //...
 )
-```
 
+```
 #### 编写自动化测试
 自动化测试的类型：
 1. 本地测试：
@@ -781,7 +876,7 @@ UI自动化测试的三段式命名法：
 #### 泛型，对象和扩展
 ##### 使用泛型创建可重复使用的类
 - 使用泛型类型（简称“泛型”）时，可以使用数据类型（例如类）指定可与其属性和方法结合使用的未知占位符数据类型。
-  
+
 语法格式如图
 ![alt text](CpImages/image-10.png)
 - 可让单个属性根据特定用例具有不同的数据类型。
@@ -929,9 +1024,10 @@ add() 的另一个版本有两个参数。第一个参数对应于应该插入�
 5. 更新特定索引处的元素
 使用下标语法更新现有元素：
 ```
-solarSystem[3] = "Future Moon"
-```
 
+solarSystem[3] = "Future Moon"
+
+```
 6. 从列表中移除元素
 - 使用 remove() 或 removeAt() 方法可移除元素。可以通过两种方法移除元素：将该元素传递到 remove() 方法中，或者使用 removeAt() 按索引移除该元素。
 
@@ -966,20 +1062,22 @@ solarSystem[3] = "Future Moon"
 
 3. 使用下表语法设置键值对,将 "Pluto" 键的值设置为 5。
 ```
-solarSystem["Pluto"] = 5
-```
 
+solarSystem["Pluto"] = 5
+
+```
 - 还可以使用get()方法访问值。
 无论您使用下标语法还是调用 get()，您传入的键都可能不存在于映射中。如果没有键值对，它将返回 null。
 - 下标语法或 put() 方法也可以修改已存在的键的值。
 其他使用同"集"和"列表"。
 ```
+
 println(solarSystem["Pluto"])
 println(solarSystem.get("Theia"))
 solarSystem.remove("Pluto")
 println(solarSystem.size)
-```
 
+```
 #### 摘要总结
 数组存储的是同一类型的有序数据，且具有固定大小。
 数组用于实现很多其他集合类型。
@@ -994,9 +1092,10 @@ println(solarSystem.size)
 forEach() 函数会针对集合中的每个项分别执行一次作为形参传递的函数。其运作方式与 repeat() 函数或 for 循环类似。系统会针对第一个元素执行 lambda，然后针对第二个元素执行，以此类推，直到针对集合中的每个元素都执行过为止。
 方法签名如下所示：
 ```
-forEach(action: (T) -> Unit)
-```
 
+forEach(action: (T) -> Unit)
+
+```
 forEach() 接受单个操作形参，即一个 (T) -> Unit 类型的函数。
 T 对应于集合包含的任何数据类型。由于 lambda 接受单个形参，因此您可以省略名称，并使用 it 来引用此形参。
 
@@ -1074,33 +1173,37 @@ lambda 表达式位于左大括号和右大括号之间。您可以访问属性�
 - 为了在特定位置获取元素，存在函数 elementAt（）。用整数作为参数调用它，你会在给定位置得到集合元素。第一个元素的位置为0，最后一个元素是(size - 1).
 - elementAt()对于不提供索引访问或静态上不提供索引访问的集合非常有用。对于List，更习惯使用索引访问算子get（）
 ```
+
 val numbers = linkedSetOf("one", "two", "three", "four", "five")
 println(numbers.elementAt(3))    
 ​
 val numbersSortedSet = sortedSetOf("one", "two", "three", "four")
 println(numbersSortedSet.elementAt(0)) // elements are stored in the ascending order
-```
 
+```
 - 还有一些有用的别名用于检索集合的第一个和最后一个元素：first（） 和 last（）。
 ```
+
 val numbers = listOf("one", "two", "three", "four", "five")
 println(numbers.first())    
 println(numbers.last())    
-```
 
+```
 为避免在检索不存在位置的元素时出现异常，请使用以下安全的elementAt()变体：
 - 当指定位置超出集合边界时，elementAtOrNull（） 返回 null。
 - elementAtOrElse（） 还会使用一个 lambda 函数，将参数映射到 集合元素类型的实例。当以界外位置被调用时，返回λ对该值的结果。IntelementAtOrElse()
 ```
+
 val numbers = listOf("one", "two", "three", "four", "five")
 println(numbers.elementAtOrNull(5))
 println(numbers.elementAtOrElse(5) { index -> "The value for index $index is undefined"})
-```
 
+```
 6. 扩展属性
 在不改动类的源码时，需要增加一个新的属性或方法时，可以使用扩展属性，对其他人无害，向前兼容。声明扩展属性和方法时需要在主函数外部声明，且扩展属性为get-only,不能存储数据，只能使用get方法来读取对应的值。
 使用示例：
 ```
+
 // 原写法
 val durationOfEvent = if (events[0].durationInMinutes < 60) {
         "short"
@@ -1109,16 +1212,15 @@ val durationOfEvent = if (events[0].durationInMinutes < 60) {
     }
 println("Duration of first event of the day: $durationOfEvent")
 
-
 //扩展属性写法
  val Event.durationOfEvent:String 
-    	get() = if(this.durationInMinutes < 60){
+        get() = if(this.durationInMinutes < 60){
             "short"
         }else{
             "long"
         }
-```
 
+```
 ---
 
 #### 构建可滚动列表
@@ -1130,6 +1232,7 @@ println("Duration of first event of the day: $durationOfEvent")
 - items是LazyColumn扩展出来的一个高阶函数，也能接受一个列表，并使用lambda表达式对列表里的每一个元素进行循环遍历。
 使用示例：
 ```
+
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
@@ -1144,15 +1247,15 @@ fun SimpleNameList(names: List<String>) {
         }
     }
 }
+
 ```
-
-
 items核心作用是：遍历给定的数据集合（List 或 Array），并将每个数据项自动映射到到其后的lambda语句（多是用于滚动列表）中的可组合项。
 
 新补充：items方法有多个属性，现补充一种
 使用key参数（使用原因：当列表发生删除，插入，重新排序，不指定key是，compose会默认按位置进行重组，会导致不必要的重绘，浪费性能，且存在丢失单个卡片内部的状态，如输入框内容，勾选状态）
 使用示例：
 ```
+
 data class Task(val id: String, val title: String)
 
 @Composable
@@ -1167,9 +1270,8 @@ fun TaskList(tasks: List<Task>) {
         }
     }
 }
+
 ```
-
-
 ##### 摘要总结
 使用 Card 可组合项创建列表项。
 修改 Card 可组合项中包含的界面。
@@ -1248,14 +1350,15 @@ RoundedCornerShape()
 
 - 可单独设置四个角的圆角半径
 ```
+
 RoundedCornerShape(
     topStart: CornerSize,
     topEnd: CornerSize,
     bottomEnd: CornerSize,
     bottomStart: CornerSize
 )
-```
 
+```
 ![alt text](CpImages/image-43.png)
 
 ##### 注：如上使用样例可能会导致部分图片侧边被截断。可通过添加Image组件的ContentScale 和 Crop 属性来根据显示大小来裁剪图片。
@@ -1263,9 +1366,10 @@ RoundedCornerShape(
 2. 向列表项添加形状
 Card 是可以包含一个可组合项并包含装饰选项的 Surface，可通过边框、形状等添加装饰。
 ```
-medium = RoundedCornerShape(bottomStart = 16.dp, topEnd = 16.dp)
-```
 
+medium = RoundedCornerShape(bottomStart = 16.dp, topEnd = 16.dp)
+
+```
 ##### 添加排版
 **Material Design 字型比例**
 字型比例是一系列字体样式的选择，可在应用中使用，确保样式既灵活又一致。Material Design 字型比例包含字型系统支持的 15 种字体样式。命名和分组已简化为：显示、大标题、标题、正文和标签，每个都有大号、中号和小号。包含可重复使用的文本类别，每个类别都有预期的应用和含义。
@@ -1282,6 +1386,7 @@ medium = RoundedCornerShape(bottomStart = 16.dp, topEnd = 16.dp)
 具体使用时需要初始化对应字体
 方法是将其设为 FontFamily 并使用字体文件 montserrat_regular 传入 Font。如需传入对应字体的粗体和斜体版本，还需要将对应的粗体版本的字体文件关联到FontWeight.Bold之类的。
 ```
+
 import androidx.compose.ui.text.font.FontWeight
 
 val AbrilFatface = FontFamily(
@@ -1292,11 +1397,12 @@ val Montserrat = FontFamily(
    Font(R.font.montserrat_regular),
    Font(R.font.montserrat_bold, FontWeight.Bold)
 )
-```
 
+```
 **向应用文本添加排版**
 在对应的文本处添加style属性，设置对应的样式
 ```
+
 @Composable
 fun DogInformation(
    @StringRes dogName: Int,
@@ -1315,8 +1421,8 @@ fun DogInformation(
        )
    }
 }
-```
 
+```
 ##### 添加顶部栏
 Scaffold 是一种布局，可为各种组件和屏幕元素（如 Image、Row 或 Column）提供槽。Scaffold 还为 TopAppBar 提供了槽。
 - TopAppBar 有四种不同的类型：居中、小、中和大。
@@ -1329,8 +1435,8 @@ CenterAlignedTopAppBar() 是 Jetpack Compose Material 3 提供的一个顶部应
 ◦ navigationIcon：导航按钮（如返回箭头）
 ◦ actions：右侧操作按钮（如搜索、菜单）
 ◦ scrollBehavior：与滚动内容联动的动画行为
-
 ```
+
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -1356,8 +1462,8 @@ fun MyCenterAlignedTopAppBar() {
         )
     )
 }
-```
 
+```
 - 如果页面需要多个操作按钮或可折叠效果，可以考虑 MediumTopAppBar 或 LargeTopAppBar。
 搭配 TopAppBarDefaults.exitUntilCollapsedScrollBehavior() 可实现随内容滚动的收缩动画。
 
@@ -1394,6 +1500,7 @@ Kotlin 中的浮点值为十进制数，以在数字末尾附上 f 或 F 表示�
 
 实现动画效果：
 ```
+
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 
@@ -1406,6 +1513,7 @@ Column(
            )
        )
 )
+
 ```
 - animationSpec 形参后添加对应的动画类型，示例中使用的是弹簧动画spring
 - spring其对应的参数是 阻尼比和刚度
@@ -1456,10 +1564,10 @@ animate*AsState
 
 |组件名称 | 视觉特点 | 常见应用场景 |
 | :--- | :--- | :--- |
-|TopAppBar	|标题靠左，小尺寸。	|最普通的二级子页面。|
-|CenterAlignedTopAppBar	|标题在正中间，小尺寸。	|应用的主入口页面。|
-|MediumTopAppBar	|标题较大偏左，向下滚动时可折叠变小。	|个人中心页、中等信息密度的列表页。|
-|LargeTopAppBar	|标题极大偏左，向下滚动时可折叠变小。	|视觉冲击力强的大图/详情页（类似微博、网易云音乐歌手页）。|
+|TopAppBar    |标题靠左，小尺寸。    |最普通的二级子页面。|
+|CenterAlignedTopAppBar    |标题在正中间，小尺寸。    |应用的主入口页面。|
+|MediumTopAppBar    |标题较大偏左，向下滚动时可折叠变小。    |个人中心页、中等信息密度的列表页。|
+|LargeTopAppBar    |标题极大偏左，向下滚动时可折叠变小。    |视觉冲击力强的大图/详情页（类似微博、网易云音乐歌手页）。|
 
 ②核心结构与关键参数解析
 所有的 Material 3 顶部应用栏都遵循同一个标准的结构设计：
@@ -1542,7 +1650,9 @@ activity 在其整个生命周期内可以在不同状态之间来回切换，�
 
 ---
 ```
+
 Log.d(TAG, "onCreate Called")
+
 ```
 **Log指令有三个重点**
 1. 日志消息的优先级，即消息的重要性。
@@ -1572,22 +1682,24 @@ onCreate() 和 onDestroy() 在单个 activity 实例的生命周期内只会调�
 ##### 在配置变量期间使用 rememberSaveable 保存值
 为了让 Compose 在配置更改期间保留状态，您必须使用 rememberSaveable。
 ```
+
 var revenue by remember { mutableStateOf(0) }
 ...
 var currentDessertImageId by remember {
     mutableStateOf(desserts[currentDessertIndex].imageId)
 }
+
 ```
 
 ```
+
 var revenue by rememberSaveable { mutableStateOf(0) }
 ...
 var currentDessertImageId by rememberSaveable {
     mutableStateOf(desserts[currentDessertIndex].imageId)
 }
+
 ```
-
-
 #### 摘要
 1. activity 生命周期
 activity 生命周期是 activity 会转换的一组状态。activity 生命周期从 Android OS 首次创建 activity 时开始，在 Android OS 销毁 activity 时结束。
@@ -1674,9 +1786,10 @@ _uistate和uistate变量命名是随意的，不一定要是这个，且前加�
 equals(参数，ignoreCase = true/false)
 是string类型自带的方法，调用方式示例如下：
 ```
-userGuess.equals(currentWord, ignoreCase = true)
-```
 
+userGuess.equals(currentWord, ignoreCase = true)
+
+```
 3. copy（）方法
 copy() 方法注意事项：使用 copy() 函数复制对象，您可以更改对象的部分属性，同时保持其余属性不变。
 示例：
@@ -1782,6 +1895,7 @@ startDestination：此字符串路线用于定义应用首次显示 NavHost 时�
 ##### Context 是一个抽象类，其实现由 Android 系统提供。它允许访问应用专用资源和类，以及向上调用应用级别的操作（例如启动 activity 等）。
 使用代码示例：
 ```
+
 import androidx.compose.foundation.layout.fillMaxHeight
 import com.example.cupcake.data.DataSource.flavors
 
@@ -1794,8 +1908,8 @@ composable(route = CupcakeScreen.Flavor.name) {
         modifier = Modifier.fillMaxHeight()
     )
 }
-```
 
+```
 **这一部分的“val context = LocalContext.current” 的作用是？：**
 核心作用是：获取当前 Android 系统的“上下文对象（Context）”，以便用它去读取存放在 strings.xml 里的文本资源。
 
@@ -1839,11 +1953,11 @@ Pair<参数类型1,参数类型2>
 <br><br>
 **导航到其他路线**
 在 NavHostController 实例上调用 navigate() 方法即可导航到其他路线。
-
 ```
+
 navController.navigate(route)
-```
 
+```
 navigation 方法仅接受一个参数：与 NavHost 中定义的路线相对应的 String。如果路线与 NavHost 中的 composable() 任一调用匹配，应用便会转到该屏幕。
 
 通过调用 navigate()，屏幕不仅会发生变化，而且会实际放置在返回堆栈之上。此外，当您点按系统返回按钮时，即可返回到上一个界面。
@@ -1855,9 +1969,10 @@ navigation 方法仅接受一个参数：与 NavHost 中定义的路线相对应
 
 使用popBackStack方法来实现
 ```
-navController.popBackStack(route,inclusive)
-```
 
+navController.popBackStack(route,inclusive)
+
+```
 该方法有两个必需参数。
 - route：此字符串表示您希望返回到的目标页面的路线。
 - inclusive：这是一个布尔值，如果为 true，还会弹出（移除）指定路线。如果为 false，popBackStack() 将移除起始目标页面之上的所有目标页面，但不包含该起始目标页面，并仅留下该起始目标页面作为最顶层的屏幕显示给用户。
@@ -1865,11 +1980,11 @@ navController.popBackStack(route,inclusive)
 ##### popBackSatck方法的知识补充
 1. 无参数时在FragmentManager中会直接弹出返回栈的最上层Fragment
 2. 有参数时在FragmentManager中，语法示例如下
-   
-```
-getSupportFragmentManager().popBackStack("tagName", 0);
 ```
 
+getSupportFragmentManager().popBackStack("tagName", 0);
+
+```
 第一个参数是事务的 name（在 addToBackStack(name) 时设置）。
 第二个参数是标志位：
 - 0：弹出到指定事务之后的状态（保留该事务之前的 Fragment）。
@@ -1878,9 +1993,10 @@ getSupportFragmentManager().popBackStack("tagName", 0);
 3. 无参数时在NavController中，返回到上一个目的地，相当于一次返回键
 4. 有参数时在NavController中
 ```
-findNavController().popBackStack(R.id.homeFragment, false)
-```
 
+findNavController().popBackStack(R.id.homeFragment, false)
+
+```
 第一个参数是目标目的地的 ID。
 第二个参数 inclusive：
 - false：保留目标目的地。
@@ -1907,50 +2023,57 @@ intent 将请求系统执行某项操作，通常用于呈现新的 activity。�
 **所有类型的intent创建流程是相同的。**
 使用示例：
 ```
+
 import android.content.Context
 import android.content.Intent
 import com.example.cupcake.R
 
 /**
- * 完整原生拆解版：分享订单信息
- */
-private fun shareOrder(
-    context: Context,       // 1. 系统上下文（用于启动外置 App 和读取资源）
-    subject: String,        // 2. 邮件/消息的主题
-    summary: String         // 3. 订单的详细摘要正文
-) {
-    // 步骤 1：创建隐式 Intent 对象，并指定系统动作 ACTION_SEND（代表发送/分享数据）
-    val intent = Intent(Intent.ACTION_SEND)
 
-    // 步骤 2：设置数据 MIME 类型（声明分享的是纯文本 text/plain）
-    intent.type = "text/plain"
-
-    // 步骤 3：向 Intent 中装载数据 Payload（键值对）
-    intent.putExtra(Intent.EXTRA_SUBJECT, subject) // 存入主题
-    intent.putExtra(Intent.EXTRA_TEXT, summary)     // 塞入正文
-
-    // 步骤 4：创建系统“应用选择器（Chooser）”弹窗
-    val chooserTitle = context.getString(R.string.new_cupcake_order)
-    val chooserIntent = Intent.createChooser(intent, chooserTitle)
-
-    // 步骤 5：借助 Context 调用系统方法，启动选择器弹窗并发送 Intent
-    context.startActivity(chooserIntent)
-}
-```
-
+* 完整原生拆解版：分享订单信息
+  */
+  private fun shareOrder(
+   context: Context,       // 1. 系统上下文（用于启动外置 App 和读取资源）
+   subject: String,        // 2. 邮件/消息的主题
+   summary: String         // 3. 订单的详细摘要正文
+  ) {
+   // 步骤 1：创建隐式 Intent 对象，并指定系统动作 ACTION_SEND（代表发送/分享数据）
+   val intent = Intent(Intent.ACTION_SEND)
+  
+   // 步骤 2：设置数据 MIME 类型（声明分享的是纯文本 text/plain）
+   intent.type = "text/plain"
+  
+   // 步骤 3：向 Intent 中装载数据 Payload（键值对）
+   intent.putExtra(Intent.EXTRA_SUBJECT, subject) // 存入主题
+   intent.putExtra(Intent.EXTRA_TEXT, summary)     // 塞入正文
+  
+   // 步骤 4：创建系统“应用选择器（Chooser）”弹窗
+   val chooserTitle = context.getString(R.string.new_cupcake_order)
+   val chooserIntent = Intent.createChooser(intent, chooserTitle)
+  
+   // 步骤 5：借助 Context 调用系统方法，启动选择器弹窗并发送 Intent
+   context.startActivity(chooserIntent)
+  }
+  
+  ```
+  
+  ```
 
 ##### 让应用栏响应导航
+
 ```
 val backStackEntry by navController.currentBackStackEntryAsState()
 ```
+
 currentBackStackEntryAsState()方法的作用：
+
 - 这是一个专门给 Compose 使用的监听函数。
 - 它会将导航栈顶部的变化，转化为 Compose 能够感知并触发重组的 State（状态）。
 
 valueOf()会拿着圆括号内的参数去对应的的类中找到对应的常量
 
-
 #### 导航测试编写
+
 测试 Compose Navigation 时，您无权访问在应用代码中能够访问的相同 NavHostController。不过，您可以使用 TestNavHostController 并为此导航控制器配置测试规则。
 
 **在 Kotlin 中，lateinit 关键字用于声明可在声明对象后初始化的属性。**
@@ -1983,8 +2106,8 @@ valueOf()会拿着圆括号内的参数去对应的的类中找到对应的常�
 ```
 
 ##### 创建辅助方法
-界面测试通常需要重复执行某些步骤，确保界面处于可以测试界面特定部分的状态。自定义界面可能还需要一些复杂断言，这些复杂断言需要多行代码。在测试中编写辅助方法可以避免编写重复代码
 
+界面测试通常需要重复执行某些步骤，确保界面处于可以测试界面特定部分的状态。自定义界面可能还需要一些复杂断言，这些复杂断言需要多行代码。在测试中编写辅助方法可以避免编写重复代码
 
 **测试方法命名惯例**
 测试方法名称与您在应用代码中使用的函数名称不同。下面提供了一种良好的测试方法命名惯例：thingUnderTest_TriggerOfTest_ResultOfTest。
@@ -1992,31 +2115,34 @@ valueOf()会拿着圆括号内的参数去对应的的类中找到对应的常�
 <br><br>
 
 ##### 在compose的自动化测试中：
+
 1. onNodeWithText()是一个查找器方法，用于定位UI元素
 
 2. perform系列方法被称为操作器，用于模拟真实用户交互行为
 
-
 ### 适应不同屏幕的尺寸
+
 #### 构建具有动态导航栏的自适应应用
+
 ##### 在大屏设备上运行应用
+
 **创建可调整大小的模拟器来检查应用**
 在添加对应的模拟器时选择带有Resizable (Experimental)标识的设备 ，然后剩下的步骤同添加普通的模拟器相同。
 
 - 竖屏模式是手机的主要屏幕方向，但横屏模式是平板电脑的主要屏幕方向。在设计自适应性时，相关屏幕尺寸会受到当前窗口大小和设备屏幕方向（而不仅仅是设备尺寸）的影响。
 
-
 ##### 让布局适应不同的屏幕尺寸
+
 如要构建自适应应用，您需要根据屏幕尺寸更改布局。布局发生更改的测量点称为“断点”。Material Design 创建了一个可以涵盖大多数 Android 屏幕的主观断点范围。
 
 **自适应布局中的“断点”概念与调试中的“断点”术语不同。**
-
 
 **使用窗口大小类别**
 为 Compose 引入的 WindowSizeClass API 简化了 Material Design 断点的实现。
 窗口大小类别针对宽度和高度引入了三种尺寸：较小、中等和较大。
 其对应的依赖
-``` 
+
+```
 ···
 dependencies {
 ...
@@ -2025,23 +2151,26 @@ dependencies {
 ```
 
 ##### 实现自适应导航布局
+
 有底部导航栏，侧边导航栏，持续存在的、永久性抽屉式导航栏等导航栏布局类型
 
 <br><br>
 
 #### 构建具有自适应布局的应用
+
 ##### 不同屏幕尺寸的预览
+
 - 如需为中等屏幕添加预览，请在 Preview 注解形参中设置中等 widthDp 值，并将 WindowWidthSizeClass.Medium 值指定为 对应的预览可组合项的形参
 - 大屏幕也是类似，调整对应的widthDp值即可
 
 ##### 实现自适应内容布局
 
-
 ##### 针对不同屏幕尺寸进行验证
+
 打开自动旋转来测试状态保存是否正常
 
-
 ##### 为自适应应用添加自动化测试
+
 Modifier的testTag方法是用于给UI组件打上的专门的ID，用于自动化测试脚本精确定位对应的UI组件。
 它不会被用户看到，也不会影响界面外观和排版。   
 
@@ -2056,12 +2185,14 @@ Modifier的testTag方法是用于给UI组件打上的专门的ID，用于自动�
 
 #### 练习所遇到的相关问题：暂无
 
-
 <br><br>
 
 ## 第五部分：连接到互联网
+
 ### 从互联网获取数据
+
 #### kotlin园地中的协程（coroutine）简介
+
 ##### 同步代码
 
 一个函数是同步函数还是异步函数取决于其组成部分。
@@ -2069,12 +2200,9 @@ Modifier的testTag方法是用于给UI组件打上的专门的ID，用于自动�
 
 delay() 实际上是 Kotlin 协程库提供的特殊挂起函数。main() 函数的执行将在此时挂起（即暂停），然后在指定的延迟时长结束后恢复执行。
 
-
 调用协程库中提供的 runBlocking() 函数来封装现有代码。runBlocking() 用于运行一个事件循环，该事件循环可在每项任务准备好恢复时从中断处继续执行任务，因此可以同时处理多项任务。
 
-
 runBlocking() 是同步函数；在其 lambda 块中的所有工作完成之前，它不会返回。这意味着它会等待 delay() 调用中的工作完成，然后执行之后的语句。
-
 
 **挂起函数**
 挂起函数只能从协程或从其他挂起函数中调用。
@@ -2084,6 +2212,7 @@ runBlocking() 是同步函数；在其 lambda 块中的所有工作完成之前�
 挂起函数可包含零个或多个挂起点。挂起点是函数内可挂起函数执行的位置。函数执行恢复后，会从代码中上次中断的地方继续执行函数的其余部分。
 
 想知道执行程序所用的时间（包含延迟时间在内），那么可以将代码封装在对 measureTimeMillis() 的调用中，以毫秒为单位返回运行传入的代码块所用的时间。添加 import 语句 (import kotlin.system.*) 以访问此函数。输出执行时间并除以 1000.0，将毫秒转换为秒。
+
 ```
 import kotlin.system.*
 import kotlinx.coroutines.*
@@ -2110,13 +2239,13 @@ suspend fun printTemperature() {
 ```
 
 ##### 异步代码
+
 **launch（）**
 使用协程库中的 launch() 函数启动一个新协程。如需并发执行任务，请向代码中添加多个 launch() 函数，以便多个协程可以同时执行。
 
 使用协程编写代码的方式称为结构化并发。
 
 Kotlin 中的协程遵循名为结构化并发的关键概念，即除非您明确要求并发执行（例如，使用 launch()），否则代码在默认情况下依序执行并与底层事件循环协同工作。此原则假定，如果您调用一个函数，那么无论该函数在实现细节中使用了多少协程，都应在彻底完成其工作后再返回。即使因异常而失败，一旦系统抛出异常，该函数也不再有待处理的任务。因此，在函数返回控制流后，所有工作都会完成，无论函数抛出异常还是成功完成工作都是如此。
-
 
 Kotlin 协程通过结构化并发，为所有并发任务划定了明确的“作用域边界”。调用一个函数，要么它内部所有协程全部成功完成后返回；要么内部任何一个环节出错，所有子任务全部清理干净后抛出异常返回 —— 绝不会在后台留下任何不受控制的悬空任务。
 
@@ -2156,6 +2285,7 @@ suspend fun getTemperature(): String {
 ```
 
 ##### Deferred是一个接口，继承自Job，它是一个可以取消，可以等待完成的任务，且具备返回结果的能力。
+
 ##### 使用Deferred的原因是为了在并发任务中，简洁地获取返回值，且不阻塞线程。
 
 可以通过对 Deferred 对象调用 await() 来访问这些协程的结果。
@@ -2201,20 +2331,20 @@ coroutineScope{} 用于为任务创建局部作用域。在此作用域内启动
 <br><br>
 
 ##### 异常和取消
+
 异常是指代码执行期间发生的意外事件，应实现适当的方法来处理异常，以防止应用崩溃。
 
 **协程异常**
 可以抛出AssertionError方法并传入详细说明响应错误的消息字符串
+
 ```
 throw AssertionError("Temperature is invalid")
 ```
 
 协程存在父子关系，当某个子协程因发生异常而失败时，异常会向上传播。系统会取消父协程，继而取消所有其他子协程
 
-
 **try-catch 异常** (异常捕获)
 使用try-catch将可能会抛出异常的代码块括起来，格式类似java的异常捕获，且同样适用于包含协程的异步代码。
-
 
 提供方会执行工作并生成结果。使用方则使用相应结果。当提供方存在异常时，如果异常未得到处理，使用方便会获取相应异常，而协程也将失败。不过，如果提供方能够捕获并处理异常，使用方便不会看到相应异常，并会看到有效的结果。
 
@@ -2223,7 +2353,6 @@ throw AssertionError("Temperature is invalid")
 <br><br>
 
 ##### 在协程代码中的 try-catch 语句中，请避免捕获常规 Exception，因为这包含的异常极多。您可能会无意中捕获并抑制某个错误，而实际上这个错误属于代码中应该予以修复的 bug。另一个重要原因是，协程的取消（参见下文）依赖于 CancellationException。因此，如果您捕获任何类型的 Exception（包括 CancellationExceptions）而不重新将其抛出，协程内的取消行为便可能与预期不同。
-
 
 <br><br>
 
@@ -2235,7 +2364,7 @@ throw AssertionError("Temperature is invalid")
 suspend fun getWeatherReport() = coroutineScope {
     val forecast = async { getForecast() }
     val temperature = async { getTemperature() }
-    
+
     delay(200)
     temperature.cancel()
 
@@ -2251,9 +2380,11 @@ suspend fun getWeatherReport() = coroutineScope {
 <br><br>
 
 ##### 协程概念
+
 异步或并发执行工作时，您需要回答一些问题，包括执行工作的方式、协程应存在的时长、协程取消或因错误而失败时应执行的操作等。协程遵循结构化并发原则，当您在结合使用不同机制的代码中使用协程时，这一原则会迫使您不得不回答这些问题。
 
 **作业**
+
 - 使用 launch() 函数启动协程时，它会返回一个 Job 实例。作业包含协程的句柄（即对协程的引用），因此您可以管理其生命周期。
 - 从以 async() 函数开头的协程返回的 Deferred 对象也是 Job，并且包含相应协程未来的结果。
 - 作业可用于控制协程的生命周期或持续时间（job.cancel()）
@@ -2263,16 +2394,19 @@ suspend fun getWeatherReport() = coroutineScope {
 <br><br>
 
 **作业层次结构**
+
 - 当一个协程启动另一个协程时，从新协程返回的作业称为原始父作业的子级。
 - 这些父级与子级关系形成了作业层次结构，其中的每个作业都可以启动其他作业，依此类推。
 
 **这些父级与子级的关系会规定子级和父级以及属于同一个父级的其他子级的某些行为。**
 影响如下：
+
 - 如果某个父作业被取消，那么其子作业也会被取消。
 - 使用 job.cancel() 取消某个子作业时，该子作业会终止，但其父级不会被取消。
 - 如果某个作业失败并引发异常，其父级中具有该异常的作业也会被取消。这称为错误向上传播（到父级、父级的父级，依此类推）。
 
 **CoroutineScope**
+
 - 协程通常启动到 CoroutineScope 中。这可以确保没有不受管理而不知所踪的协程，因此不会浪费资源。
 - launch() 和 async() 是 CoroutineScope 的扩展函数。对该作用域调用 launch() 或 async()，以在该作用域内创建新协程。
 - CoroutineScope 与生命周期相关联，生命周期对该作用域内的协程存留时长设置了界限。如果某个作用域被取消，那么其作业也会被取消，而且取消会传播到其子作业。如果作用域内的某个子作业失败并引发异常，那么其他子作业会被取消，父作业也会被取消，而且会向调用方重新抛出异常。
@@ -2288,14 +2422,14 @@ suspend fun getWeatherReport() = coroutineScope {
 CoroutineContext 提供将在其中运行协程的上下文的相关信息。CoroutineContext 本质上是一个用于存储元素的映射，其中的每个元素都有一个唯一的键。
 
 上下文中可能包含的字段（非必填）：
+
 - name - 协程的名称，用于唯一标识协程
 - job - 控制协程的生命周期
 - dispatcher - 将工作分派到适当的线程
 - exception handler - 处理协程中执行的代码所抛出的异常
-  
-
 
 **以下是 CoroutineContext 的默认值，如果您没有为其提供值，则会使用这些值：**
+
 - 协程名称的默认值为“coroutine”
 - 父作业无默认值
 - 协程调度程序的默认值为 Dispatchers.Default
@@ -2323,12 +2457,13 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 
 除了应用开始时的主线程，创建多个线程来执行其他工作，这些额外的线程被称为工作器线程。
 
-
 **kotlin内置的一些调度程序**
+
 - Dispatchers.Main:使用此调度程序可在 Android 主线程上运行协程。此调度程序主要用于处理界面更新和互动以及执行快速工作。
 - Dispatchers.IO:此调度程序经过了专门优化，适合在主线程之外执行磁盘或网络 I/O。例如，读取或写入文件以及执行任何网络操作。
 - Dispatchers.Default:在调用 launch() 和 async() 时，如果其上下文中未指定调度程序，就会使用此默认调度程序。您可以使用此调度程序在主线程之外执行计算密集型工作。例如，处理位图图片文件。
-###### 补充：还有 Executor.asCoroutineDispatcher() 和 Handler.asCoroutineDispatcher() 扩展
+  
+  ###### 补充：还有 Executor.asCoroutineDispatcher() 和 Handler.asCoroutineDispatcher() 扩展
 
 <br><br>
 
@@ -2336,6 +2471,7 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 2. 希望将某些操作移出主线程，就可以使用 withContext 切换用于相应工作的调度程序。从可用调度程序（Main、Default 和 IO）中进行相应选择，具体取决于操作的类型。然后，就可以将工作分配到指定用于相应用途的线程（或称为线程池的线程组）。协程可以自行挂起，而调度程序也会影响协程的恢复方式。
 
 #### 摘要
+
 借助协程，您无需学习新的编程方式，即可编写以并发方式长时间运行的代码。协程采用依序执行的设计。
 协程遵循结构化并发的原则，不仅有助于确保工作不会不知所踪，还能将工作与限定了工作存留时长的作用域相关联。除非您明确要求并发执行（例如，使用 launch() 或 async()），否则代码在默认情况下依序执行并与底层事件循环协同工作。此原则假定，如果您调用一个函数，那么无论该函数在实现细节中使用了多少协程，都应在彻底完成其工作（除非因异常而失败）后再返回。
 suspend 修饰符用于标记函数，表示可以挂起并于稍后恢复该函数的执行。
@@ -2346,14 +2482,16 @@ CoroutineScope 通过其 Job 来控制协程的生命周期，并以递归方式
 CoroutineContext 定义协程的行为，并可包含对作业和协程调度程序的引用。
 协程使用 CoroutineDispatcher 来确定用于其执行的线程。
 
-
 #### android studio中的协程简介
+
 如果需从可组合项内安全地调用挂起函数，则需要使用 LaunchedEffect() 可组合项。只要还在组合中，LaunchedEffect() 可组合项就会运行提供的挂起函数。您可以使用 LaunchedEffect() 可组合函数实现下述所有目标：
+
 - 借助 LaunchedEffect() 可组合项，您可以安全地从可组合项调用挂起函数。
 - 当 LaunchedEffect() 函数进入组合时，它会启动一个协程，并将代码块作为参数传递。只要还在组合中，它就会运行提供的挂起函数。当用户点按 RaceTracker 应用中的 Start 按钮时，LaunchedEffect() 会进入组合并启动一个协程来更新进度。
 - 当 LaunchedEffect() 退出组合时，协程会被取消。在应用中，如果用户点按 Reset/Pause 按钮，系统会从组合中移除 LaunchedEffect()，并取消底层协程。
 
 ##### 编写单元测试测试协程
+
 可以直接在 runtTest 构建器中调用 对应的函数，但默认的测试实现会忽略对 delay() 的调用。因此，需要等到 run() 完成执行后，才能分析进度。
 
 所以可以使用advancedTimeBy()辅助函数将时间提前。
@@ -2361,8 +2499,8 @@ CoroutineContext 定义协程的行为，并可包含对作业和协程调度程
 
 然后进行和普通单元测试一样的流程即可。
 
-
 #### 摘要
+
 - 借助协程，您无需学习新的编程方式，即可编写以并发方式长时间运行的代码。协程的执行按照设计顺序进行。
 - suspend 关键字用于标记函数或函数类型，以指示其可以执行、暂停和恢复一组代码指令。
 - suspend 函数只能通过其他挂起函数进行调用。
@@ -2377,9 +2515,10 @@ CoroutineContext 定义协程的行为，并可包含对作业和协程调度程
 
 <br><br>
 
-
 #### 从互联网获取数据
+
 ##### 网络服务和Retrofit
+
 如今，大多数 Web 服务器都使用一种名为表征状态转移 (REST, REpresentational State Transfer) 的常用无状态网络架构来运行 Web 服务。提供此架构的 Web 服务称为 RESTful 服务。
 
 通过统一资源标识符 (URI) 以标准化方式向 RESTful Web 服务发出请求。URI 可按名称识别服务器中的资源，而不会暗示其位置或访问方式。
@@ -2387,7 +2526,6 @@ CoroutineContext 定义协程的行为，并可包含对作业和协程调度程
 网址（统一资源定位符）是 URI 的子集，用于指定资源的位置以及检索资源的机制。
 
 网址指的是可通过超文本传输协议 (http:) 从网络获取的标识资源，如 /realestate 或 /photos。
-
 
 **Web服务请求**
 每个 Web 服务请求均包含 URI，并使用网络浏览器（例如 Chrome）所使用的 HTTP 协议传输至服务器。HTTP 请求包含一项用于告知服务器该执行什么操作的操作。
@@ -2400,11 +2538,11 @@ DELETE，用于从服务器中删除数据。
 
 - Web 服务的响应会采用一种常用的数据格式，例如 XML（可扩展标记语言）或 JSON（JavaScript 对象表示法）。JSON 格式以键值对形式表示结构化数据。
 
-
 **Retrofit 库**
 Retrofit 库与 REST 后端进行通信。它会生成代码，但需要根据我们传递给它的参数为 Web 服务提供 URI。
 
 相关的依赖项如下：
+
 ```
 // Retrofit 
 implementation("com.squareup.retrofit2:retrofit:2.9.0")
@@ -2417,13 +2555,12 @@ implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
 <br><br>
 
 ##### 连接互联网
-Retrofit 会根据 Web 服务的内容为应用创建网络 API。它从 Web 服务提取数据，并通过独立的转换器库来路由数据。该库知道如何解码数据，并以 String 等对象形式返回这些数据。Retrofit 内置对 XML 和 JSON 等常用数据格式的支持。Retrofit 最终会创建一个代码来为您调用和使用此服务，包括关键详细信息（例如在后台线程上运行请求）。
 
+Retrofit 会根据 Web 服务的内容为应用创建网络 API。它从 Web 服务提取数据，并通过独立的转换器库来路由数据。该库知道如何解码数据，并以 String 等对象形式返回这些数据。Retrofit 内置对 XML 和 JSON 等常用数据格式的支持。Retrofit 最终会创建一个代码来为您调用和使用此服务，包括关键详细信息（例如在后台线程上运行请求）。
 
 Retrofit 包含一个 ScalarsConverter，它支持字符串和其他基元类型。
 
 lazy 延迟初始化：是指特意延迟创建对象，直至需要该对象为止，避免不必要的计算和使用其他的计算资源。
-
 
 **ViewModelScope**
 viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域。在此作用域内启动的协程会在 ViewModel 被清除时自动取消。
@@ -2433,7 +2570,9 @@ viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域
 <br><br>
 
 ##### 添加互联网权限和异常处理
+
 **Android权限**
+
 - Android 上的权限旨在保护 Android 用户的隐私。Android 应用必须声明或请求访问敏感用户数据（如联系人、通话记录和某些系统功能，如相机或互联网）的权限。
 
 使用对应的权限需要在mainfest文件中添加声明其所需的权限
@@ -2443,14 +2582,16 @@ viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域
 **网络请求的基础地址不要写错，对应的请求资源端点也是，否则会出现404等错误**
 
 #### 内容补充：网络请求地址拼接规范：基础地址要以 / 结尾，否则会报错，接口注解的路径不以 / 开头，否则会被识别为绝对地址，会完全替换掉 baseUrl 中的整个路径部分。()
+
 ![alt text](CpImages/image-54.png)
 
-
 ##### 使用kotlinx.serialization解析JSON响应
+
 **JSON**
 请求的数据通常采用 XML 或 JSON 等常见数据格式之一。每次调用都会返回结构化数据，并且您的应用需要知道该结构是什么，才能从响应中读取数据。
 
 JSON 响应的结构具有以下特征：
+
 - JSON 响应是一个数组（以英文方括号表示）。该数组包含 JSON 对象。
 - JSON 对象括在英文大括号中。
 - 每个 JSON 对象都包含一组以英文逗号分隔的键值对。
@@ -2465,44 +2606,52 @@ kotlinx.serialization 提供了一系列库，用于将 JSON 字符串转换为 
 <br><br>
 
 **@SerialName 注解**
+
 - 有时，JSON 响应中的键名可能会使 Kotlin 属性引起混淆，或者可能与建议的编码样式不匹配。例如，在 JSON 文件中，img_src 键使用下划线，而按照惯例，Kotlin 属性则使用大写和小写字母（“驼峰命名法”）。
 
 如需在数据类中使用与 JSON 响应中的键名不同的变量名称，请使用 @SerialName 注解。
 使用该注解可将变量映射到对应的JSON属性
 示例如下：
+
 ```
 @SerialName(value = "img_src") 
 val imgSrc: String
 ```
 
-
 #### 摘要
+
 REST Web 服务
+
 - Web 服务是通过互联网提供的基于软件的功能，可让您的应用发出请求并获取返回的数据。
 - 常见 Web 服务使用的是 REST 架构。提供 REST 架构的 Web 服务称为 RESTful 服务。RESTfulRESTful Web 服务是使用标准网络组件和协议构建的。
 - 您可通过 URI 以标准化方式向 REST Web 服务发出请求。
 - 若要使用 Web 服务，应用必须建立网络连接，然后与该服务进行通信。然后，应用必须接收响应数据，并将该数据解析成应用可以使用的格式。
 - Retrofit 库是一个客户端库，可让应用向 REST Web 服务发出请求。
 - 使用转换器指示 Retrofit 如何处理它发送至 Web 服务的数据，以及它从 Web 服务获取的返回数据。例如，ScalarsConverter 会将 Web 服务数据视为 String 或其他基元。
-如需让应用能够连接到互联网，请在 Android 清单中添加 "android.permission.INTERNET" 权限。
+  如需让应用能够连接到互联网，请在 Android 清单中添加 "android.permission.INTERNET" 权限。
 - 延迟初始化会将对象创建操作委派为在首次使用时执行。它会创建引用，但不会创建对象。在首次访问对象后，此后每次访问都会创建并使用引用。
 
 JSON 解析
+
 - Web 服务的响应通常会采用 JSON 格式（一种表示结构化数据的通用格式）。
 - JSON 对象是键值对的集合。
 - JSON 对象集合是一个 JSON 数组。作为 Web 服务的响应，您会得到一个 JSON 数组。
-键值对中的键会用英文引号引起来。值可以是数字或字符串。
+  键值对中的键会用英文引号引起来。值可以是数字或字符串。
 - 在 Kotlin 中，数据序列化工具位于单独的组件 kotlinx.serialization 中。kotlinx.serializationkotlinx.serialization 提供了一系列库，用于将 JSON 字符串转换为 Kotlin 对象。kotlinx.serialization
 - Kotlin 序列化转换器库是一个由社区开发的库，适用于 Retrofit：retrofit2-kotlinx-serialization-converter。
 - kotlinx.serialization 可将 JSON 响应中的键与具有相同名称的数据对象中的属性进行匹配。kotlinx.serialization
 - 如需为键使用不同的属性名称，请使用 @SerialName 注解和 JSON 键 value 为该属性添加注解。
 
 ### 从互联网加载和显示图片
+
 #### 添加仓库和手动依赖项注入
+
 如果数据源编码比较复杂或添加了额外的数据源，则数据源职责会被封装在单独的数据源类中，而仓库将负责管理所有数据源。
 
 ##### 什么是仓库
+
 通常，仓库类的作用包括：
+
 - 向应用的其余部分公开数据。
 - 集中管理数据更改。
 - 解决多个数据源之间的冲突。
@@ -2510,14 +2659,17 @@ JSON 解析
 - 存放业务逻辑。
 
 ##### 创建数据层
+
 仓库类以其所负责的数据命名。仓库命名惯例是数据类型 + 仓库。
 
 <br><br>
 
 ##### 依赖项注入
+
 某个类需要另一个类，则所需的类被称为依赖项。
 
 类获取这些所需对象的方法有两种：
+
 1. 让类实例化所需的对象本身
 2. 将所需对象作为实参传入
 
@@ -2530,6 +2682,7 @@ JSON 解析
 依赖项注入是指在运行时提供依赖项，而不是将其硬编码到调用类中。
 
 实现依赖项注入的好处：
+
 - 有助于提高代码的可重用性。代码不依赖于特定对象，从而提高灵活性。
 - 使重构更轻松。代码是松散耦合的，因此重构一段代码不会影响另一段代码。
 - 有助于进行测试。可以在测试期间传入测试对象。
@@ -2538,8 +2691,8 @@ JSON 解析
 
 <br><br>
 
-
 ##### 编写测试调度程序
+
 默认协程调度程序（称为Main调度程序），会封装Android界面线程，而Android界面线程在单元测试中不可用。因为单元测试是在工作站上（而非 Android 设备或模拟器）执行的。所以在编写单元测试时，测试的类等对象使用了默认协程调度需要将其替换为支持单元测试的调度程序。
 
 - Kotlin 协程库为此提供了一个名为 TestDispatcher 的协程调度程序。在任何创建新协程的单元测试中，都需要使用 TestDispatcher（而非 Main 调度程序）
@@ -2550,11 +2703,12 @@ JSON 解析
 
 ![alt text](CpImages/image-52.png)
 
-
 #### 从互联网加载和显示图片
+
 使用Coil库来下载，缓冲，解码以及缓存图片
 
 ##### 添加AsyncImage可组合项
+
 它是一个用于异步执行图片请求并呈现结果的可组合项
 
 ```
@@ -2571,9 +2725,9 @@ AsyncImage的placeholder与error属性 同Image的painter属性一样，可以�
 <br><br>
 
 ##### 延迟网格
+
 LazyVerticalGrid 和 LazyHorizontalGrid 可组合项支持在网格中显示列表项。延迟垂直网格会在可垂直滚动容器中跨多个列显示其列表项，而延迟水平网格则会在水平轴上实现相同的行为。
 ![alt text](CpImages/image-53.png)
-
 
 **项键**
 当用户滚动网格（LazyColumn 中的 LazyRow）时，列表项的位置会发生变化。不过，由于屏幕方向发生变化或者添加或移除了项，用户可能会丢失该行中的滚动位置。项键可以帮助人根据键来保持滚动位置。
@@ -2583,6 +2737,7 @@ LazyVerticalGrid 和 LazyHorizontalGrid 可组合项支持在网格中显示列�
 <br><br>
 
 #### 练习：构建两栖动物应用
+
 Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
 
 本指南梳理了基于 Jetpack Compose + Retrofit + Coil + MVVM + 手动依赖注入
@@ -2617,7 +2772,7 @@ Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
 二、 核心技术栈选型
 
 | 功能模块        | 选用技术 / 库                             | 说明                                  |
-| :---------- | :----------------------------------- | :---------------------------------- |
+|:----------- |:------------------------------------ |:----------------------------------- |
 | **UI 框架**   | Jetpack Compose (Material 3)         | 声明式 UI 框架，使用 `LazyColumn` 实现高效列表渲染  |
 | **网络通信**    | Retrofit 2                           | 官方推荐 HTTP 客户端，基于接口与注解声明请求           |
 | **JSON 解析** | `kotlinx.serialization`              | 官方轻量级 Kotlin 原生 JSON 序列化/反序列化库      |
@@ -2643,7 +2798,7 @@ Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.MyApplication">
-        
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -2980,31 +3135,31 @@ class MainActivity : ComponentActivity() {
 四、 核心技术点与常见避坑指南
 
 1. 异常处理：IOException 与 HttpException 的区分
-
-  - IOException：捕获设备无网络、WiFi 断开、DNS 无法解析或连接超时。
-  - HttpException：捕获服务器返回的 HTTP 错误状态码（如 404 Not Found、500 Internal Server
-    Error）。
-  - 避坑：如果不捕获 HttpException，遇到 404 错误时应用会在主线程直接闪退。
+   
+   - IOException：捕获设备无网络、WiFi 断开、DNS 无法解析或连接超时。
+   - HttpException：捕获服务器返回的 HTTP 错误状态码（如 404 Not Found、500 Internal Server
+     Error）。
+   - 避坑：如果不捕获 HttpException，遇到 404 错误时应用会在主线程直接闪退。
 
 2. Retrofit 拼接规则
-
-  - BASE_URL 必须以斜杠 / 结尾（如 "https://api.example.com/"）。
-  - @GET("path") 注解中的路径不能以斜杠 / 开头（若写成 @GET("/path") 会导致根域名路径被覆盖错误）。
+   
+   - BASE_URL 必须以斜杠 / 结尾（如 "https://api.example.com/"）。
+   - @GET("path") 注解中的路径不能以斜杠 / 开头（若写成 @GET("/path") 会导致根域名路径被覆盖错误）。
 
 3. 全面屏内边距适配
-
-  - 在使用 Scaffold 与 enableEdgeToEdge() 时，必须将 Scaffold 提供的 innerPadding 传给子组件的
-    Modifier.padding(innerPadding)，防止列表卡片滑动到系统状态栏或导航栏下方被遮挡。
+   
+   - 在使用 Scaffold 与 enableEdgeToEdge() 时，必须将 Scaffold 提供的 innerPadding 传给子组件的
+     Modifier.padding(innerPadding)，防止列表卡片滑动到系统状态栏或导航栏下方被遮挡。
 
 4. 依赖项与 API 编译版本稳定性 (Gradle)
-
-  - 若遇到 AAR Metadata 错误（要求 API 37 编译），需将 libs.versions.toml 中的 coreKtx 强制锁定为与
-    API 36 兼容的稳定版本（如 1.15.0）。
-
+   
+   - 若遇到 AAR Metadata 错误（要求 API 37 编译），需将 libs.versions.toml 中的 coreKtx 强制锁定为与
+     API 36 兼容的稳定版本（如 1.15.0）。
 
 #### 第五章的知识补全与加深
+
 1. **协程调度器（Coroutines Dispatchers）**
-在 Kotlin 协程中，Dispatchers.Main、Dispatchers.IO 和 Dispatchers.Default 分别适用于什么场景？在没有 Retrofit 自动处理线程切换的情况下，耗时的网络请求或数据库读写应该强制运行在哪个调度器上？
+   在 Kotlin 协程中，Dispatchers.Main、Dispatchers.IO 和 Dispatchers.Default 分别适用于什么场景？在没有 Retrofit 自动处理线程切换的情况下，耗时的网络请求或数据库读写应该强制运行在哪个调度器上？
 
 答：
 Main 用于界面更新与互动；IO 优化用于磁盘/网络 I/O；Default 用于计算密集型工作。强制运行在 Dispatchers.IO 上。
@@ -3014,17 +3169,16 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 <br><br>
 
 2. **Retrofit 拼接规则与坑点**
-在 Retrofit 中，如果 baseUrl 声明为 "https://api.example.com/v1"（末尾无斜杠 /），而接口注解声明为 @GET("/users")（开头有斜杠 /），最终拼接出的完整请求地址是什么？为避免此类问题，Retrofit 对 baseUrl 和 @GET 路径的斜杠规范是什么？
+   在 Retrofit 中，如果 baseUrl 声明为 "https://api.example.com/v1"（末尾无斜杠 /），而接口注解声明为 @GET("/users")（开头有斜杠 /），最终拼接出的完整请求地址是什么？为避免此类问题，Retrofit 对 baseUrl 和 @GET 路径的斜杠规范是什么？
 
 答：
 拼接地址为 https://api.example.com/users。规则是 baseUrl 必须以 / 结尾，@GET 路径开头不能有 /。
 @GET("/users") 开头的 / 会强行抹去 baseUrl 中的 /v1 路径，导致拼接为根域名路径，这是引发 404 错误的高频原因。
 
-
 <br><br>
 
 3. **网络异常处理（IOException vs HttpException）**
-当用户手机处于“完全无网/断网”状态时发起网络请求，与当网络正常但服务器返回“404 Not Found”时，Retrofit 分别会抛出什么异常？为什么仅写 catch (e: IOException) 无法阻止 404 错误引发的 App 闪退？
+   当用户手机处于“完全无网/断网”状态时发起网络请求，与当网络正常但服务器返回“404 Not Found”时，Retrofit 分别会抛出什么异常？为什么仅写 catch (e: IOException) 无法阻止 404 错误引发的 App 闪退？
 
 答：
 断网/超时：抛出的是 java.io.IOException（如 UnknownHostException）。
@@ -3035,7 +3189,7 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 <br><br>
 
 4. **仓库模式的价值**
-在项目架构中，为什么不推荐让 ViewModel 直接调用 MarsApi.retrofitService.getPhotos()，而是必须在中间隔一层 MarsPhotosRepository 接口？这种设计对自动化单元测试（Unit Test）有什么决定性作用？ 
+   在项目架构中，为什么不推荐让 ViewModel 直接调用 MarsApi.retrofitService.getPhotos()，而是必须在中间隔一层 MarsPhotosRepository 接口？这种设计对自动化单元测试（Unit Test）有什么决定性作用？ 
 
 答：
 直接调用会导致 ViewModel 与数据源锁死，不方便测试。对测试的决定性作用是可以传入假的数据仓库进行测试而不用连接真实网络。
@@ -3044,7 +3198,7 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 <br><br>
 
 5. **手动依赖注入与ViewModel工厂**
-在手动依赖注入中，AppContainer（配货箱）与 Application（全局应用类）各自扮演什么角色？为什么当 ViewModel 的构造函数中包含了参数（如 private val repository: MarsPhotosRepository）时，系统要求我们必须编写 ViewModelProvider.Factory？
+   在手动依赖注入中，AppContainer（配货箱）与 Application（全局应用类）各自扮演什么角色？为什么当 ViewModel 的构造函数中包含了参数（如 private val repository: MarsPhotosRepository）时，系统要求我们必须编写 ViewModelProvider.Factory？
 
 答：
 AppContainer 创建并组装工具，Application 负责暴露它。工厂是因为系统默认只懂构建无参 ViewModel，需要说明书指导系统如何构建带参 ViewModel。
@@ -3052,7 +3206,7 @@ AppContainer 创建并组装工具，Application 负责暴露它。工厂是因�
 <br><br>
 
 6. **结构化并发**
-什么是协程的“结构化并发”？如果一个挂起函数内部启动了 3 个子协程，其中 1 个子协程抛出了未捕获的异常，另外 2 个子协程会发生什么？
+   什么是协程的“结构化并发”？如果一个挂起函数内部启动了 3 个子协程，其中 1 个子协程抛出了未捕获的异常，另外 2 个子协程会发生什么？
 
 答：
 “用协程写代码”不等于结构化并发。结构化并发特指：协程必须在明确的作用域（CoroutineScope）内声明，建立树状的父子关系。
@@ -3061,14 +3215,15 @@ AppContainer 创建并组装工具，Application 负责暴露它。工厂是因�
 <br><br>
 
 7. **代码找错示例**
-以下是一段有缺陷的 ViewModel 网络请求代码，其中包含 3 处严重错误/隐患（会导致编译失败、主线程卡死或 App 闪退）。请指出这 3 处错误并说明原因：
-```
-class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() {
-
+   以下是一段有缺陷的 ViewModel 网络请求代码，其中包含 3 处严重错误/隐患（会导致编译失败、主线程卡死或 App 闪退）。请指出这 3 处错误并说明原因：
+   
+   ```
+   class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() {
+   
     // ❌ 错误 1：普通 String 变量无法触发 Compose 重组！
     // 应该写成：var uiState: String by mutableStateOf("") 或使用 StateFlow
     var uiState: String = ""
-
+   
     fun loadData() {
         // ❌ 错误 2：没有使用 viewModelScope.launch 开启协程！
         // 如果接口没有 suspend，在主线程同步发请求会报 NetworkOnMainThreadException 崩溃！
@@ -3081,14 +3236,15 @@ class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() 
             uiState = "网络错误"
         }
     }
-}
-```
+   }
+   ```
 
 <br><br>
 
 8. **依赖注入容器编写示例：**
 
 基础地址保持不变
+
 ```
 interface AppContainer{
 ···
@@ -3097,6 +3253,7 @@ val usersReposity: UserReposity
 ```
 
 DefaultAppContainer如下：
+
 ```
 class DefaultAppContainer: AppContainer{
 ···
@@ -3114,10 +3271,11 @@ NetworkUsersReposity(retrofitUserService)
 <br><br>
 
 9. **状态机与 Compose UI 分支绘制**
-请编写一个 Kotlin sealed interface MainUiState，定义 Loading（加载中）、Success（成功，携带 List String 数据）和 Error（失败，携带 message: String 错误信息）三种状态。
-然后写一个 Compose 函数 MainScreen(uiState: MainUiState)，展示如何使用 when 表达式对这三种状态进行安全的分支渲染。
+   请编写一个 Kotlin sealed interface MainUiState，定义 Loading（加载中）、Success（成功，携带 List String 数据）和 Error（失败，携带 message: String 错误信息）三种状态。
+   然后写一个 Compose 函数 MainScreen(uiState: MainUiState)，展示如何使用 when 表达式对这三种状态进行安全的分支渲染。
 
 答：
+
 ```
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -3138,14 +3296,14 @@ fun MainScreen(uiState: MainUiState) {
     when (uiState) {
         // 状态 1：加载中 ──► 显示转圈组件
         is MainUiState.Loading -> CircularProgressIndicator()
-        
+
         // 状态 2：成功 ──► 渲染列表
         is MainUiState.Success -> LazyColumn {
             items(uiState.list) { item ->
                 Text(text = item)
             }
         }
-        
+
         // 状态 3：失败 ──► 显示错误信息
         is MainUiState.Error -> Text(text = "加载失败: ${uiState.message}")
     }
@@ -3155,10 +3313,15 @@ fun MainScreen(uiState: MainUiState) {
 <br><br>
 
 ## 第六部分：数据持久性
+
 ### SQL简介
+
 #### 使用SQL对数据库执行读写操作
+
 Android 应用能够以多种方式存储数据，包括使用内部和外部存储空间。
+
 ##### 关系型数据库的主要概念
+
 - 如果数据库可对表之间的关系进行建模，则称为关系型数据库。
 - 关系型数据库中的每个表均包含用于行的唯一标识符（例如，每行中的值都是自动递增整数的一个列）。此标识符称为主键。
 - 如果某个表引用了另一个表的主键，则该主键称为外键。出现外键表示表之间存在关系。
@@ -3169,6 +3332,7 @@ SQLite 是一种常用的关系型数据库。具体而言，SQLite 指的是使
 <br><br>
 
 ##### 注意事项：
+
 并非所有数据库都会整理成表、列和行。其他类型的数据库称为 NoSQL，其结构与 JSON 对象类似，均包含嵌套的键值对。NoSQL 数据库的示例包括 Redis 或 Cloud Firestore。
 
 <br><br>
@@ -3178,6 +3342,7 @@ SQLite 是一种常用的关系型数据库。具体而言，SQLite 指的是使
 数据库中的表和每个表中的列统称为架构。
 
 ##### 使用SELECT语句读取数据
+
 **SQL SELECT 语句**
 
 SQL 语句（有时称为查询）可用于读取或操纵数据库。
@@ -3189,30 +3354,35 @@ SELECT Column name FROM Table name;
 ```
 
 2. SELECT 语句也可以返回多个列的数据。您必须使用英文逗号分隔列名。
-```
-SELECT Column1,Column2 FROM Table name;
-```
+   
+   ```
+   SELECT Column1,Column2 FROM Table name;
+   ```
 
 3. 要选择表中的每个列，则使用通配符（*）代替列名称
-```
-SELECT * FROM Table name; 
-```
+   
+   ```
+   SELECT * FROM Table name; 
+   ```
 
 无论是哪种情况，这样的简单 SELECT 语句都会返回表中的每一行。您只需指定希望其返回的列名称。
 
 <br><br>
 
 ##### 注意事项
+
 虽然按照惯例，每个 SQL 语句都以英文分号 (;) 结尾，但 Android Studio 中的 Database Inspector 等某些编辑器可能会允许您省略英文分号。
 
 <br><br>
 
 ##### 将SELECT语句同聚合函数和不同的值搭配使用
+
 **使用聚合函数减少列数：**
 
 SQL 语句不限于返回行。SQL 提供多种函数，可对特定列执行操作或计算，例如查找最大值或计算特定列可能的唯一值数量。这些函数称为聚合函数。您可以返回特定列的单个值，而不是返回特定列的所有数据。
 
 SQL聚合函数示例；
+
 - COUNT()：返回与查询匹配的行总数。
 - SUM()：返回所选列中所有行的值的总和。
 - AVG()：返回所选列中所有值的平均值。
@@ -3220,6 +3390,7 @@ SQL聚合函数示例；
 - MAX()：返回所选列中的最大值。
 
 可以不直接使用列名称，而是调用聚合函数，并在圆括号里传入列名称作为参数。
+
 ```
 SELECT Aggregate function(Column name)
 ```
@@ -3228,11 +3399,13 @@ SELECT Aggregate function(Column name)
 
 **使用DISTINCT过滤重复结果**
 选择一列时，您可以在前面添加 DISTINCT 关键字，可以从查询结果中移除重复项。
+
 ```
 SELECT DISTINCT Column name FROM Table name;
 ```
 
 **也可以在聚合函数中的列名称前面添加DISTINCT关键字**
+
 ```
 SELECT Aggregate function(DISTINCT Column name) FROM Table name
 ```
@@ -3240,7 +3413,9 @@ SELECT Aggregate function(DISTINCT Column name) FROM Table name
 <br><br>
 
 ##### 使用WHERE子句过滤查询结果
+
 在表格名称后另起一行添加WHERE关键字，后跟表达式，提高可读性。
+
 ```
 SELECT Column or aggregate functions FROM Table name WHERE Conditions.
 ```
@@ -3251,6 +3426,7 @@ SELECT Column or aggregate functions FROM Table name WHERE Conditions.
 <br><br>
 
 **包含WHERE子句的逻辑运算符**
+
 1. SQL WHERE 子句不限于单个表达式。您可以使用 AND 关键字来仅包含同时满足这两个条件的结果，等同于 Kotlin and 运算符 (&&)
 2. 也可以使用 OR 关键字在结果中包含满足任一条件的行，等同于 Kotlin or 运算符 (|| )。
 3. 为确保可读性，您还可以使用 NOT 关键字来否定表达式。
@@ -3283,13 +3459,15 @@ LIKE '%Search term'
 <br><br>
 
 ##### 对结果进行分组，排序和限制结果数量
+
 SQL 提供了一些其他子句，可以帮助您设置查询结果的格式。这些子句包括对结果进行分组、排序和限制结果数量。
 
 **使用GROUP BY对结果进行分组**
 如需向 SELECT 语句添加 GROUP BY 子句，请添加 GROUP BY 关键字，后跟要作为结果分组依据的列名称。
+
 ```
 GROUP BY Column name 
-``` 
+```
 
 一种常见用例是将 GROUP BY 子句与聚合函数搭配使用，以便按照不同的分区（例如列的值）划分聚合函数的结果。
 
@@ -3310,17 +3488,19 @@ ORDER BY Column name Sort direction
 
 **使用LIMIT限制结果数量**
 可以在查询中添加 LIMIT 子句，以仅返回特定数量的结果。添加 LIMIT 关键字，后跟要返回的行数上限。如果同时使用排序和限制数量功能，则 LIMIT 子句在 ORDER BY 子句之后。
+
 ```
 LIMIT Max rows to return
 ```
 
 也可以选择添加OFFSET关键字，后跟另一个数字，表示要跳过的行数。
+
 ```
 LIMIT Max rows to return OFFSET Rows to skip
 ```
 
-
 ##### 在数据库中插入，更新和删除数据。
+
 **将数据插入数据库**
 可以使用 INSERT 语句向数据库添加新行。INSERT 语句以 INSERT INTO 开头，后跟要插入新行的表名称。VALUES 关键字另起一行，后跟一对圆括号，其中包含以英文逗号分隔的值列表。需要按照数据库列的相同顺序列出值。
 
@@ -3330,10 +3510,10 @@ INSERT INTO Table Name VALUES(Value of column 1,Value of Column,...);
 
 ##### CURRENT_TIMESTAMP 是一个特殊变量，在查询运行时，它会替换成当前时间 (UTC)
 
-
 <br><br>
 
 ##### 更新数据库中的现有数据
+
 可以使用 UPDATE 语句更新一个或多个列的值。UPDATE 语句以 UPDATE 关键字开头，后跟表名称，然后是 SET 子句。
 
 ```
@@ -3341,6 +3521,7 @@ UPDATE Table name SET Set of columns and values;
 ```
 
 SET 子句包含 SET 关键字，后跟要更新的列的名称。
+
 ```
 SET First column = First Value,Second Column = Second Value,···
 ```
@@ -3354,7 +3535,9 @@ UPDATE Table name SET Sets of Column and values Where Condition（s）;
 <br><br>
 
 ##### 从数据库中删除行
+
 可以使用 SQL DELETE 语句从表中删除一行或多行。DELETE 语句以 DELETE 关键字开头，后跟 FROM 关键字，然后是表名称，接着是 WHERE 子句（用于指定要删除哪一行或哪些行）。
+
 ```
 DELETE FROM Table name WHERE Condition;
 ```
@@ -3362,6 +3545,7 @@ DELETE FROM Table name WHERE Condition;
 <br><br>
 
 ##### SELECT语句语法
+
 ```
 SELECT Columns or aggregate functions FROM Table name 
 WHERE Conditions
@@ -3370,15 +3554,17 @@ ORDER BY Column name Sort folder
 LIMIT Number of rows;
 ```
 
-
 ### 使用Room持久保留数据
+
 #### 使用Room持久保留数据
+
 Room 是一个持久性库，属于 Android Jetpack 的一部分。Room 是在 SQLite 数据库基础上构建的一个抽象层。SQLite 使用一种专门的语言 (SQL) 来执行数据库操作。Room 并不直接使用 SQLite，而是负责简化数据库设置和配置以及数据库与应用交互方面的琐碎工作。Room 还提供 SQLite 语句的编译时检查。
 (抽象层是一组隐藏了底层实现/复杂性的函数。抽象层可为现有功能集提供一个接口)
 
+##### Room的主要组件
 
-##### Room的主要组件    
 Room 的以下三个组件可以使这些工作流变得顺畅。：
+
 - Room 实体 表示应用数据库中的表。您可以使用它们更新表中的行所存储的数据，以及创建要插入的新行。
 - Room DAOs 提供了供应用在数据库中检索、更新、插入和删除数据的方法。
 - Room Database 类是一个数据库类，可为您的应用提供与该数据库关联的 DAO 实例。
@@ -3394,10 +3580,10 @@ implementation("androidx.room:room-ktx:${rootProject.extra["room_version"]}")
 
 **KSP 是一个功能强大且简单易用的 API，用于解析 Kotlin 注解。**
 
-
 <br><br>
 
 ##### 创建item实体
+
 1. @Entity 注解用于将某个类标记为数据库 Entity 类。对于每个 Entity 类，该应用都会创建一个数据库表来保存这些项。除非另行说明，否则 Entity 的每个字段在数据库中都表示为一列。存储在数据库中的每个实体实例都必须有一个主键。主键用于唯一标识数据库表中的每个记录/条目。应用分配主键后，便无法再修改主键；只要主键存在于数据库中，它就会表示实体对象。
 
 2. @Entity 注解有多个可能的参数。默认情况下（@Entity 没有参数），表名称与类名称相同。使用 tableName 参数可自定义表名称。
@@ -3408,9 +3594,8 @@ implementation("androidx.room:room-ktx:${rootProject.extra["room_version"]}")
 
 <br>
 
-
-
 ##### 创建item DAO
+
 1. 数据访问对象 (DAO) 是一种模式，其作用是通过提供抽象接口将持久性层与应用的其余部分分离。这种分离遵循单一责任原则。
 
 2. DAO 的功能在于，让在底层持久性层执行数据库操作所涉及的所有复杂性与应用的其余部分分离。
@@ -3430,21 +3615,21 @@ implementation("androidx.room:room-ktx:${rootProject.extra["room_version"]}")
 设置方式为在对应的方法的注解部分后传入参数onConflict（参数 onConflict 用于告知 Room 在发生冲突时应该执行的操作。），并为其赋值（即选择对应的冲突策略）。
 @Insert(onConflict = OnConflictStrategy.IGNORE) 会在发生冲突时忽视新添加的内容。
 
->[!WARNING]
-**其他冲突策略待学习补充**
-
+> [!WARNING]
+> **其他冲突策略待学习补充**
 
 <br><br>
 
 **Room数据库中的Flow**
+
 1. 建议在持久性层中使用 Flow。将返回值类型设为 Flow 后，只要数据库中的数据发生更改，就会收到通知。Room 会保持更新此 Flow，也就是说，只需要显式获取一次数据。
 2. 由于返回值类型为 Flow，Room 还会在后台线程上运行该查询。您无需将其明确设为 suspend 函数并在协程作用域内调用它。
-Room 数据库中的 Flow 可以在数据库中的数据更改时发送通知，从而使数据处于最新状态。
-
+   Room 数据库中的 Flow 可以在数据库中的数据更改时发送通知，从而使数据处于最新状态。
 
 <br><br>
 
 ##### 创建Database实例
+
 Database 类可为您的应用提供您定义的 DAO 实例。反过来，应用可以使用 DAO 从数据库中检索数据，作为关联的数据实体对象的实例。此外，应用还可以使用定义的数据实体更新相应表中的行，或者创建新行供插入。
 
 需要创建一个抽象 RoomDatabase 类，并为其添加 @Database 注解。此类有一个方法，如果数据库不存在，该方法会返回 RoomDatabase 的现有实例。
@@ -3452,6 +3637,7 @@ Database 类可为您的应用提供您定义的 DAO 实例。反过来，应用
 <br><br>
 
 **以下是获取 RoomDatabase 实例的一般过程：**
+
 1. 创建一个扩展 RoomDatabase 的 public abstract 类。您定义的新抽象类将用作数据库持有者。您定义的类是抽象类，因为 Room 会为您创建实现。
 2. 为该类添加 @Database 注解。在参数中，为数据库列出实体并设置版本号。
 3. 定义一个返回 ItemDao 实例的抽象方法或属性，Room 会为您生成实现。
@@ -3467,17 +3653,18 @@ DAO（数据访问接口） ＝ 图书管理员（负责借书、还书、查找
 RoomDatabase（数据库类） ＝ 这座图书馆本身（持有所有的表，并向外提供管理员）。
 
 以下为逐句解析的话，并拆解标准代码结构与底层原理。
+
 1. “Database 类可为您的应用提供您定义的 DAO 实例...”
-意思：您在代码里不需要去 new 一个 DAO。您只需要找到 Database，调用它的抽象方法（如 db.itemDao()），Room 就会自动把一个现成的 DAO 递给您。
+   意思：您在代码里不需要去 new 一个 DAO。您只需要找到 Database，调用它的抽象方法（如 db.itemDao()），Room 就会自动把一个现成的 DAO 递给您。
 2. “创建一个扩展 RoomDatabase 的 public abstract（抽象）类...”
-为什么必须是 abstract（抽象类）？
-因为您不需要也不可能自己去写打开 SQLite 数据库文件、读写二进制流的代码。您只需要声明一个抽象类，在项目编译时，Room 框架会自动帮您生成一个名为 InventoryDatabase_Impl 的隐藏实现类，去完成所有底层重活。
+   为什么必须是 abstract（抽象类）？
+   因为您不需要也不可能自己去写打开 SQLite 数据库文件、读写二进制流的代码。您只需要声明一个抽象类，在项目编译时，Room 框架会自动帮您生成一个名为 InventoryDatabase_Impl 的隐藏实现类，去完成所有底层重活。
 3. “在 @Database 参数中，为数据库列出实体并设置版本号”
-为什么需要版本号（version）？
-数据库保存在用户的手机硬盘里。如果您今天发布的 App 数据库表有 3 列，下个月更新版本加了 1 列，版本号就必须从 1 改成 2。Room 看到版本号变大，就会自动去触发数据库迁移（Migration）。
+   为什么需要版本号（version）？
+   数据库保存在用户的手机硬盘里。如果您今天发布的 App 数据库表有 3 列，下个月更新版本加了 1 列，版本号就必须从 1 改成 2。Room 看到版本号变大，就会自动去触发数据库迁移（Migration）。
 4. “整个应用只需要一个 RoomDatabase 实例，设为单例”
-为什么必须是单例（Singleton）？
-在手机磁盘上打开/关闭一个 SQLite 数据库文件是极其消耗 CPU 和内存的重度操作。如果每次要读数据都创建一个新的数据库对象，手机会瞬间卡顿甚至内存泄漏。必须保证整个应用全局共享这一个连接。
+   为什么必须是单例（Singleton）？
+   在手机磁盘上打开/关闭一个 SQLite 数据库文件是极其消耗 CPU 和内存的重度操作。如果每次要读数据都创建一个新的数据库对象，手机会瞬间卡顿甚至内存泄漏。必须保证整个应用全局共享这一个连接。
 
 <br>
 
@@ -3485,10 +3672,10 @@ RoomDatabase（数据库类） ＝ 这座图书馆本身（持有所有的表，
 
 synchronized的作用即是给代码块上锁，它接受两个参数，第一个参数是一个用于同步的监视器对象。任何线程要进入代码块，都必须先获得这个对象的锁。第二个参数包含了需要被执行的代码块。
 
-
 <br><br>
 
 创建Database实例的实示例代码
+
 ```
 package com.example.inventory.data
 
@@ -3527,41 +3714,44 @@ abstract class InventoryDatabase : RoomDatabase() {
 ```
 
 #### 代码内容讲解
+
 1. abstract class InventoryDatabase : RoomDatabase()
-• 通俗理解：“画一张保险库的建筑图纸”。
-• 你写 abstract，意思是：“我只负责规划图纸，具体的出砖头、盖墙等脏活累活，让编译工具（Room 施工队）去生成真正的建筑类（InventoryDatabase_Impl）”。
+   • 通俗理解：“画一张保险库的建筑图纸”。
+   • 你写 abstract，意思是：“我只负责规划图纸，具体的出砖头、盖墙等脏活累活，让编译工具（Room 施工队）去生成真正的建筑类（InventoryDatabase_Impl）”。
 2. @Database(entities = [Item::class], version = 1, exportSchema = false)
-• 通俗理解：“在图纸角落标注施工说明”。
-• 告诉施工队：
-◦ entities = [Item::class]：里面要放一套叫 Item（物品）的货架。
-◦ version = 1：这是第 1 版图纸。
-◦ exportSchema = false：不需要导出图纸备份文件。
+   • 通俗理解：“在图纸角落标注施工说明”。
+   • 告诉施工队：
+   ◦ entities = [Item::class]：里面要放一套叫 Item（物品）的货架。
+   ◦ version = 1：这是第 1 版图纸。
+   ◦ exportSchema = false：不需要导出图纸备份文件。
 3. companion object 与 @Volatile private var Instance
-• 通俗理解：“在前台挂一块【保险库建造状态】对讲机”。
-• 因为盖保险库很贵（消耗手机内存和 CPU），我们只需要盖一座（单例）。
-• Instance 就是一个记录状态的变量：如果为 null 代表“还没盖”；如果不为 null 代表“已经盖好了，直接用”。
-• @Volatile 是对讲机：只要有某个工人把保险库盖好了，立刻通过对讲机广播给所有工人（多线程），防止大家信息不同步去重复盖库。
+   • 通俗理解：“在前台挂一块【保险库建造状态】对讲机”。
+   • 因为盖保险库很贵（消耗手机内存和 CPU），我们只需要盖一座（单例）。
+   • Instance 就是一个记录状态的变量：如果为 null 代表“还没盖”；如果不为 null 代表“已经盖好了，直接用”。
+   • @Volatile 是对讲机：只要有某个工人把保险库盖好了，立刻通过对讲机广播给所有工人（多线程），防止大家信息不同步去重复盖库。
 4. fun getDatabase(context: Context) 与 synchronized(this)
-• 通俗理解：“前台的单人安装旋转门”。
-• 当多个地方同时申请要用数据库时，synchronized 充当旋转门，一次只放一个人进来。
-• 流程：
-1. 第一个人进来，发现 Instance == null（没盖库），于是找施工队（Room.databaseBuilder）去硬盘上盖库。
-2. 盖好后，把库赋值给 Instance，并走出旋转门。
-3. 第二个人进来，发现 Instance 已经有值了，直接拿走使用，不再重复盖库。
-5. Room.databaseBuilder(...).fallbackToDestructiveMigration().build()
-• 通俗理解：“召唤施工队在硬盘上盖保险库”。
-• context：告诉施工队在哪个手机应用沙盒里盖。
-• "item_database"：给存放在硬盘里的数据库文件起的名字。
-• fallbackToDestructiveMigration()：安全保险。如果以后图纸升到了第 2 版，而你没写拆迁规划，施工队直接清空旧保险库重盖（开发阶段防止崩溃）。
+   • 通俗理解：“前台的单人安装旋转门”。
+   • 当多个地方同时申请要用数据库时，synchronized 充当旋转门，一次只放一个人进来。
+   • 流程：
+5. 第一个人进来，发现 Instance == null（没盖库），于是找施工队（Room.databaseBuilder）去硬盘上盖库。
+6. 盖好后，把库赋值给 Instance，并走出旋转门。
+7. 第二个人进来，发现 Instance 已经有值了，直接拿走使用，不再重复盖库。
+8. Room.databaseBuilder(...).fallbackToDestructiveMigration().build()
+   • 通俗理解：“召唤施工队在硬盘上盖保险库”。
+   • context：告诉施工队在哪个手机应用沙盒里盖。
+   • "item_database"：给存放在硬盘里的数据库文件起的名字。
+   • fallbackToDestructiveMigration()：安全保险。如果以后图纸升到了第 2 版，而你没写拆迁规划，施工队直接清空旧保险库重盖（开发阶段防止崩溃）。
 
 <br><br>
 
 ##### 使用Database Inspector查看数据库内容
+
 借助 Database Inspector，您可以在应用运行时检查、查询和修改应用的数据库。此功能对于数据库调试尤为有用。
 
 <br><br>
 
 #### 摘要：
+
 将您的表定义为带有 @Entity 注解的数据类。将带有 @ColumnInfo 注解的属性定义为表中的列。
 将数据访问对象 (DAO) 定义为带有 @Dao 注解的接口。DAO 用于将 Kotlin 函数映射到数据库查询。
 使用注解来定义 @Insert、@Delete 和 @Update 函数。
@@ -3570,11 +3760,10 @@ abstract class InventoryDatabase : RoomDatabase() {
 
 <br><br>
 
-
-
-
 ### 使用Room读取和更新数据
+
 从数据流中获取数据的过程称为收集数据流。从界面层中的数据流收集数据时，需要考虑一些事项。：
+
 - 配置更改等生命周期事件（例如旋转设备）会导致重新创建 activity，进而导致重组，并从您的 Flow 重新收集数据。
 - 建议您将值缓存为状态，这样现有数据就不会在生命周期事件之间丢失。
 - 如果没有任何观察器（例如在可组合项的生命周期结束后），则应取消数据流。
@@ -3585,6 +3774,7 @@ abstract class InventoryDatabase : RoomDatabase() {
 无论界面生命周期如何，使用 StateFlow 均可保存和观察数据。如需将 Flow 转换为 StateFlow，您可以使用 stateIn 操作符。
 
 而stateIn操作符you三个参数，如下所述：
+
 1. scope - viewModelScope 定义了 StateFlow 的生命周期。取消 viewModelScope 后，StateFlow 也会取消。
 2. started - 仅当界面可见时，流水线才应有效。为此，请使用 SharingStarted.WhileSubscribed()。如需配置从最后一个订阅者消失到停止共享协程之间的延迟时间（以毫秒为单位），请将 TIMEOUT_MILLIS 传递给 SharingStarted.WhileSubscribed() 方法。
 3. initialValue - 将状态流的初始值设置为 HomeUiState()。
@@ -3601,16 +3791,18 @@ abstract class InventoryDatabase : RoomDatabase() {
 
 - 在单元测试（Unit Test）或单次校验任务中，这个函数被极高频地使用的原因：
 1. 测试需要“静态快照”：
-在写测试断言（如 assertEquals(expectedItem, allItems[0])）时，测试代码需要的是一个确定的、当前的列表结果，而不是一个无限期等待数据库后续变动的“动态流”。
+   在写测试断言（如 assertEquals(expectedItem, allItems[0])）时，测试代码需要的是一个确定的、当前的列表结果，而不是一个无限期等待数据库后续变动的“动态流”。
 2. 防止测试程序卡死：
-普通的 Flow 是一个“冷流/持续流”，如果不调用 .first()，用 collect { } 去收集它，测试线程会因为数据流永远不关闭而一直卡在监听状态，无法向下执行断言。调用 .first() 可以在拿到当前数据后主动结束监听，让测试顺利向下推进。
+   普通的 Flow 是一个“冷流/持续流”，如果不调用 .first()，用 collect { } 去收集它，测试线程会因为数据流永远不关闭而一直卡在监听状态，无法向下执行断言。调用 .first() 可以在拿到当前数据后主动结束监听，让测试顺利向下推进。
 
 <br>
 
 ##### 功能补充：first函数本身具有解包的功能
+
 ```
 public suspend fun <T> Flow<T>.first(): T
 ```
+
 接收者：Flow<T> （一个包裹着类型 T 的数据流管道）。
 返回值：T （直接返回解包后的泛型类型 T，不再带有 Flow 壳）。
 
@@ -3618,16 +3810,15 @@ public suspend fun <T> Flow<T>.first(): T
 当对 Flow<String> 调用 .first() 时，T 被推导为 String，函数直接返回 String。
 您对 Flow<Item> 调用 .first() 时，T 被推导为 Item，函数直接返回 Item。
 
-
 <br><br>
 
 #### 练习题中所遇问题与相关知识
 
-#####  从已有的数据载入数据库
+##### 从已有的数据载入数据库
+
 1. 在调用Room.databaseBuilder时加上.createFromAsset("已有数据的所存储的位置")，Room 第一次启动时就会直接把自带的数据载入数据库，无需手动写 INSERT 语句。
 
 <br><br>
-
 
 ---
 
@@ -3663,21 +3854,23 @@ public suspend fun <T> Flow<T>.first(): T
 
 **为什么不使用字符串拼接的方式而是使用参数绑定：**
 在SQL中绝对禁止使用字符串拼接。使用参数绑定的优势如下：
+
 - 彻底防御 SQL 注入攻击：参数绑定防护：使用 :stopName 时，底层将其当作纯文本数据处理。无论用户输入什么特殊字符，系统都会将其强行转义为普通文本，绝不作为 SQL 命令执行。
 
 <br>
 
 - 提高数据库执行效率（预编译和缓存）：
-SQLite 数据库在执行一条 SQL 之前，需要先解析语法、生成执行计划。
-使用 :stopName 参数绑定时，SQLite 可以缓存编译好的 SQL 执行计划。后续无论 stopName 传入 "Main Street" 还是 "Park Street"，数据库直接复用已编译好的计划，只需替换底层的参数值，显著提升高频查询性能。
+  SQLite 数据库在执行一条 SQL 之前，需要先解析语法、生成执行计划。
+  使用 :stopName 参数绑定时，SQLite 可以缓存编译好的 SQL 执行计划。后续无论 stopName 传入 "Main Street" 还是 "Park Street"，数据库直接复用已编译好的计划，只需替换底层的参数值，显著提升高频查询性能。
 
 <br>
 
 - 自动处理特殊字符转义：
-如果站点名称中包含单引号（如 O'Connor Street），参数绑定机制会自动处理单引号转义，避免 SQL 报语法错误崩溃。
+  如果站点名称中包含单引号（如 O'Connor Street），参数绑定机制会自动处理单引号转义，避免 SQL 报语法错误崩溃。
 
 **补充：使用IN关键字可以用于绑定集合用于查询多个。**
 **补充：配合LIKE关键字执行模糊搜索，在SQL中使用字符串拼接符“||”**
+
 ```
 // 查询站名中包含 searchKeyword 的所有记录
 @Query("SELECT * FROM Schedule WHERE stop_name LIKE '%' || :searchKeyword || '%'")
@@ -3728,7 +3921,7 @@ Room 框架转化为 Flow 自动向上发射，驱动 Compose UI 自动重组渲
 二、 核心组件与技术选型
 
 | 架构层级      | 选用技术 / 组件                                | 核心职责                                                |
-| :-------- | :--------------------------------------- | :-------------------------------------------------- |
+|:--------- |:---------------------------------------- |:--------------------------------------------------- |
 | **持久化引擎** | SQLite + Room 框架                         | 将对象操作转化为底层 SQL 指令，自动管理数据库创建与迁移                      |
 | **代码生成**  | KSP (Kotlin Symbol Processing)           | 编译期读取 `@Dao` 与 `@Database` 注解，自动生成 SQL 适配实现代码       |
 | **数据流**   | Kotlin Coroutines + `Flow` / `StateFlow` | 提供异步响应式数据流；数据表一旦变动，自动向 UI 推送最新快照                    |
@@ -3783,6 +3976,7 @@ data class Item(
 步骤 3：数据访问对象 (data/ItemDao.kt)
 
 使用 @Dao 声明 SQL 交互接口。读操作返回 Flow（无需 suspend），写操作必须声明为 suspend 函数。
+
 ```
 package com.example.inventory.data
 
@@ -3890,6 +4084,7 @@ class OfflineItemsRepository(
 步骤 6：依赖项注入容器 (data/AppContainer.kt & InventoryApplication.kt)
 
 在 AppContainer 中实例化数据库与 DAO，并在自定义 Application 中全局持有。
+
 ```
 // File: data/AppContainer.kt
 package com.example.inventory.data
@@ -3922,9 +4117,9 @@ class InventoryApplication : Application() {
     }
 }
 ```
+
 ⚠️ 必须在 AndroidManifest.xml 中配置：<application android:name=".InventoryApplication"
 ...>
-
 
 步骤 7：ViewModel 与状态流转换 (ui/home/HomeViewModel.kt)
 
@@ -4029,58 +4224,57 @@ fun ItemCard(item: Item, modifier: Modifier = Modifier) {
 四、 核心知识点与避坑指南
 
 1. DAO 读写函数的 suspend 关键字规则
-
-  - 查询方法（返回 Flow）：绝对不要加 suspend 关键字。Flow 本身即为异步数据流，添加 suspend 会触发编译错误。
-  - 修改操作（插入/更新/删除）：必须声明为 suspend 挂起函数，确保底层磁盘 I/O 运行于子线程，避免卡顿 UI 主线程。
+   
+   - 查询方法（返回 Flow）：绝对不要加 suspend 关键字。Flow 本身即为异步数据流，添加 suspend 会触发编译错误。
+   - 修改操作（插入/更新/删除）：必须声明为 suspend 挂起函数，确保底层磁盘 I/O 运行于子线程，避免卡顿 UI 主线程。
 
 2. 冷流转热流：stateIn 参数配置
 
 使用 .stateIn() 转换 Flow 为 StateFlow 时：
 
-  - scope：传入 viewModelScope，确保 ViewModel 销毁时自动停止数据流收集。
-  - started = SharingStarted.WhileSubscribed(5000L)：当最后一个订阅者（UI 界面）注销后，保持数据流存活 5
-    秒。这可以防范手机屏幕旋转/配置变更导致的短时间 UI 重新订阅，避免频繁断开和重新连接数据库。
-
+- scope：传入 viewModelScope，确保 ViewModel 销毁时自动停止数据流收集。
+- started = SharingStarted.WhileSubscribed(5000L)：当最后一个订阅者（UI 界面）注销后，保持数据流存活 5
+  秒。这可以防范手机屏幕旋转/配置变更导致的短时间 UI 重新订阅，避免频繁断开和重新连接数据库。
 3. 预填充数据库资源路径规则 (createFromAsset)
-
-  - 若项目自带预填充 .db 文件，需存放在 app/src/main/assets/database/filename.db。
-  - 在 .createFromAsset() 中填入参数时，严禁包含 assets/
-    前缀，正确写法为：.createFromAsset("database/filename.db")。
+   
+   - 若项目自带预填充 .db 文件，需存放在 app/src/main/assets/database/filename.db。
+   - 在 .createFromAsset() 中填入参数时，严禁包含 assets/
+     前缀，正确写法为：.createFromAsset("database/filename.db")。
 
 4. SQL 参数绑定与安全规范
-
-  - 在 DAO 的 @Query 注解中，使用冒号 :paramName（如 WHERE id = :id）绑定 Kotlin 函数形参。
-  - 严禁使用字符串拼接构造 SQL，: 参数绑定底层基于 PreparedStatement，可有效防御 SQL 注入攻击并提升 SQLite
-    预编译执行效率。
-
+   
+   - 在 DAO 的 @Query 注解中，使用冒号 :paramName（如 WHERE id = :id）绑定 Kotlin 函数形参。
+   - 严禁使用字符串拼接构造 SQL，: 参数绑定底层基于 PreparedStatement，可有效防御 SQL 注入攻击并提升 SQLite
+     预编译执行效率。
 
 <br><br>
 
-
 ### 通过对DataStore 使用键来存储和访问数据
+
 #### 使用DataStore在本地保存偏好设置
+
 SQL 和 Room 是功能强大的工具。但是，在您不需要存储关系型数据的情况下，DataStore 可以提供一种简单的解决方案。Jetpack 中的 DataStore 组件非常适合存储简单的小型数据集，且开销较低。DataStore 有两种不同的实现：Preferences DataStore 和 Proto DataStore。
 
 - Preferences DataStore 存储键值对。这些值可以是 Kotlin 的基本数据类型，例如 String、Boolean 和 Integer。它不存储复杂的数据集，也不需要预定义的架构。Preferences Datastore 的主要应用场景是在用户的设备上存储其偏好设置。
 - Proto DataStore 存储自定义数据的类型。它需要一个预定义的架构，用于将 proto 定义映射到对象结构。
 
 ##### 写入DataStore
+
 可以通过将 lambda 传递给 edit() 方法来在 DataStore 中创建和修改值。系统会向 lambda 传递 MutablePreferences 的实例，您可以使用该实例来更新 DataStore 中的值。系统会将此 lambda 内的所有更新作为单个事务执行。换句话说，这种更新是原子性的，所有更新都同时发生。此类更新可防止出现某些值已更新而其他值未更新的情况。
 
 <br>
 DataStore 要求在同一进程内，同一个物理文件只能存在一个 DataStore 实例。如果在同一进程中针对同一个文件名创建了多个 DataStore 实例，会导致 DataStore 抛出 IllegalStateException 或引发数据读写竞争。
 
-
 #### 练习题相关知识
+
 1. 和此前JSON中的@SerialName注解一样，在Room数据库中使用@ColumnInfo注解来解耦外部命名规范与 Kotlin 内部代码规范。使用原因如下：
-1️⃣命名规范冲突（Snake Case vs Camel Case）：
-SQL/JSON 标准：习惯使用下划线命名法（snake_case），如 departure_code、created_at。
-Kotlin 代码标准：强制要求使用小驼峰命名法（camelCase），如 departureCode、createdAt。
+   1️⃣命名规范冲突（Snake Case vs Camel Case）：
+   SQL/JSON 标准：习惯使用下划线命名法（snake_case），如 departure_code、created_at。
+   Kotlin 代码标准：强制要求使用小驼峰命名法（camelCase），如 departureCode、createdAt。
 
 2️⃣重构隔离保护：
 如果没有 @ColumnInfo(name = "iata_code")，Room 默认会直接用你的 Kotlin 变量名 iataCode 作为数据库列名。
 风险：假设有一天你想把 Kotlin 变量名从 iataCode 重命名为 airportCode，如果没有 @ColumnInfo 明确指定数据库字段名，Room 会认为你删除了旧列、新增了新列，从而引发数据库迁移错误或数据丢失。使用了 @ColumnInfo(name = "iata_code") 后，你可以随意重构 Kotlin 内部的变量名，而数据库底层的列名永远保持不动。
-
 
 2. @Volatile注解的作用 
 
@@ -4093,18 +4287,20 @@ Kotlin 代码标准：强制要求使用小驼峰命名法（camelCase），如 
 编译器和 CPU 为了优化性能，可能会调整指令的执行顺序。@Volatile 会在读写这个变量的前后插入内存屏障，禁止特定类型的内存重排序。
 这保证了代码执行顺序的“看起来”顺序性。
 
-
-
 ## 第七部分：WorkManager
+
 ### 使用WorkManager调度任务
+
  WorkManager 是一种具有向后兼容性且简单灵活的库，用于处理可延迟的后台工作。WorkManager 是 Android 平台上推荐的任务调度程序，用于处理可延迟的工作，同时可保证其得到执行。
 
- #### 什么是WorkManager？
+#### 什么是WorkManager？
+
  WorkManager 属于 Android Jetpack 的一部分，是一种架构组件，用于处理既需要机会性执行，又需要有保证的执行的后台工作。机会性执行意味着 WorkManager 会尽快执行您的后台工作。有保证的执行意味着 WorkManager 会负责通过逻辑保障在各种情况下启动您的工作，即使用户离开您的应用也无妨。WorkManager是在主线程以外运行任务的一种方式
 
 <br><br>
 
  **WorkManager的优势（部分）**
+
 - 支持异步一次性任务和定期任务。
 - 支持网络条件、存储空间和充电状态等约束条件。
 - 链接复杂的工作请求，例如并行运行工作。
@@ -4117,6 +4313,7 @@ Kotlin 代码标准：强制要求使用小驼峰命名法（camelCase），如 
 <br>
 
 #### 何时使用WorkManager
+
 WorkManager 库非常适合需要完成的任务：这些任务的运行不依赖于应用在工作加入队列后继续运行。即使应用已关闭或用户返回主屏幕，这些任务仍会运行。
 典型示例：
 
@@ -4125,6 +4322,7 @@ WorkManager 库非常适合需要完成的任务：这些任务的运行不依�
 - 定期将本地数据与网络上的数据同步
 
 对应Gradle依赖项语句为：
+
 ```
 implementation("androidx.work:work-runtime-ktx:(版本号)")
 ```
@@ -4132,7 +4330,9 @@ implementation("androidx.work:work-runtime-ktx:(版本号)")
 <br>
 
 #### WorkManager基础知识
+
 **一· WorkManager的一些类：**
+
 1. Worker / CoroutineWorker：Worker 是一个在后台线程上同步执行工作的类。需要的是异步工作时，可以使用 CoroutineWorker，它可与 Kotlin 协程进行互操作。
 2. WorkRequest：此类表示请求执行某些工作。WorkRequest 用于定义 worker 是需要运行一次还是定期运行。也可以对 WorkRequest 设置约束条件，要求在运行工作之前满足特定条件。
 3. WorkManager：此类实际上会调度 WorkRequest 并使其运行。它以一种在系统资源上分散负载的方式调度 WorkRequest，同时遵循指定的约束条件。
@@ -4148,6 +4348,7 @@ OneTimeWorkRequest：仅执行一次的 WorkRequest。
 PeriodicWorkRequest：按周期重复执行的 WorkRequest。
 
 这两种类型都有其专用Builder：
+
 1. OneTimeWorkRequest对应的Request：OneTimeWorkRequestBuilder，构造器：OneTimeWorkRequestBuilder< YourWorker >()
 2. PeriodicWorkRequest对应的Request：PeriodicWorkRequest，构造器：PeriodicWorkRequestBuilder< YourWorker >(15, TimeUnit.MINUTES)
 
@@ -4156,7 +4357,6 @@ PeriodicWorkRequest：按周期重复执行的 WorkRequest。
 **四.WorkManager类自带的方法**
 enqueue方法：把构建好的 WorkRequest 提交给 WorkManager 的底层调度系统，让系统安排这个任务进入待执行队列。
 其与start不同，在启用后不一定会立刻运行
-
 
 输入和输出通过 Data 对象传入和传出 worker。Data 对象是轻量化的键值对容器。它们用于存储少量可通过 WorkRequest 传入和传出 worker 的数据。
 
@@ -4168,16 +4368,17 @@ enqueue方法：把构建好的 WorkRequest 提交给 WorkManager 的底层调�
 
 调用 OneTimeWorkRequest.from(CleanupWorker::class.java) 等同于调用 OneTimeWorkRequestBuilder<CleanupWorker>().build()。
 
-
 <br>
 
 ##### beginWith方法
+
 beginWith方法的作用是：把多个独立的后台任务按照指定的顺序、依赖关系组织成一个“工作流”，并保证任务按顺序接力执行。和then方法搭配使用
 
 第一个 Worker处理完毕后，返回 Result.success(outputData)
 下一个 Worker通过 inputData 提取参数时，会自动收到上一个 Worker 导出的 outputData！。
 
 **核心约束与注意事项**
+
 1. 返回值类型：beginWith() 返回的不是 Operation，而是一个 WorkContinuation 对象（任务链对象）。因此你必须在链条的末尾调用 .enqueue() 才能让整条链生效入队。
 2. 仅支持一次性任务：beginWith()只支持 OneTimeWorkRequest（包含其列表），不支持周期性任务（PeriodicWorkRequest）。因为周期性任务是无限循环的，逻辑上无法定义“周期任务完成后再去执行下一个任务”。
 3. 单一职责原则（First Principle）：使用 beginWith() 的本质，是为了遵循软件工程的“单一职责”。把“清理”、“滤镜”、“保存”拆分成 3 个独立的小 Worker，代码可复用性与可测试性会大幅提升，而 beginWith 就是把它们粘合起来的胶水。
@@ -4193,19 +4394,20 @@ beginWith方法的作用是：把多个独立的后台任务按照指定的顺�
 
 ## 1. 核心 API 速查表
 
-| 类 / 接口 | 核心作用 | 关键方法 / 关键属性 |
-| :--- | :--- | :--- |
-| `CoroutineWorker` | 任务执行载体（运行在 `Dispatchers.IO`） | `doWork(): Result` |
-| `Data` | 任务间参数传递（大小限制 **10 KB**） | `inputData.getXXX()`, `workDataOf()` |
-| `Constraints` | 任务运行的前提环境要求 | `setRequiresCharging()`, `setRequiredNetworkType()` |
-| `WorkRequest` | 任务请求包装类（一次性/周期性） | `OneTimeWorkRequestBuilder`, `PeriodicWorkRequestBuilder` |
-| `WorkManager` | 系统级任务调度单例 | `enqueue()`, `beginWith().then()`, `getWorkInfoByIdFlow()` |
+| 类 / 接口            | 核心作用                         | 关键方法 / 关键属性                                                |
+|:----------------- |:---------------------------- |:---------------------------------------------------------- |
+| `CoroutineWorker` | 任务执行载体（运行在 `Dispatchers.IO`） | `doWork(): Result`                                         |
+| `Data`            | 任务间参数传递（大小限制 **10 KB**）      | `inputData.getXXX()`, `workDataOf()`                       |
+| `Constraints`     | 任务运行的前提环境要求                  | `setRequiresCharging()`, `setRequiredNetworkType()`        |
+| `WorkRequest`     | 任务请求包装类（一次性/周期性）             | `OneTimeWorkRequestBuilder`, `PeriodicWorkRequestBuilder`  |
+| `WorkManager`     | 系统级任务调度单例                    | `enqueue()`, `beginWith().then()`, `getWorkInfoByIdFlow()` |
 
 ---
 
 ## 2. 关键语法模式与代码模版
 
 ### 模式 A：定义带入参和出参的 Worker
+
 ```kotlin
 class SampleWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
@@ -4218,6 +4420,7 @@ class SampleWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
 ```
 
 ### 模式 B：链式任务编排与入队
+
 ```
 workManager
     .beginWith(taskA)
@@ -4229,18 +4432,18 @@ workManager
 ## 3. 避坑指南与底层陷阱
 
 1. Data 对象 10 KB 大小限制
-Data 底层会被序列化存入 SQLite。绝对不能在 Data 中传递 Bitmap 或大数组！只能传递 URI、字符串路径或数据库 ID。
+   Data 底层会被序列化存入 SQLite。绝对不能在 Data 中传递 Bitmap 或大数组！只能传递 URI、字符串路径或数据库 ID。
 
 2. 周期性任务（PeriodicWorkRequest）的时间下限
-周期性任务的最小间隔时间为 15 分钟。任何小于 15 分钟的设置都会被系统强制修正为 15 分钟。
+   周期性任务的最小间隔时间为 15 分钟。任何小于 15 分钟的设置都会被系统强制修正为 15 分钟。
 
 3. 任务重试与退避策略 (Backoff Policy)
-当 doWork() 返回 Result.retry() 时，WorkManager 会自动按照退避策略重新调度任务。建议配置 setBackoffCriteria(BackoffPolicy.EXPONENTIAL, ...) 避免频繁打爆服务器。
-
-
+   当 doWork() 返回 Result.retry() 时，WorkManager 会自动按照退避策略重新调度任务。建议配置 setBackoffCriteria(BackoffPolicy.EXPONENTIAL, ...) 避免频繁打爆服务器。
 
 #### 高级WorkManager和测试
+
 ##### 确保工作具有唯一性
+
 1. 一次只希望运行一个工作链。例如，也许您有一条将本地数据与服务器同步的工作链。您可能需要先完成首次数据同步，然后再开始新的数据同步。为此，请使用 beginUniqueWork() 而非 beginWith()，并且要提供唯一的 String 名称。这个输入会命名整个工作请求链，以便您一起引用和查询这些请求。
 
 2. 还需要传入 ExistingWorkPolicy 对象。此对象会告知 Android OS 如果工作已存在，会发生什么情况。可能的 ExistingWorkPolicy 值为 REPLACE、KEEP、APPEND 或 APPEND_OR_REPLACE。
@@ -4248,12 +4451,13 @@ Data 底层会被序列化存入 SQLite。绝对不能在 Data 中传递 Bitmap 
 <br><br>
 
 ##### 根据工作状态标记和更新界面
+
 可以通过如下三种方法（不止这三种）来获取工作信息
 
 1. 使用id获取工作，对应的WorkManager方法：getWorkInfoByIdLiveData()，此函数按 ID 返回特定 WorkRequest 的单个 LiveData< WorkInfo >。
-   
+
 2. 使用唯一链名称获取工作，对应的WorkManager方法：getWorkInfosForUniqueWorkLiveData()，此函数为 WorkRequest 的唯一链中的所有工作返回 LiveData< List < WorkInfo >>。
-   
+
 3. 使用标记获取工作，对应的WorkManager方法：getWorkInfosByTagLiveData()，此函数为标记返回 LiveData< List < WorkInfo >>。
 
 <br>
@@ -4267,54 +4471,54 @@ WorkRequest 是否已完成，并且工作有任何输出数据。
 <br><br>
 
 ##### 取消工作
+
 可以使用 ID、标记和唯一链名称取消工作。
 
 取消工作API对照表
 
-|类型	|WorkManager 方法	|说明
-|:--|:--|:--
-|使用 id 取消工作	|cancelWorkById()	|此函数按 ID 取消特定的单个 WorkRequest（参数为 UUID）。
-|使用唯一链名称取消工作	|cancelUniqueWork()	|此函数按唯一链名称取消该链中的所有未完成工作（参数为 String）。
-|使用标记取消工作	|cancelAllWorkByTag()	|此函数按标记取消包含该指定标记的所有未完成工作（参数为 String）。
-|取消所有工作	|cancelAllWork()	|此函数取消该应用入队的所有未完成工作。
-
+| 类型          | WorkManager 方法       | 说明                                     |
+|:----------- |:-------------------- |:-------------------------------------- |
+| 使用 id 取消工作  | cancelWorkById()     | 此函数按 ID 取消特定的单个 WorkRequest（参数为 UUID）。 |
+| 使用唯一链名称取消工作 | cancelUniqueWork()   | 此函数按唯一链名称取消该链中的所有未完成工作（参数为 String）。    |
+| 使用标记取消工作    | cancelAllWorkByTag() | 此函数按标记取消包含该指定标记的所有未完成工作（参数为 String）。   |
+| 取消所有工作      | cancelAllWork()      | 此函数取消该应用入队的所有未完成工作。                    |
 
 <br><br>
 
 #### 可调用引用/方法引用(一种语法糖)
+
 1. 只要一个已有方法的参数类型和返回值，与形参所要求的**函数类型（Function Type）**完全匹配，Kotlin 就允许你直接使用 对象::方法名 来代表这个函数，而无需再用 { ... } 嵌套一层闭包
-![alt text](CpImages/image-56.png)
+   ![alt text](CpImages/image-56.png)
 
 2. 绑定的方法引用 (Bound Callable Reference)
-:: 的使用分为绑定和未绑定两种形式：
+   :: 的使用分为绑定和未绑定两种形式：
+   
    1. 绑定对象引用（截图中的形式）：对象实例::方法名
-例子：blurViewModel::applyBlur
-解释：它不仅引用了 applyBlur 这个函数，而且将这个函数绑定到了 blurViewModel 这个具体的内存对象上。当回调触发时，相当于直接在 blurViewModel 实例上执行该方法。
+      例子：blurViewModel::applyBlur
+      解释：它不仅引用了 applyBlur 这个函数，而且将这个函数绑定到了 blurViewModel 这个具体的内存对象上。当回调触发时，相当于直接在 blurViewModel 实例上执行该方法。
    2. 未绑定类引用：类名::方法名
-例子：String::isNotEmpty
-解释：只引用了类的方法，并没有绑定具体的实例。调用时需要把类实例作为第一个参数传进去。
+      例子：String::isNotEmpty
+      解释：只引用了类的方法，并没有绑定具体的实例。调用时需要把类实例作为第一个参数传进去。
    3. 双冒号的其他用法
 
-|用法|语法示例|说明
-|:--|:--|:--
-|方法引用	|viewModel::applyBlur	|引用一个成员函数。
-|属性引用	|viewModel::blurAmount	|引用一个变量/属性，可用于获取属性反射信息或 Getter/Setter。
-|构造函数引用	|::User 或 ::BlurWorker	|引用类的构造函数，等价于 { User() }。
-|类引用 (KClass)	|MainActivity::class.java	|获取 Kotlin 或 Java 的类反射对象（常用于 Intent 跳转）。
-
+| 用法           | 语法示例                     | 说明                                      |
+|:------------ |:------------------------ |:--------------------------------------- |
+| 方法引用         | viewModel::applyBlur     | 引用一个成员函数。                               |
+| 属性引用         | viewModel::blurAmount    | 引用一个变量/属性，可用于获取属性反射信息或 Getter/Setter。   |
+| 构造函数引用       | ::User 或 ::BlurWorker    | 引用类的构造函数，等价于 { User() }。                |
+| 类引用 (KClass) | MainActivity::class.java | 获取 Kotlin 或 Java 的类反射对象（常用于 Intent 跳转）。 |
 
 <br><br>
 
-
 ##### 工作约束
+
 WorkManager 支持 Constraints。约束条件是运行 WorkRequest 之前必须满足的要求。
 
 对于 requiresDeviceIdle() 约束条件，如果向其传递值 true，则仅当设备空闲时，工作才会运行。
 对于 requiresStorageNotLow() 约束条件，如果向其传递值 true，则仅当存储空间不足时，工作才会运行。
 
-
-
 ##### 为WorkManager实现编写测试
+
 worker中完成的工作无法直接访问界面，属于业务逻辑，且WorkManager需要Android Context才能运行，默认情况下，本地单元测试没有Context，所以即使没有要测试的直接界面元素，也必须使用界面测试。
 
 <br>
@@ -4323,15 +4527,341 @@ worker中完成的工作无法直接访问界面，属于业务逻辑，且WorkM
 TestWorkerBuilder
 TestListenableWorkerBuilder
 
-
 借助这两个构建器都可以测试 worker 的业务逻辑。对于 CoroutineWorkers（例如 CleanupWorker、BlurWorker 和 SaveImageToFileWorker），请使用 TestListenableWorkerBuilder 进行测试，因为它会处理协程的线程复杂性。
-
 
 <br><br>
 
-
 ## 第八部分View和Compose
+
 ### Android View 和 View中的Compose
+
+在工业级企业开发中，极少有商业 App 能一夜之间将数百万行旧 XML 代码完全重构。渐进式迁移（Progressive Migration） 是唯一的工程落地路径。
+本单元的核心目标是掌握 View 系统与 Compose 声明式 UI 的双向互操作性，实现新老代码的无缝缝合与平滑过渡。
+
 #### 使用View构建Android应用
+
 在compose模板创建项目时，会默认全部使用compose，从而默认删除了布局layout文件夹，所以需要创建安卓资源目录然后再在其中创建布局文件（xml格式）（同时需要导入对应的依赖）
 
+1. 核心布局组件：ConstraintLayout（约束布局）
+   在传统的 XML 中，为了防止多层嵌套导致手机卡顿，谷歌推出了 ConstraintLayout。它的核心思想是：通过相对约束确定每一个控件的 X 轴和 Y 轴位置。
+   
+   ```
+   <!-- 将当前控件的【顶部】对齐到目标控件的【底部】 -->
+   app:layout_constraintTop_toBottomOf="@id/target_view_id"
+   ```
+
+<!-- 将当前控件的【左边(Start)】对齐到目标控件的【左边(Start)】 -->
+
+app:layout_constraintStart_toStartOf="@id/target_view_id"
+
+<!-- 将当前控件的【右边(End)】对齐到目标控件的【左边(Start)】 -->
+
+app:layout_constraintEnd_toStartOf="@id/target_view_id"
+
+<!-- 宽度设为 0dp (MATCH_CONSTRAINT)，表示让宽度自动撑满左右约束之间的距离 -->
+
+android:layout_width="0dp"
+
+```
+对标 Compose：这相当于 Compose 中的 Modifier.align() 或者 ConstraintLayout 组合项。
+
+<br>
+
+2. Guideline（辅助线）
+它是一个只在设计阶段可见、运行在手机上完全透明的隐形参考线。
+
+1️⃣固定边距辅助线（如左侧 16dp 留白线）：
+```
+
+<androidx.constraintlayout.widget.Guideline
+    android:id="@+id/guideline_left"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    app:layout_constraintGuide_begin="16dp" /> <!-- 距离左侧固定 16dp -->
+
+```
+2️⃣百分比中线（如屏幕中央 50% 划分线）：
+```
+
+<androidx.constraintlayout.widget.Guideline
+    android:id="@+id/guideline_middle"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    app:layout_constraintGuide_percent="0.5" /> <!-- 永远停在屏幕宽度 50% 的位置 -->
+
+```
+<br>
+
+3. 传统视图绑定ViewBinding（取代 findViewById）
+在传统 XML 开发中，我们要想在 Kotlin 代码里拿到 XML 控件，最早是用 findViewById(R.id.header_title)（极其容易写错 ID 导致空指针崩溃）。现代传统开发使用 ViewBinding。
+
+1️⃣工作原理
+只要你在 build.gradle.kts 中开启 buildFeatures { viewBinding = true }，系统就会根据你的 XML 文件名，自动生成一个 Binding 绑定类：
+布局文件：fragment_entry_dialog.xml
+自动生成的类：FragmentEntryDialogBinding
+
+2️⃣在Fragment中的标准写法（防内存泄漏）
+```
+
+class EntryDialogFragment : BottomSheetDialogFragment() {
+
+    // 1. 声明可空的内部 _binding
+    private var _binding: FragmentEntryDialogBinding? = null
+    // 2. 声明非空的只读 binding 供内部使用
+    private val binding get() = _binding!!
+    //每次你在代码里访问 binding 时，不要直接取值，而是去实时运行一次 get() 里面的代码——把 _binding 强行当作非空对象返回给我！
+    //重点问答：为什么不能直接写 private val binding = _binding!! ？
+    //如果你去掉 get()，写成 private val binding = _binding!!：
+    //这行代码会在 EntryDialogFragment 刚被 new 出来（初始化）的时候就立即执行。
+    //但此时 _binding 还是 null！一启动就会 直接报空指针崩溃（NullPointerException）。
+    //加了 get() 后，只有当你真正去调用 binding.headerTitle 时，它才会去取值。
+    
+    
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        // 3. 展开 XML 并生成 binding 实例
+        _binding = FragmentEntryDialogBinding.inflate(inflater, container, false)
+        return binding.root
+        //FragmentEntryDialogBinding 这个类名是Android 编译器根据你的 XML 文件名 自动生成 的,inflate函数的作用是把 XML 文本文件翻译成内存里的 Java/Kotlin View 对象。
+    }
+    
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+    
+        // 4. 直接通过点语法访问 XML 中的控件（ID 为 header_title 的控件变成了 headerTitle）
+        binding.headerTitle.text = "Type of juice"
+    }
+    
+    override fun onDestroyView() {
+        super.onDestroyView()
+        // 5. 必须在 onDestroyView 中置空，防止 Fragment 视图泄露！
+        _binding = null 
+    }
+
+}
+
+```
+<br><br><br>
+
+#### 将Compose添加到基于View的应用
+项目整体是旧的XML/Fragment架构，在某个部分使用Compose替代原本繁琐的XML控件。
+
+在传统的XML项目中是默认没有启用Compose编译器的，要在旧项目中写 Compose，必须先
+**修改 app/build.gradle.kts**。
+
+**修改示例：**
+```
+
+// app/build.gradle.kts
+android {
+    // ... 其他配置 ...
+
+    buildFeatures {
+        viewBinding = true // 保持旧项目的 ViewBinding 正常工作
+        compose = true     // 1. 开启 Compose 编译开关
+    }
+    
+    composeOptions {
+        // 2. 指定 Kotlin 与 Compose 编译器的匹配版本
+        kotlinCompilerExtensionVersion = "1.5.1" 
+    }
+
+}
+
+dependencies {
+    // 3. 引入 Compose BOM 依赖阵列
+    val composeBom = platform("androidx.compose:compose-bom:2024.02.00")
+    implementation(composeBom)
+
+    // 4. 引入 Compose UI 核心库
+    implementation("androidx.compose.ui:ui")
+    implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.ui:ui-tooling-preview")
+
+}
+
+```
+<br><br>
+
+在传统 XML 布局中，我们不需要再写大量的 TextView、Button 或 RatingBar，而是放置一个 ComposeView 容器，充当 Compose 的“画布”。
+
+ComposeView 需要在 Fragment 的 onCreateView 或 onViewCreated 中进行挂载。
+
+
+**如下是将Compose添加到基于View应用的操作步骤**
+1. 步骤一：修改 XML 布局，插入 ComposeView 占位符
+```
+
+<androidx.compose.ui.platform.ComposeView
+        android:id="@+id/compose_view"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/header_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+```
+2. 步骤二：用Compose编写表单组件（在新的kotlin文件中编写）
+
+3. 步骤三：在Fragment中挂载Compose并治理生命周期
+利用 ViewBinding 找到 compose_view，并调用 setContent 把上面的 Compose 表单挂载进去。
+
+编写示例：
+```
+
+class EntryDialogFragment : BottomSheetDialogFragment() {
+
+    private var _binding: FragmentEntryDialogBinding? = null
+    private val binding get() = _binding!!
+    
+    // 拿到共享的 ViewModel
+    private val entryViewModel: EntryViewModel by activityViewModels()
+    
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentEntryDialogBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+    
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+    
+        // 操作 ComposeView
+        binding.composeView.apply {
+    
+            // ⚠️ 极其关键：设置 Compose 组合的销毁策略！
+            // 确保 Compose 的生命周期跟随 Fragment 视图的 viewLifecycleOwner
+            setViewCompositionStrategy(
+                ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+            )
+    
+            // 在 setContent 中塞入纯 Compose UI
+            setContent {
+                MaterialTheme {
+                    EntryDialogForm(
+                        onSaveClick = { name, rating ->
+                            // 调用 ViewModel 保存数据
+                            entryViewModel.saveJuice(name, rating)
+                            // 保存完后关闭 Dialog 弹窗
+                            dismiss()
+                        }
+                    )
+                }
+            }
+        }
+    }
+    
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null // 斩断 ViewBinding 引用防止内存泄漏
+    }
+
+}
+
+```
+<br>
+
+4. **核心原理解析：写 setViewCompositionStrategy的原因？**
+1️⃣默认行为（DisposeOnDetachedFromWindow...）：
+ComposeView 默认会在从屏幕 Window 剥离（Detach） 的瞬间销毁组合（Composition）。
+2️⃣Fragment 的生命周期痛点：
+在 Fragment 发生页面跳转或被压入后台栈（BackStack）时，Fragment 的视图（View）会被剥离，但 Fragment 实例本身还活着。如果使用默认策略，Compose 会在页面切后台时提前把 UI 状态销毁掉，导致页面切回来时内容变空白或状态丢失。
+3️⃣DisposeOnViewTreeLifecycleDestroyed 的作用：
+它明确告知 Compose：“请绑定 Fragment 的 viewLifecycleOwner（视图生命周期）。只有当 Fragment 正式回调 onDestroyView() 时，你才可以真正销毁 Compose 组合！”
+```
+
+
+### Compose中的View
+#### 在 Compose 中使用 View Interoperability
+要在 Compose 的声明式世界里摆放一个传统的命令式 View，必须使用 AndroidView 可组合项。
+AndroidView() 可组合函数会在可组合函数中创建 View 元素或层次结构。
+
+<br>
+
+1. AndroidView 可组合函数接受四个参数，包含了3个最重要的闭包参数：
+
+|参数名|执行时机|核心职责
+|:--|:--|:--
+|1️⃣factory |仅在首次进入组合树（Composition）时执行 1 次。|用代码 new 出传统的 View 对象，并设置一次性的监听器/初始配置。
+|2️⃣update |每次闭包内捕获的 Compose State 改变触发重绘时执行。|负责把 Compose 的最新状态传递给传统 View（实现“Compose 驱动 View”）。
+|3️⃣onRelease|当该 View 彻底离开屏幕/离开组合树（Disposition）时执行。|销毁资源、取消网络加载、停止动画，防止内存泄漏。
+
+语法示例：
+```
+@Composable
+fun <T : View> AndroidView(
+    factory: (Context) -> T,           // 1. 创建闭包（仅执行 1 次）
+    modifier: Modifier = Modifier,
+    update: (T) -> Unit = NoOpUpdate,  // 2. 更新闭包（重绘时多次执行）
+    onRelease: (T) -> Unit = NoOpUpdate// 3. 释放闭包（离开页面时执行）
+)
+```
+
+<br><br>
+
+2. 用 AndroidViewBinding 在 Compose 中加载一整块 XML 布局
+不想用 Kotlin 代码去 new 控件，而是想直接把一整块已经写好的 XML 文件（如 layout_custom_card.xml）丢进 Compose 里，可以使用 AndroidViewBinding。
+
+步骤如下：
+1️⃣添加依赖
+```
+// app/build.gradle.kts
+dependencies {
+    implementation("androidx.compose.ui:ui-viewbinding")
+}
+```
+2️⃣有一个XML布局时，系统会自动生成它的Binding。
+假设你有一个 XML 布局叫 layout_custom_card.xml，系统会自动生成 LayoutCustomCardBinding.
+
+语法示例如下：
+```
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.viewinterop.AndroidViewBinding
+import com.example.juicetracker.databinding.LayoutCustomCardBinding
+
+@Composable
+fun CustomXmlCardInCompose(
+    titleText: String,
+    onButtonClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    AndroidViewBinding(
+        // 1. 传入自动生成的 Binding inflate 函数
+        factory = LayoutCustomCardBinding::inflate,
+        modifier = modifier,
+        
+        // 2. 在 update 闭包里，可以直接点语法拿到 XML 里的控件！
+        update = {
+            // this 作用域就是 LayoutCustomCardBinding 实例
+            this.textViewTitle.text = titleText
+            this.btnAction.setOnClickListener {
+                onButtonClick()
+            }
+        }
+    )
+}
+```
+
+
+<br>
+
+#### 注：该部分不要看preview的效果，而是直接看原md文档，其表示效果更好更美观
+
+总结：
+                ┌── 简单单个控件 (如 WebView/RatingBar) ──> 使用 AndroidView
+               │                                            ├─ factory  (new 实例 + 加载监听)
+               │                                            ├─ update   (状态重绘更新)
+嵌入传统 View ──┤                                            └─ onRelease(资源回收)
+               │
+               └── 一整块复杂 XML 布局文件 ────────────────> 使用 AndroidViewBinding
+                                                            └─ factory = YourBinding::inflate
+<br>
