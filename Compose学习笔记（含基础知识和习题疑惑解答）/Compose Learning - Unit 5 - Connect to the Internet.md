@@ -1,10 +1,10 @@
-## 第五部分：连接到互联网
+# 第五部分：连接到互联网
 
 ### 从互联网获取数据
 
-#### kotlin园地中的协程（coroutine）简介
+#### Kotlin 园地中的协程（coroutine）简介
 
-##### 同步代码
+#### 同步代码
 
 一个函数是同步函数还是异步函数取决于其组成部分。
 同步函数仅在其任务彻底完成后才会返回。
@@ -18,13 +18,13 @@ runBlocking() 是同步函数；在其 lambda 块中的所有工作完成之前�
 **挂起函数**
 挂起函数只能从协程或从其他挂起函数中调用。
 
-在函数声明中的fun 关键字前添加suspend修饰符可以使其成为挂起函数。但其不一定会发生非阻塞挂起，只是赋予了该函数“拥有挂起能力”的权限。
+在函数声明中的 fun 关键字前添加 suspend 修饰符可以使其成为挂起函数。但其不一定会发生非阻塞挂起，只是赋予了该函数“拥有挂起能力”的权限。
 
 挂起函数可包含零个或多个挂起点。挂起点是函数内可挂起函数执行的位置。函数执行恢复后，会从代码中上次中断的地方继续执行函数的其余部分。
 
 想知道执行程序所用的时间（包含延迟时间在内），那么可以将代码封装在对 measureTimeMillis() 的调用中，以毫秒为单位返回运行传入的代码块所用的时间。添加 import 语句 (import kotlin.system.*) 以访问此函数。输出执行时间并除以 1000.0，将毫秒转换为秒。
 
-```
+```kotlin
 import kotlin.system.*
 import kotlinx.coroutines.*
 
@@ -46,28 +46,28 @@ suspend fun printForecast() {
 suspend fun printTemperature() {
     delay(1000)
     println("30\u00b0C")
-} 
+}
 ```
 
-##### 异步代码
+#### 异步代码
 
-**launch（）**
+**launch()**
 使用协程库中的 launch() 函数启动一个新协程。如需并发执行任务，请向代码中添加多个 launch() 函数，以便多个协程可以同时执行。
 
 使用协程编写代码的方式称为结构化并发。
 
 Kotlin 中的协程遵循名为结构化并发的关键概念，即除非您明确要求并发执行（例如，使用 launch()），否则代码在默认情况下依序执行并与底层事件循环协同工作。此原则假定，如果您调用一个函数，那么无论该函数在实现细节中使用了多少协程，都应在彻底完成其工作后再返回。即使因异常而失败，一旦系统抛出异常，该函数也不再有待处理的任务。因此，在函数返回控制流后，所有工作都会完成，无论函数抛出异常还是成功完成工作都是如此。
 
-Kotlin 协程通过结构化并发，为所有并发任务划定了明确的“作用域边界”。调用一个函数，要么它内部所有协程全部成功完成后返回；要么内部任何一个环节出错，所有子任务全部清理干净后抛出异常返回 —— 绝不会在后台留下任何不受控制的悬空任务。
+> 个人理解：Kotlin 协程通过结构化并发，为所有并发任务划定了明确的"作用域边界"。调用一个函数，要么它内部所有协程全部成功完成后返回；要么内部任何一个环节出错，所有子任务全部清理干净后抛出异常返回 —— 绝不会在后台留下任何不受控制的悬空任务。
 
 launch() 具有“触发后不理”的性质。您可以使用 launch() 触发一个新协程，而无需担心其工作何时完成。
 
-**async（）**
+**async()**
 关心协程何时完成并需要从中返回的值，使用协程库中的 async() 函数。
 
 async() 函数会返回一个类型为 Deferred 的对象，就好像在承诺结果准备就绪后就会出现在其中。您可以使用 await() 访问 Deferred 对象上的结果。
 
-```
+```kotlin
 import kotlinx.coroutines.*
 
 fun main() {
@@ -95,13 +95,15 @@ suspend fun getTemperature(): String {
 }
 ```
 
-##### Deferred是一个接口，继承自Job，它是一个可以取消，可以等待完成的任务，且具备返回结果的能力。
+#### Deferred 简介
 
-##### 使用Deferred的原因是为了在并发任务中，简洁地获取返回值，且不阻塞线程。
+Deferred 是一个接口，继承自 Job，它是一个可以取消、可以等待完成的任务，且具备返回结果的能力。
+
+使用 Deferred 的原因是为了在并发任务中，简洁地获取返回值，且不阻塞线程。
 
 可以通过对 Deferred 对象调用 await() 来访问这些协程的结果。
 
-```
+```kotlin
 import kotlinx.coroutines.*
 
 fun main() {
@@ -137,39 +139,37 @@ coroutineScope{} 用于为任务创建局部作用域。在此作用域内启动
 
 使用 coroutineScope() 时，即使函数内部是并发完成工作的，调用方也会将其视为同步操作，因为 coroutineScope 只有在所有工作完成后才会返回。
 
-##### 关于结构化并发的要点：您可以将多个并发操作放入单个同步操作中，在这种情况下，并发是一个实现细节。对发起调用的代码只有一个要求：它必须在挂起函数或协程中。除此之外，发起调用的代码的结构不需要考虑并发细节。
+#### 关于结构化并发的要点：您可以将多个并发操作放入单个同步操作中，在这种情况下，并发是一个实现细节。对发起调用的代码只有一个要求：它必须在挂起函数或协程中。除此之外，发起调用的代码的结构不需要考虑并发细节。
 
-<br><br>
 
-##### 异常和取消
+#### 异常和取消
 
 异常是指代码执行期间发生的意外事件，应实现适当的方法来处理异常，以防止应用崩溃。
 
 **协程异常**
-可以抛出AssertionError方法并传入详细说明响应错误的消息字符串
+可以抛出 AssertionError 异常并传入详细说明响应错误的消息字符串
 
-```
+```kotlin
 throw AssertionError("Temperature is invalid")
 ```
 
 协程存在父子关系，当某个子协程因发生异常而失败时，异常会向上传播。系统会取消父协程，继而取消所有其他子协程
 
 **try-catch 异常** (异常捕获)
-使用try-catch将可能会抛出异常的代码块括起来，格式类似java的异常捕获，且同样适用于包含协程的异步代码。
+使用 try-catch 将可能会抛出异常的代码块括起来，格式类似 Java 的异常捕获，且同样适用于包含协程的异步代码。
 
 提供方会执行工作并生成结果。使用方则使用相应结果。当提供方存在异常时，如果异常未得到处理，使用方便会获取相应异常，而协程也将失败。不过，如果提供方能够捕获并处理异常，使用方便不会看到相应异常，并会看到有效的结果。
 
-##### 对于以 launch() 开头的协程与以 async() 开头的协程，异常的传播方式有所不同。在以 launch() 开头的协程内，系统会立即抛出异常。
+#### 对于以 launch() 开头的协程与以 async() 开头的协程，异常的传播方式有所不同。在以 launch() 开头的协程内，系统会立即抛出异常。
 
-<br><br>
 
-##### 在协程代码中的 try-catch 语句中，请避免捕获常规 Exception，因为这包含的异常极多。您可能会无意中捕获并抑制某个错误，而实际上这个错误属于代码中应该予以修复的 bug。另一个重要原因是，协程的取消（参见下文）依赖于 CancellationException。因此，如果您捕获任何类型的 Exception（包括 CancellationExceptions）而不重新将其抛出，协程内的取消行为便可能与预期不同。
+#### 在协程代码中的 try-catch 语句中，请避免捕获常规 Exception，因为这包含的异常极多。您可能会无意中捕获并抑制某个错误，而实际上这个错误属于代码中应该予以修复的 bug。另一个重要原因是，协程的取消（参见下文）依赖于 CancellationException。因此，如果您捕获任何类型的 Exception（包括 CancellationExceptions）而不重新将其抛出，协程内的取消行为便可能与预期不同。
 
-<br><br>
+---
 
 **取消**
 
-```
+```kotlin
 ...
 
 suspend fun getWeatherReport() = coroutineScope {
@@ -188,9 +188,8 @@ suspend fun getWeatherReport() = coroutineScope {
 - 协程可以取消，但不会影响同一作用域内的其他协程，并且父协程不会取消。
 - 取消操作必须协同工作，因此您应实现协程，这样才能将其取消。
 
-<br><br>
 
-##### 协程概念
+#### 协程概念
 
 异步或并发执行工作时，您需要回答一些问题，包括执行工作的方式、协程应存在的时长、协程取消或因错误而失败时应执行的操作等。协程遵循结构化并发原则，当您在结合使用不同机制的代码中使用协程时，这一原则会迫使您不得不回答这些问题。
 
@@ -202,7 +201,7 @@ suspend fun getWeatherReport() = coroutineScope {
 - 协程因为其他原因（例如被取消或者失败引发异常）而完成时。会像（协程及其启动的所有协程均已完成所有工作）一样仍被视为完成。
 - 作业会跟踪协程之间的父子关系
 
-<br><br>
+---
 
 **作业层次结构**
 
@@ -246,10 +245,10 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 - 协程调度程序的默认值为 Dispatchers.Default
 - 异常处理程序无默认值
 
-子协程将从父协程继承CoroutineContext，但只会为刚创建的携程替换作业。
+子协程将从父协程继承 CoroutineContext，但只会为刚创建的协程替换作业。
 也可以替换从父上下文继承的任何元素，只需要对要更改的部分向launch或async函数传入参数即可。
 
-<br><br>
+---
 
 **调度程序**
 调度程序的作用是将工作分派或分配到线程。
@@ -262,7 +261,7 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 
 所以推荐使用异步函数执行非阻塞工作，因为它会在其工作完成前返回。
 
-<br><br>
+---
 
 为了让主线程保持未阻塞状态（以便主线程能够在触发新事件时立即执行工作），避免“卡顿”现象，需要将任何长时间运行的工作项移出主线程，在其他线程中进行处理。
 
@@ -273,15 +272,15 @@ CoroutineContext 提供将在其中运行协程的上下文的相关信息。Cor
 - Dispatchers.Main:使用此调度程序可在 Android 主线程上运行协程。此调度程序主要用于处理界面更新和互动以及执行快速工作。
 - Dispatchers.IO:此调度程序经过了专门优化，适合在主线程之外执行磁盘或网络 I/O。例如，读取或写入文件以及执行任何网络操作。
 - Dispatchers.Default:在调用 launch() 和 async() 时，如果其上下文中未指定调度程序，就会使用此默认调度程序。您可以使用此调度程序在主线程之外执行计算密集型工作。例如，处理位图图片文件。
-  
-  ###### 补充：还有 Executor.asCoroutineDispatcher() 和 Handler.asCoroutineDispatcher() 扩展
 
-<br><br>
+**补充**：还有 Executor.asCoroutineDispatcher() 和 Handler.asCoroutineDispatcher() 扩展。
+
+---
 
 1. 可以通过修改用于协程的上下文来切换调度程序。
 2. 希望将某些操作移出主线程，就可以使用 withContext 切换用于相应工作的调度程序。从可用调度程序（Main、Default 和 IO）中进行相应选择，具体取决于操作的类型。然后，就可以将工作分配到指定用于相应用途的线程（或称为线程池的线程组）。协程可以自行挂起，而调度程序也会影响协程的恢复方式。
 
-#### 摘要
+#### 本节小结
 
 借助协程，您无需学习新的编程方式，即可编写以并发方式长时间运行的代码。协程采用依序执行的设计。
 协程遵循结构化并发的原则，不仅有助于确保工作不会不知所踪，还能将工作与限定了工作存留时长的作用域相关联。除非您明确要求并发执行（例如，使用 launch() 或 async()），否则代码在默认情况下依序执行并与底层事件循环协同工作。此原则假定，如果您调用一个函数，那么无论该函数在实现细节中使用了多少协程，都应在彻底完成其工作（除非因异常而失败）后再返回。
@@ -292,8 +291,9 @@ Job 可管理协程的生命周期并维护父级与子级关系，在确保结�
 CoroutineScope 通过其 Job 来控制协程的生命周期，并以递归方式对其子级和子级的子级执行取消和其他规则。
 CoroutineContext 定义协程的行为，并可包含对作业和协程调度程序的引用。
 协程使用 CoroutineDispatcher 来确定用于其执行的线程。
+启动、完成、取消和失败是协程执行中的四个常见操作。
 
-#### android studio中的协程简介
+#### Android Studio 中的协程简介
 
 如果需从可组合项内安全地调用挂起函数，则需要使用 LaunchedEffect() 可组合项。只要还在组合中，LaunchedEffect() 可组合项就会运行提供的挂起函数。您可以使用 LaunchedEffect() 可组合函数实现下述所有目标：
 
@@ -301,34 +301,18 @@ CoroutineContext 定义协程的行为，并可包含对作业和协程调度程
 - 当 LaunchedEffect() 函数进入组合时，它会启动一个协程，并将代码块作为参数传递。只要还在组合中，它就会运行提供的挂起函数。当用户点按 RaceTracker 应用中的 Start 按钮时，LaunchedEffect() 会进入组合并启动一个协程来更新进度。
 - 当 LaunchedEffect() 退出组合时，协程会被取消。在应用中，如果用户点按 Reset/Pause 按钮，系统会从组合中移除 LaunchedEffect()，并取消底层协程。
 
-##### 编写单元测试测试协程
+#### 编写单元测试测试协程
 
-可以直接在 runtTest 构建器中调用 对应的函数，但默认的测试实现会忽略对 delay() 的调用。因此，需要等到 run() 完成执行后，才能分析进度。
+可以直接在 runTest 构建器中调用对应的函数，但默认的测试实现会忽略对 delay() 的调用。因此，需要等到 run() 完成执行后，才能分析进度。
 
-所以可以使用advancedTimeBy()辅助函数将时间提前。
-但使用该方法不会运行原定在给定持续时间运行的任务，所以需要调用runCurrent()函数，该函数会在当前时间执行所有待处理的任务。
+所以可以使用 advancedTimeBy() 辅助函数将时间提前。
+但使用该方法不会运行原定在给定持续时间运行的任务，所以需要调用 runCurrent() 函数，该函数会在当前时间执行所有待处理的任务。
 
 然后进行和普通单元测试一样的流程即可。
 
-#### 摘要
-
-- 借助协程，您无需学习新的编程方式，即可编写以并发方式长时间运行的代码。协程的执行按照设计顺序进行。
-- suspend 关键字用于标记函数或函数类型，以指示其可以执行、暂停和恢复一组代码指令。
-- suspend 函数只能通过其他挂起函数进行调用。
-- 您可以使用 launch 或 async 构建器函数启动新协程。
-- 协程上下文、协程构建器、Job、协程作用域和调度程序是实现协程的主要组件。
-- 协程使用调度程序来确定用于其执行的线程。
-- Job 可管理协程的生命周期并维护父子关系，在确保结构化并发方面发挥着重要作用。
-- CoroutineContext 使用 Job 和协程调度程序来定义协程的行为。
-- CoroutineScope 通过其 Job 来控制协程的生命周期，并以递归方式对其子级和子级的子级执行取消和其他规则。
-- 启动、完成、取消和失败是协程执行中的四个常见操作。
-- 协程遵循结构化并发的原则。
-
-<br><br>
-
 #### 从互联网获取数据
 
-##### 网络服务和Retrofit
+#### 网络服务和 Retrofit
 
 如今，大多数 Web 服务器都使用一种名为表征状态转移 (REST, REpresentational State Transfer) 的常用无状态网络架构来运行 Web 服务。提供此架构的 Web 服务称为 RESTful 服务。
 
@@ -354,8 +338,8 @@ Retrofit 库与 REST 后端进行通信。它会生成代码，但需要根据�
 
 相关的依赖项如下：
 
-```
-// Retrofit 
+```kotlin
+// Retrofit
 implementation("com.squareup.retrofit2:retrofit:2.9.0")
 // Retrofit with Scalar Converter
 implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
@@ -363,9 +347,8 @@ implementation("com.squareup.retrofit2:converter-scalars:2.9.0")
 
 - 这两个库协同工作。第一个依赖项用于 Retrofit 2 库本身，而第二个依赖项则用于 Retrofit 标量转换器。Retrofit2 是 Retrofit 库的更新版本。此标量转换器允许 Retrofit 将 JSON 结果作为 String 返回。JSON 是一种在客户端和服务器之间存储和传输数据的格式。
 
-<br><br>
 
-##### 连接互联网
+#### 连接互联网
 
 Retrofit 会根据 Web 服务的内容为应用创建网络 API。它从 Web 服务提取数据，并通过独立的转换器库来路由数据。该库知道如何解码数据，并以 String 等对象形式返回这些数据。Retrofit 内置对 XML 和 JSON 等常用数据格式的支持。Retrofit 最终会创建一个代码来为您调用和使用此服务，包括关键详细信息（例如在后台线程上运行请求）。
 
@@ -378,9 +361,8 @@ viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域
 
 - 可以使用 viewModelScope 启动协程，并在后台发出 Web 服务请求。由于 viewModelScope 属于 ViewModel，因此，即使应用发生配置更改，请求也会继续发出。
 
-<br><br>
 
-##### 添加互联网权限和异常处理
+#### 添加互联网权限和异常处理
 
 **Android权限**
 
@@ -392,11 +374,13 @@ viewModelScope 是为应用中的每个 ViewModel 定义的内置协程作用域
 
 **网络请求的基础地址不要写错，对应的请求资源端点也是，否则会出现404等错误**
 
-#### 内容补充：网络请求地址拼接规范：基础地址要以 / 结尾，否则会报错，接口注解的路径不以 / 开头，否则会被识别为绝对地址，会完全替换掉 baseUrl 中的整个路径部分。()
+#### 内容补充：网络请求地址拼接规范
+
+基础地址要以 / 结尾，否则会报错；接口注解的路径不以 / 开头，否则会被识别为绝对地址，会完全替换掉 baseUrl 中的整个路径部分。
 
 ![CpImages/image-54.png](../CpImages/image-54.png)
 
-##### 使用kotlinx.serialization解析JSON响应
+#### 使用kotlinx.serialization解析JSON响应
 
 **JSON**
 请求的数据通常采用 XML 或 JSON 等常见数据格式之一。每次调用都会返回结构化数据，并且您的应用需要知道该结构是什么，才能从响应中读取数据。
@@ -414,33 +398,33 @@ JSON 响应的结构具有以下特征：
 
 kotlinx.serialization 提供了一系列库，用于将 JSON 字符串转换为 Kotlin 对象。Kotlin 序列化转换器是一个社区开发的第三方库，可与 Retrofit 配合使用。
 
-<br><br>
+---
 
 **@SerialName 注解**
 
 - 有时，JSON 响应中的键名可能会使 Kotlin 属性引起混淆，或者可能与建议的编码样式不匹配。例如，在 JSON 文件中，img_src 键使用下划线，而按照惯例，Kotlin 属性则使用大写和小写字母（“驼峰命名法”）。
 
 如需在数据类中使用与 JSON 响应中的键名不同的变量名称，请使用 @SerialName 注解。
-使用该注解可将变量映射到对应的JSON属性
+使用该注解可将变量映射到对应的 JSON 属性
 示例如下：
 
-```
-@SerialName(value = "img_src") 
+```kotlin
+@SerialName(value = "img_src")
 val imgSrc: String
 ```
 
-#### 摘要
+#### 本节小结
 
 REST Web 服务
 
 - Web 服务是通过互联网提供的基于软件的功能，可让您的应用发出请求并获取返回的数据。
-- 常见 Web 服务使用的是 REST 架构。提供 REST 架构的 Web 服务称为 RESTful 服务。RESTfulRESTful Web 服务是使用标准网络组件和协议构建的。
+- 常见 Web 服务使用的是 REST 架构。提供 REST 架构的 Web 服务称为 RESTful 服务。RESTful Web 服务是使用标准网络组件和协议构建的。
 - 您可通过 URI 以标准化方式向 REST Web 服务发出请求。
 - 若要使用 Web 服务，应用必须建立网络连接，然后与该服务进行通信。然后，应用必须接收响应数据，并将该数据解析成应用可以使用的格式。
 - Retrofit 库是一个客户端库，可让应用向 REST Web 服务发出请求。
 - 使用转换器指示 Retrofit 如何处理它发送至 Web 服务的数据，以及它从 Web 服务获取的返回数据。例如，ScalarsConverter 会将 Web 服务数据视为 String 或其他基元。
   如需让应用能够连接到互联网，请在 Android 清单中添加 "android.permission.INTERNET" 权限。
-- 延迟初始化会将对象创建操作委派为在首次使用时执行。它会创建引用，但不会创建对象。在首次访问对象后，此后每次访问都会创建并使用引用。
+- 延迟初始化（lazy）会将对象创建操作委派为在首次使用时执行。首次访问时才真正创建对象，之后每次访问都复用同一对象。
 
 JSON 解析
 
@@ -448,9 +432,9 @@ JSON 解析
 - JSON 对象是键值对的集合。
 - JSON 对象集合是一个 JSON 数组。作为 Web 服务的响应，您会得到一个 JSON 数组。
   键值对中的键会用英文引号引起来。值可以是数字或字符串。
-- 在 Kotlin 中，数据序列化工具位于单独的组件 kotlinx.serialization 中。kotlinx.serializationkotlinx.serialization 提供了一系列库，用于将 JSON 字符串转换为 Kotlin 对象。kotlinx.serialization
+- 在 Kotlin 中，数据序列化工具位于单独的组件 kotlinx.serialization 中。该组件提供了一系列库，用于将 JSON 字符串转换为 Kotlin 对象。
 - Kotlin 序列化转换器库是一个由社区开发的库，适用于 Retrofit：retrofit2-kotlinx-serialization-converter。
-- kotlinx.serialization 可将 JSON 响应中的键与具有相同名称的数据对象中的属性进行匹配。kotlinx.serialization
+- kotlinx.serialization 可将 JSON 响应中的键与具有相同名称的数据对象中的属性进行匹配。
 - 如需为键使用不同的属性名称，请使用 @SerialName 注解和 JSON 键 value 为该属性添加注解。
 
 ### 从互联网加载和显示图片
@@ -459,7 +443,7 @@ JSON 解析
 
 如果数据源编码比较复杂或添加了额外的数据源，则数据源职责会被封装在单独的数据源类中，而仓库将负责管理所有数据源。
 
-##### 什么是仓库
+#### 什么是仓库
 
 通常，仓库类的作用包括：
 
@@ -469,13 +453,12 @@ JSON 解析
 - 对应用其余部分的数据源进行抽象化处理。
 - 存放业务逻辑。
 
-##### 创建数据层
+#### 创建数据层
 
 仓库类以其所负责的数据命名。仓库命名惯例是数据类型 + 仓库。
 
-<br><br>
 
-##### 依赖项注入
+#### 依赖项注入
 
 某个类需要另一个类，则所需的类被称为依赖项。
 
@@ -500,29 +483,27 @@ JSON 解析
 
 容器是一个包含应用所需的依赖项的对象。这些依赖项在整个应用中使用，因此它们必须位于所有 activity 都可以使用的通用位置。您可以创建 Application 类的子类并存储对容器的引用。
 
-<br><br>
 
-##### 编写测试调度程序
+#### 编写测试调度程序
 
 默认协程调度程序（称为Main调度程序），会封装Android界面线程，而Android界面线程在单元测试中不可用。因为单元测试是在工作站上（而非 Android 设备或模拟器）执行的。所以在编写单元测试时，测试的类等对象使用了默认协程调度需要将其替换为支持单元测试的调度程序。
 
 - Kotlin 协程库为此提供了一个名为 TestDispatcher 的协程调度程序。在任何创建新协程的单元测试中，都需要使用 TestDispatcher（而非 Main 调度程序）
 
-<br><br>
 
-##### 如需在任何情况下将 Main 调度程序替换为 TestDispatcher，请使用 Dispatchers.setMain() 函数。您可以使用 Dispatchers.resetMain() 函数将线程调度程序重置为 Main 调度程序。为避免在每项测试中重复使用替换 Main 调度程序的代码，您可以将其提取到 JUnit 测试规则中。TestRule 提供了一种控制运行测试的环境的方法。TestRule 可能会添加其他检查，对测试执行必要的设置或清理，或者观察测试作业以向其他位置报告。可以在测试类之间轻松共享这些测试规则。
+#### 如需在任何情况下将 Main 调度程序替换为 TestDispatcher，请使用 Dispatchers.setMain() 函数。您可以使用 Dispatchers.resetMain() 函数将线程调度程序重置为 Main 调度程序。为避免在每项测试中重复使用替换 Main 调度程序的代码，您可以将其提取到 JUnit 测试规则中。TestRule 提供了一种控制运行测试的环境的方法。TestRule 可能会添加其他检查，对测试执行必要的设置或清理，或者观察测试作业以向其他位置报告。可以在测试类之间轻松共享这些测试规则。
 
 ![CpImages/image-52.png](../CpImages/image-52.png)
 
 #### 从互联网加载和显示图片
 
-使用Coil库来下载，缓冲，解码以及缓存图片
+使用 Coil 库来下载、缓冲、解码以及缓存图片
 
-##### 添加AsyncImage可组合项
+#### 添加 AsyncImage 可组合项
 
 它是一个用于异步执行图片请求并呈现结果的可组合项
 
-```
+```kotlin
 AsyncImage(
     model = "https://android.com/sample_image.jpg",
     contentDescription = null
@@ -533,9 +514,8 @@ AsyncImage(
 
 AsyncImage的placeholder与error属性 同Image的painter属性一样，可以使用同样的方法访问资源以用来显示加载中的图片和加载错误图片。
 
-<br><br>
 
-##### 延迟网格
+#### 延迟网格
 
 LazyVerticalGrid 和 LazyHorizontalGrid 可组合项支持在网格中显示列表项。延迟垂直网格会在可垂直滚动容器中跨多个列显示其列表项，而延迟水平网格则会在水平轴上实现相同的行为。
 ![CpImages/image-53.png](../CpImages/image-53.png)
@@ -545,9 +525,8 @@ LazyVerticalGrid 和 LazyHorizontalGrid 可组合项支持在网格中显示列�
 
 通过提供键，您可以帮助 Compose 正确处理重新排序。例如，如果您的项包含记忆状态，设置键将允许 Compose 在项的位置发生变化时将此状态随该项一起移动。
 
-<br><br>
 
-#### 练习：构建两栖动物应用
+#### 实战总结：网络应用通用构建指南
 
 Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
 
@@ -597,7 +576,7 @@ Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
 
 声明网络权限，并将 <application> 的 android:name 指向自定义的全局 Application。
 
-```
+```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- 1. 声明网络权限 -->
@@ -628,7 +607,7 @@ Jetpack Compose 现代网络请求与数据渲染应用通用构建指南
 分析远端返回的 JSON 字段，使用 @Serializable 标记数据类。若 JSON 字段名包含下划线，使用 @SerialName 映射为 Kotlin
 驼峰命名。
 
-```
+```kotlin
 package com.example.myapp.model
 
 import kotlinx.serialization.SerialName
@@ -647,7 +626,7 @@ data class DataItem(
 
 声明 Retrofit 接口，使用 @GET 注解绑定请求路径，并将方法声明为 suspend 挂起函数。
 
-```
+```kotlin
 package com.example.myapp.network
 
 import com.example.myapp.model.DataItem
@@ -663,7 +642,7 @@ interface ApiService {
 
 定义仓库接口以遵循“依赖倒置原则”，再编写具体的网络实现类。
 
-```
+```kotlin
 package com.example.myapp.data
 
 import com.example.myapp.model.DataItem
@@ -686,7 +665,7 @@ class NetworkAppRepository(
 
 集中初始化 Retrofit，并将组装好的 Repository 挂载到全局 Application 容器中。
 
-```
+```kotlin
 // File: data/AppContainer.kt
 package com.example.myapp.data
 
@@ -739,7 +718,7 @@ class MyApplication : Application() {
 使用密封接口（Sealed Interface）精确建模 UI 三态（Loading/Success/Error），在 try-catch
 中捕获网络与解析异常。
 
-```
+```kotlin
 package com.example.myapp.ui.screens
 
 import androidx.compose.runtime.getValue
@@ -804,7 +783,7 @@ class MainViewModel(
 
 根据 UI 状态进行分支渲染，实现卡片展示、Coil 图片加载以及错误重试逻辑。
 
-```
+```kotlin
 package com.example.myapp.ui.screens
 
 import androidx.compose.foundation.layout.*
@@ -904,7 +883,7 @@ fun ErrorScreen(onRetry: () -> Unit, modifier: Modifier = Modifier) {
 
 在 MainActivity 中绑定 Scaffold 并接入 ViewModel.Factory。
 
-```
+```kotlin
 package com.example.myapp
 
 import android.os.Bundle
@@ -946,24 +925,24 @@ class MainActivity : ComponentActivity() {
 四、 核心技术点与常见避坑指南
 
 1. 异常处理：IOException 与 HttpException 的区分
-   
+
    - IOException：捕获设备无网络、WiFi 断开、DNS 无法解析或连接超时。
    - HttpException：捕获服务器返回的 HTTP 错误状态码（如 404 Not Found、500 Internal Server
      Error）。
    - 避坑：如果不捕获 HttpException，遇到 404 错误时应用会在主线程直接闪退。
 
 2. Retrofit 拼接规则
-   
+
    - BASE_URL 必须以斜杠 / 结尾（如 "https://api.example.com/"）。
    - @GET("path") 注解中的路径不能以斜杠 / 开头（若写成 @GET("/path") 会导致根域名路径被覆盖错误）。
 
 3. 全面屏内边距适配
-   
+
    - 在使用 Scaffold 与 enableEdgeToEdge() 时，必须将 Scaffold 提供的 innerPadding 传给子组件的
      Modifier.padding(innerPadding)，防止列表卡片滑动到系统状态栏或导航栏下方被遮挡。
 
 4. 依赖项与 API 编译版本稳定性 (Gradle)
-   
+
    - 若遇到 AAR Metadata 错误（要求 API 37 编译），需将 libs.versions.toml 中的 coreKtx 强制锁定为与
      API 36 兼容的稳定版本（如 1.15.0）。
 
@@ -977,7 +956,7 @@ Main 用于界面更新与互动；IO 优化用于磁盘/网络 I/O；Default �
 
 Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatchers.IO。如果在没有 Retrofit 的情况下手写网络或数据库操作，必须使用 withContext(Dispatchers.IO) 显式切换。
 
-<br><br>
+---
 
 2. **Retrofit 拼接规则与坑点**
    在 Retrofit 中，如果 baseUrl 声明为 "https://api.example.com/v1"（末尾无斜杠 /），而接口注解声明为 @GET("/users")（开头有斜杠 /），最终拼接出的完整请求地址是什么？为避免此类问题，Retrofit 对 baseUrl 和 @GET 路径的斜杠规范是什么？
@@ -986,7 +965,7 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 拼接地址为 https://api.example.com/users。规则是 baseUrl 必须以 / 结尾，@GET 路径开头不能有 /。
 @GET("/users") 开头的 / 会强行抹去 baseUrl 中的 /v1 路径，导致拼接为根域名路径，这是引发 404 错误的高频原因。
 
-<br><br>
+---
 
 3. **网络异常处理（IOException vs HttpException）**
    当用户手机处于“完全无网/断网”状态时发起网络请求，与当网络正常但服务器返回“404 Not Found”时，Retrofit 分别会抛出什么异常？为什么仅写 catch (e: IOException) 无法阻止 404 错误引发的 App 闪退？
@@ -997,16 +976,16 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 为什么仅写 IOException 会闪退？
 因为在 Java/Kotlin 异常继承体系中，HttpException 继承自 RuntimeException（运行时异常），它不是 IOException 的子类。因此，catch (e: IOException) 无法拦截 HttpException，导致该异常漏网并直达主线程触发闪退。
 
-<br><br>
+---
 
 4. **仓库模式的价值**
-   在项目架构中，为什么不推荐让 ViewModel 直接调用 MarsApi.retrofitService.getPhotos()，而是必须在中间隔一层 MarsPhotosRepository 接口？这种设计对自动化单元测试（Unit Test）有什么决定性作用？ 
+   在项目架构中，为什么不推荐让 ViewModel 直接调用 MarsApi.retrofitService.getPhotos()，而是必须在中间隔一层 MarsPhotosRepository 接口？这种设计对自动化单元测试（Unit Test）有什么决定性作用？
 
 答：
 直接调用会导致 ViewModel 与数据源锁死，不方便测试。对测试的决定性作用是可以传入假的数据仓库进行测试而不用连接真实网络。
-直接调用不会导致重绘问题，主要问题在于违背了“单一职责”与“依赖倒置原则”。
+是否使用仓库层与 UI 重绘无关，核心问题是违背了"单一职责"与"依赖倒置原则"，导致无法用假仓库进行测试。
 
-<br><br>
+---
 
 5. **手动依赖注入与ViewModel工厂**
    在手动依赖注入中，AppContainer（配货箱）与 Application（全局应用类）各自扮演什么角色？为什么当 ViewModel 的构造函数中包含了参数（如 private val repository: MarsPhotosRepository）时，系统要求我们必须编写 ViewModelProvider.Factory？
@@ -1014,7 +993,7 @@ Retrofit 内部通过底层的挂起机制自动帮我们切换到了 Dispatcher
 答：
 AppContainer 创建并组装工具，Application 负责暴露它。工厂是因为系统默认只懂构建无参 ViewModel，需要说明书指导系统如何构建带参 ViewModel。
 
-<br><br>
+---
 
 6. **结构化并发**
    什么是协程的“结构化并发”？如果一个挂起函数内部启动了 3 个子协程，其中 1 个子协程抛出了未捕获的异常，另外 2 个子协程会发生什么？
@@ -1023,18 +1002,18 @@ AppContainer 创建并组装工具，Application 负责暴露它。工厂是因�
 “用协程写代码”不等于结构化并发。结构化并发特指：协程必须在明确的作用域（CoroutineScope）内声明，建立树状的父子关系。
 父协程捕获子协程的异常后，会自动链式取消所有的兄弟协程，等待它们清理完毕后再抛出异常，保证绝不泄漏后台任务。
 
-<br><br>
+---
 
 7. **代码找错示例**
    以下是一段有缺陷的 ViewModel 网络请求代码，其中包含 3 处严重错误/隐患（会导致编译失败、主线程卡死或 App 闪退）。请指出这 3 处错误并说明原因：
-   
-   ```
-   class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() {
-   
+
+```kotlin
+class MarsViewModel(private val repository: MarsPhotosRepository) : ViewModel() {
+
     // ❌ 错误 1：普通 String 变量无法触发 Compose 重组！
     // 应该写成：var uiState: String by mutableStateOf("") 或使用 StateFlow
     var uiState: String = ""
-   
+
     fun loadData() {
         // ❌ 错误 2：没有使用 viewModelScope.launch 开启协程！
         // 如果接口没有 suspend，在主线程同步发请求会报 NetworkOnMainThreadException 崩溃！
@@ -1047,39 +1026,39 @@ AppContainer 创建并组装工具，Application 负责暴露它。工厂是因�
             uiState = "网络错误"
         }
     }
-   }
-   ```
+}
+```
 
-<br><br>
+---
 
 8. **依赖注入容器编写示例：**
 
 基础地址保持不变
 
-```
-interface AppContainer{
-···
-val usersReposity: UserReposity
+```kotlin
+interface AppContainer {
+    // ...
+    val usersRepository: UsersRepository
 }
 ```
 
 DefaultAppContainer如下：
 
-```
-class DefaultAppContainer: AppContainer{
-···
-//基础地址保持一致，拼接的后续地址改变
-private val retrofitUserService: UsersApiService by lazy{
-retrofit.create(UserApiService::class.java)
-}
-override val usersReposity: UserReposity by lazy{
-NetworkUsersReposity(retrofitUserService)
-}
-···
+```kotlin
+class DefaultAppContainer : AppContainer {
+    // ...
+    // 基础地址保持一致，拼接的后续地址改变
+    private val retrofitUserService: UserApiService by lazy {
+        retrofit.create(UserApiService::class.java)
+    }
+    override val usersRepository: UsersRepository by lazy {
+        NetworkUsersRepository(retrofitUserService)
+    }
+    // ...
 }
 ```
 
-<br><br>
+---
 
 9. **状态机与 Compose UI 分支绘制**
    请编写一个 Kotlin sealed interface MainUiState，定义 Loading（加载中）、Success（成功，携带 List String 数据）和 Error（失败，携带 message: String 错误信息）三种状态。
@@ -1087,7 +1066,7 @@ NetworkUsersReposity(retrofitUserService)
 
 答：
 
-```
+```kotlin
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator

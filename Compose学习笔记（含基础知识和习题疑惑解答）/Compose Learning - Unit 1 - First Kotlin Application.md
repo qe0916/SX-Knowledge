@@ -2,17 +2,16 @@
 
 ## Kotlin编程简介
 
-### 1. kotlin入门
+### 1. Kotlin 入门
 
 - Kotlin 程序需要有一个 main 函数作为程序的入口点。
 - 若要在 Kotlin 中定义函数，请使用 fun 关键字，后跟函数名称，用圆括号括起全部输入，后跟用花括号括起来的函数主体。
 - 函数名称应遵循驼峰命名法，并以小写字母开头。
 - 使用 println() 函数调用输出一些文本。
 
-### 2. 在kotlin中创建和使用变量
+### 2. 在 Kotlin 中创建和使用变量
 
-- 变量是存储单项数据的容器。
-  必须先声明变量，然后才能使用它。
+- 变量是存储单项数据的容器。必须先声明变量，然后才能使用它。
   val 关键字用于定义只读变量；其中的变量一旦赋值，就不能再更改。
   var 关键字用于定义可变变量。
   在 Kotlin 中，建议您尽可能使用 val，而不是 var。
@@ -24,23 +23,25 @@
   增量运算符 (++) 用于为整数变量的值加 1，减量运算符 (--) 用于为整数变量的值减 1。
   “+” 符号用于串联各个字符串，也可用于将其他数据类型的变量（如 Int 和 Boolean）串联到 Strings。
 
----
+#### 注释
 
-- 注释：
+单行和多行注释方法同 C++ 和 Java 一样：
 
-单行和多行注释方法同C++和Java一样
-单行： 
-//
-多行： 
+```
+// 单行注释
+
 /*
- *
+ * 多行注释
  */
+```
 
-##### 待补充：转义序列
+#### 转义序列
 
-### 3.在kotlin中创建和使用函数
+常见转义序列：`\n`（换行）、`\t`（制表符）、`\"`（双引号）、`\'`（单引号）、`\\`（反斜杠）、`\$`（美元符号）。
 
-- Kotlin 中的形参是不可变的。不能在函数主体中重新分配形参的值。 
+### 3. 在 Kotlin 中创建和使用函数
+
+- Kotlin 中的形参是不可变的。不能在函数主体中重新分配形参的值。
 
 - 函数是用 fun 关键字定义的，包含可重复使用的代码段。
 
@@ -56,7 +57,7 @@
 
 - 您可以指定默认实参，以便在调用函数时省略该实参。
 
-## 设置Android
+## 设置 Android
 
 ### 如何连接Android设备
 
@@ -85,27 +86,33 @@ Compose 函数：
 - 不能是副词：Outside()
 - 名词可以添加描述性形容词作为前缀：RoundIcon()
 
-##### 注：可组合函数必须为所有形参提供默认值时才可预览。所以不要直接预览，而是在另一个函数中使用适当的形参调用可组合函数来预览。
+#### 注：可组合函数的预览条件
+
+可组合函数必须为所有形参提供默认值时才可预览。所以不要直接预览，而是在另一个函数中使用适当的形参调用可组合函数来预览。
 
 1. **添加新的文本元素：在可组合函数中加入可组合项**
    使用示例如下
-   
-   ```
+
+   ```kotlin
    @Composable
    fun GreetingText(message: String, modifier: Modifier = Modifier) {
-    Text(
-        text = message
-    )
+       Text(
+           text = message
+       )
    }
    ```
-- 预览函数中调用该组合函数并传入实参即可预览
+- 预览函数中调用该可组合函数并传入实参即可预览
 
-##### 注：全面屏时代的到来（Edge-to-Edge）：在 onCreate 里多了一行代码：enableEdgeToEdge()。它的作用是让 App 的界面彻底铺满屏幕，甚至延伸到手机最顶部的“电池、时间状态栏”和底部的“虚拟导航栏”下方（即沉浸式体验）。
+#### 注：全面屏（Edge-to-Edge）
 
-##### 注：在最新的Android中新加入了Scaffold（脚手架）安全设计，会将页面结构固定好，现在默认创建的新项目会自动存在，使用了 Scaffold，就必须在它内部的第一个组件上应用 innerPadding。作用是防止内容被屏幕设计，图标，摄像头等遮盖，它会自动测量这些的高度，使内容在安全区域内显示。
+在 onCreate 里多了一行代码：enableEdgeToEdge()。它的作用是让 App 的界面彻底铺满屏幕，甚至延伸到手机最顶部的“电池、时间状态栏”和底部的“虚拟导航栏”下方（即沉浸式体验）。
+
+#### 注：Scaffold 的 innerPadding
+
+在最新的 Android 中新加入了 Scaffold（脚手架）安全设计，会将页面结构固定好，现在默认创建的新项目会自动存在。使用了 Scaffold，就必须在它内部的第一个组件上应用 innerPadding。作用是防止内容被屏幕设计、图标、摄像头等遮盖，它会自动测量这些的高度，使内容在安全区域内显示。
 
 2. **更改文字大小**
-   属性是：fontSize。fontSize = <数值>.sp 
+   属性是：fontSize。fontSize = <数值>.sp
    其单位有两种：SP(可缩放像素)和DP(密度无关像素).
    默认情况下两者单位大小相同，但前者会根据手机设置的首选文本大小进行调整
    使用时顶部需要导入对应的库
@@ -122,7 +129,7 @@ lineHeight，行高，其单位和文字大小相同
 
 - 最后一个形参是函数时，可使用尾随lambda语法将函数作为形参传递给函数。可以将函数放在圆括号外部的大括号中，而不是放在圆括号内。
 
-##### 文本元素排列成行或列的快捷操作
+#### 文本元素排列成行或列的快捷操作
 
 - 在android studio中框选对应的内容，alt+enter（回车）选择surround with widget 然后进一步选择对应的排列方式即可。
 - 使用该方法会自动导入相关的包，手动编写时要手动在顶部导入。
@@ -131,7 +138,7 @@ lineHeight，行高，其单位和文字大小相同
 - 边距：modifier.padding,单位为dp
 - 文本对齐方式，添加textAlign属性：textAlign = TextAlign.Center
 
-** Jetpack Compose 是用于构建 Android 界面的新款工具包。它使用更少的代码、强大的工具和直观的 Kotlin API，可以帮助您简化并加快 Android 界面开发。
+Jetpack Compose 是用于构建 Android 界面的新款工具包。它使用更少的代码、强大的工具和直观的 Kotlin API，可以帮助您简化并加快 Android 界面开发。
 应用的界面 (UI) 就是您在屏幕上所看到的内容，包括文本、图片、按钮和许多其他类型的元素。
 可组合函数是 Compose 的基本构建块。可组合函数是用于描述界面中某一部分的函数。
 可组合函数带有 @Composable 注解；此注解可告知 Compose 编译器：此函数用于将数据转换为界面。
@@ -145,12 +152,12 @@ Compose 中的三个基本标准布局元素是 Column、Row, 和 Box。它们�
 
 相关使用示例如下
 
-```
+```kotlin
 @Composable
-fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
-    val Image= painterResource (R.drawable.androidparty)
+fun GreetingImage(message: String, from: String, modifier: Modifier = Modifier) {
+    val image = painterResource(R.drawable.androidparty)
     Image(
-        painter = Image,
+        painter = image,
         contentDescription = null
     )
 }
@@ -158,7 +165,7 @@ fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
 
 ---
 
-#### 添加盒子布局：
+#### 添加盒子布局
 
 - 添加盒子布局：方法同前面的添加行列布局相同。
 - 导入的相关语句为：androidx.compose.foundation.layout.Box
@@ -167,21 +174,21 @@ fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
 #### 更改不透明度并缩放图片
 
 1. 缩放内容
-- 缩放内容：使用ContentScale属性，有多种类型
-- 使用ContentScale.Crop来缩放式，会均匀缩放，保持宽高比
-- 相关的导入语句为：androidx.compose.ui.layout.ContentScal
+- 缩放内容：使用 ContentScale 属性，有多种类型
+- 使用 ContentScale.Crop 来缩放时，会均匀缩放，保持宽高比
+- 相关的导入语句为：androidx.compose.ui.layout.ContentScale
 2. 更改不透明度
 - 向 Image 可组合项添加 alpha 形参
-- 其单位为F
+- alpha 的取值范围是 0f~1f 的 Float 类型：0f 表示完全透明，1f 表示完全不透明
 
 ---
 
-### 布局修饰符modifier
+### 布局修饰符 Modifier
 
-- 用于装饰界面元素或为其添加行为，使用时需要将其作为可组合项或布局的形参,内边距，背景，行为等都是它负责的一部分   （描述不太正确）
+- 用于装饰界面元素或为其添加行为（如内边距、背景、点击行为等）。使用时需要将其作为可组合项或布局的形参传入。
   使用示例如下：
-  
-  ```
+
+  ```kotlin
   // Example
   Text(
     text = "Hello, World!",
@@ -203,8 +210,8 @@ fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
 - 界面元素会用自身包裹住其内容。为避免包裹地过紧，您可以在每一侧指定内边距大小。
 - 内边距将作为修饰符使用，这意味着您可以将其应用于任何可组合项。对于可组合项的每一侧（top,bottom, start,end），padding 修饰符都接受一个可选实参，该实参定义了内边距的大小。
   使用示例：
-  
-  ```
+
+  ```kotlin
   // This is an example.
   Modifier.padding(
     start = 16.dp,
@@ -216,7 +223,7 @@ fun GreetingImage(message:String,from:String,modifier:Modifier = Modifier){
 
 #### 修饰符属性补充
 
-aspectRatio（）（宽高比修饰符），作用是约束组件强行保持指定的“宽度与高度的比例，其中参数设置方法同weight属性，1.0f时保持正方形。
+aspectRatio()（宽高比修饰符），作用是约束组件保持指定的宽度与高度比例。参数为一个 Float 比例值（宽/高），传入 1f 时保持正方形。
 
 #### 总结
 
@@ -225,27 +232,27 @@ Image 可组合项是用于在应用中显示图片的界面元素。
 Image 可组合项应包含内容说明，以便提高应用的无障碍性。
 应将向用户显示的文本（例如生日祝福语）提取到字符串资源中，以便让应用更容易翻译成其他语言。
 
-### 练习题所遇问题相关知识
+### 练习题所遇问题与相关知识
 
-1. 对齐和排列 
+1. 对齐和排列
    Compose 的布局中，两者的分工是非常明确的：
    Arrangement（排列方式）：用于控制主轴（对于 Column 来说是垂直方向）上的子组件分布。
    Alignment（对齐方式）：用于控制交叉轴（对于 Column 来说是水平方向）上的子组件对齐
    使用示例：
-   
-   ```
+
+   ```kotlin
    Column(
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier.fillMaxSize()
-        )
+       verticalArrangement = Arrangement.Center,
+       horizontalAlignment = Alignment.CenterHorizontally,
+       modifier = modifier.fillMaxSize()
+   )
    ```
 
 2. 多层嵌套Column中间某些Column缺少对齐方式会导致最终想要的对齐方式失效，同时多层嵌套会导致性能开销增大，代码出错可能性增强。
 
 3. 不给子组件包裹任何定位容器会导致使用默认的布局行为（堆叠布局），全部堆在左上角
 
-4. 使用Modifier的weight属性可以分配其内部子组件各自所占比重，单位为f，表明占剩余空间的几份
+4. 使用 Modifier 的 weight 属性可以分配其内部子组件各自所占比重，权重值为 Float 类型，表示占剩余空间的几份
 
 #### weight属性的具体使用
 
@@ -261,12 +268,14 @@ weight 修饰符并不是全局通用的，它被定义在 RowScope 和 ColumnSc
 
 三、 关键参数：fill
 weight 函数的完整声明如下：
-code
-Kotlin
+
+```kotlin
 fun Modifier.weight(
     weight: Float,
     fill: Boolean = true // 默认为 true
 ): Modifier
+```
+
 fill 参数决定了：当分配给该子组件的空间比它实际所需的内容还要大时，它是否强行占满该空间。
 fill = true（默认值）：强行撑满。子组件的尺寸会被强制设定为分到的最大空间（即使它的文本只有两个字，也会撑大）。我们之前的四象限布局就是利用这个特性平分屏幕的。
 fill = false：非强行撑满。子组件在分配到的最大空间内，可以只保持自己的实际内容大小。但分配给它的那部分空间依然是属于它的，其他未设置 weight 的组件无法抢占这部分空间。
