@@ -1076,7 +1076,7 @@ import androidx.compose.runtime.Composable
 // 1. 使用 sealed interface 建模 UI 的封闭三态
 sealed interface MainUiState {
     object Loading : MainUiState
-    data class Success(val list: List<String>) : MainUiState
+    data class Success(val list: List< String >) : MainUiState
     data class Error(val message: String) : MainUiState
 }
 
